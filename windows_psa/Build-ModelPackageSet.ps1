@@ -1,4 +1,4 @@
-﻿# =============================================================================
+# =============================================================================
 # pyToneRIP Package Factory
 # =============================================================================
 # Этот сценарий является единой точкой production/test-сборки модульного набора
@@ -379,7 +379,14 @@ function Build-Package {
         # оставляем пользователю: при ошибке он содержит исходный target/file/line.
         & $script:msbuild @arguments | ForEach-Object { Write-Host $_ }
         if ($LASTEXITCODE -ne 0) {
-            throw "$Name package build failed with exit code $LASTEXITCODE."
+            $packageExitCode = $LASTEXITCODE
+            $fileMap = Join-Path $packageBuildRoot 'obj\package.map.txt'
+            if (Test-Path -LiteralPath $fileMap -PathType Leaf) {
+                $helperMapping = Select-String -LiteralPath $fileMap -SimpleMatch 'pyToneRIP.QueueHelper.exe'
+                if ($helperMapping) { $helperMapping | ForEach-Object { Write-Host $_.Line } }
+                else { Write-Host 'The MSIX file map has no QueueHelper entry.' }
+            }
+            throw "$Name package build failed with exit code $packageExitCode."
         }
 
         # После успешного MSBuild допускается ровно один MSIX конкретной роли.

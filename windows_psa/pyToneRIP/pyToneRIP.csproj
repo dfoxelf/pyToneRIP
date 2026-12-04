@@ -219,18 +219,25 @@
       <PackagingOutputs Include="@(_TechnicalPackagePayload)" />
     </ItemGroup>
   </Target>
-  <!-- QueueHelper is already built in OutDir. Pass it directly to AppX
-       packaging so it is included even when PRI filters desktop binaries. -->
+  <!-- QueueHelper is a desktop executable built by the project reference.
+       Include it in the final payload after the UWP resource and layout steps. -->
   <Target Name="IncludeQueueHelperInPackage"
-          BeforeTargets="_ComputeAppxPackagePayload"
+          BeforeTargets="_GenerateAppxPackageFile"
           Condition="'$(AppxPackage)' == 'true'">
     <Error Condition="!Exists('$(OutDir)pyToneRIP.QueueHelper.exe')"
            Text="QueueHelper is missing from the current build output." />
     <ItemGroup>
+      <_ExistingQueueHelperPayload Include="@(AppxPackagePayload)"
+          Condition="'%(AppxPackagePayload.TargetPath)' == 'pyToneRIP.QueueHelper.exe'" />
+      <AppxPackagePayload Remove="@(_ExistingQueueHelperPayload)" />
       <AppxPackagePayload Include="$(OutDir)pyToneRIP.QueueHelper.exe">
         <TargetPath>pyToneRIP.QueueHelper.exe</TargetPath>
+        <ProjectName>$(ProjectName)</ProjectName>
+        <OutputGroup>ContentFilesProjectOutputGroup</OutputGroup>
+        <Architecture>$(Platform)</Architecture>
       </AppxPackagePayload>
     </ItemGroup>
+    <Message Importance="High" Text="Including QueueHelper in $(Platform) MSIX from $(OutDir)." />
   </Target>
   <!-- The AppX ARM exclusion property covers arm only. Visual Studio can also
        discover framework packages for the other processor architecture. -->
