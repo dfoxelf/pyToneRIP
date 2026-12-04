@@ -4,6 +4,8 @@
 [![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#requirements)
 [![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#requirements)
 [![UWP PSA MSIX builds](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml/badge.svg?branch=uwp-psa&event=push)](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml?query=branch%3Auwp-psa)
+[![UWP PSA x64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.7-uwp_psa/pyToneRIP-Setup-2.0.0.7-x64-Beta-uwp-psa.exe?style=flat-square&label=x64%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.7-uwp_psa)
+[![UWP PSA ARM64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.7-uwp_psa/pyToneRIP-Setup-2.0.0.7-arm64-Beta-uwp-psa.exe?style=flat-square&label=ARM64%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.7-uwp_psa)
 [![Architecture](https://img.shields.io/badge/backend-C%23-512BD4?style=flat-square)](#architecture)
 [![Development version](https://img.shields.io/badge/development-2.0.0.0-orange?style=flat-square)](windows_psa/Version.props)
 
