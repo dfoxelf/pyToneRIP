@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string]$Version,
     [string]$ModuleSetRoot,
@@ -36,8 +36,13 @@ if ($ready.schema -ne 'pytone-rip.package-ready' -or $ready.version -ne $Version
     throw 'The requested version does not match PACKAGE-READY.json.'
 }
 
-# This is a read-only audit. The MSIX/managed backend package is built separately.
-& (Join-Path $scriptRoot 'Test-ModulePackageSet.ps1') -ModuleSetRoot $moduleRoot -ExpectedArchitecture $targetArch
+# The audit reflection-loads package assemblies. Start a fresh process because
+# the package factory may have already audited the same assemblies in this session.
+$audit = Join-Path $scriptRoot 'Test-ModulePackageSet.ps1'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $audit -ModuleSetRoot $moduleRoot -ExpectedArchitecture $targetArch
+if ($LASTEXITCODE -ne 0) {
+    throw "Package audit failed with exit code $LASTEXITCODE."
+}
 
 $catalog = Get-Content -LiteralPath (Join-Path $moduleRoot 'catalog.json') `
     -Raw -Encoding UTF8 | ConvertFrom-Json
