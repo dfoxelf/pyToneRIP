@@ -92,10 +92,16 @@ CI uploads test-signed package sets as workflow artifacts. The CI test
 certificate is generated on each runner. Only its public certificate is
 distributed with the package set.
 
-The Python edition keeps its existing release tags on main. UWP PSA tags use
-the -uwp_psa suffix, for example v2.0.0-uwp_psa for MSIX version 2.0.0.0.
-A four-part tag such as v2.0.0.1-uwp_psa maps to MSIX version 2.0.0.1.
-Tagged builds create workflow artifacts. GitHub Releases are published separately.
+Both architectures use the same MSIX version in each Actions run. Its first
+three components come from Version.props and its fourth is the workflow run
+number. A new run increments the number. Retrying a run preserves its version.
+Local builds continue to read the full version from Version.props.
+
+The Python edition keeps its existing release tags on main. UWP PSA releases
+use the suffix -uwp_psa, for example v2.0.0.5-uwp_psa for MSIX version 2.0.0.5.
+A release tag points to the commit of a successful workflow run, whose
+verified artifacts are uploaded to GitHub Releases. Tagging does not start
+another build.
 
 The project is licensed under GPL 3.0 only unless a file states otherwise;
 see [LICENSE](LICENSE).
