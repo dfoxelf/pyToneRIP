@@ -144,6 +144,7 @@ namespace pyToneRIP
                 var previewPaperGroup = "PreviewPaperWhite-" + Guid.NewGuid().ToString("N");
                 PreviewObaRadio.GroupName = PreviewObaFreeRadio.GroupName = previewPaperGroup;
                 InitializeBlendControls();
+
                 if (session != null)
                 {
                     printerUri = session.SessionInfo?.Printer?.PrinterUri?.ToString();
@@ -256,6 +257,8 @@ namespace pyToneRIP
                 }
                 PrinterBox.ItemsSource = new[] { assignedModel };
                 PrinterBox.IsEnabled = false;
+                foreach (var item in capabilities.Dither.Where(item=>ScreenPreset.Algorithms.Contains(item.Id)))
+                    item.DisplayName=ScreenEditorStrings.Algorithm(item.Id);
                 DitherBox.ItemsSource = assignedModel.CompatibleDithers(capabilities.Dither);
                 DirectionBox.ItemsSource = LocalizedValues(capabilities.Layout.Directions);
                 SizingBox.ItemsSource = LocalizedValues(capabilities.Layout.SizingModes);
@@ -300,6 +303,7 @@ namespace pyToneRIP
                 SelectString(ResamplingBox, originalConfiguration?.Layout?.Resampling);
                 Processing16BitBox.IsChecked = originalConfiguration?.Adjustments?.ProcessingBits == 16;
                 LoadConfigurationValues(originalConfiguration);
+                await LoadScreenPresetChoicesAsync();
                 var connection = originalConfiguration?.Connection;
                 var connectionKind = connection?.Kind ?? instance.ConnectionKind;
                 if (connectionKind == "usb" && connection?.UsbTransportMode == "windows_queue")
@@ -471,6 +475,8 @@ namespace pyToneRIP
                 SetBlendGroup(3, new[] { 100, 0, 0 });
                 SplitToneSwitch.IsOn = false;
             }
+
+            UpdateRosetteControls();
             GammaSlider.Value = value.Adjustments?.Gamma ?? 0;
             InkLimitSlider.Value = value.Adjustments?.InkLimit ?? 0;
             CalibrationEnabledBox.IsChecked = value.Calibration?.Enabled == true;
@@ -1086,6 +1092,7 @@ namespace pyToneRIP
 
         private void ModeChanged(object sender, SelectionChangedEventArgs args)
         {
+            UpdateRosetteControls();
             if (updatingPrinterOptions) return;
             var printer = PrinterBox?.SelectedItem as PrinterCapability;
             var mode = ModeBox?.SelectedItem as CapabilityOption;
@@ -1106,16 +1113,13 @@ namespace pyToneRIP
             if (printer?.Modes == null || ModeBox == null) return;
             if (HasMediaSpecificModes(printer))
             {
-                if (printer.Id == "WorkForceWF3620" && preferredMode == "pyToneRIP_PhotoFine_2400x2400")
-                    preferredMode = "pyToneRIP_PhotoFine_2400x1200";
                 var preferred = printer.Modes.FirstOrDefault(mode => string.Equals(
                     mode.Id, preferredMode, StringComparison.OrdinalIgnoreCase));
                 var displayedModes = printer.Modes
                     .Where(mode => mode.Enabled)
                     .GroupBy(OutputResolutionKey)
                     .Select(group => group.First())
-                    .OrderBy(mode => mode.Id == "pyToneRIP_PhotoFine_2400x1200")
-                    .ThenBy(OutputResolutionArea)
+                    .OrderBy(mode => OutputResolutionArea(mode))
                     .ThenBy(mode => OutputResolutionX(mode))
                     .ThenBy(mode => OutputResolutionY(mode))
                     .ToList();
@@ -1339,7 +1343,7 @@ namespace pyToneRIP
                 return;
             }
             var path = Curve1Box.Text.Trim();
-            var inks = await ExternalCurveAccessStore.ReadLogicalInksAsync(path, excludeZeroCurves: true);
+            var inks = await ExternalCurveAccessStore.ReadLogicalInksAsync(path);
             if (!string.Equals(path, Curve1Box.Text.Trim(), StringComparison.Ordinal)) return;
             var defaults = DefaultRoutes(PrinterBox.SelectedItem as PrinterCapability);
             var current = LogicalInks();
@@ -1353,6 +1357,11 @@ namespace pyToneRIP
             var missingIndependentMk = defaults.ContainsKey("MK") && !current.Contains("MK")
                 && current.Count == defaults.Count - 1
                 && current.All(ink => defaults.ContainsKey(canonical(ink)));
+            // Reopening settings must preserve a saved subset of QUAD channels.
+            // Import the full declaration only when explicitly choosing a curve
+            // or repairing names that the curve does not actually contain.
+            if (!replace && !missingIndependentMk && current.Count > 0
+                && current.All(ink => inks.Contains(ink))) return;
             if (!replace && !wasDefault && !missingIndependentMk) return;
             var mapping = new Dictionary<string, string>();
             foreach (var ink in inks)
@@ -1407,17 +1416,12 @@ namespace pyToneRIP
             (long)OutputResolutionX(mode) * OutputResolutionY(mode);
 
         private static string OutputResolutionKey(CapabilityOption mode) =>
-            mode?.Id?.StartsWith("pyToneRIP_PhotoFine_", StringComparison.Ordinal) == true
-                ? mode.Id
-                : OutputResolutionX(mode).ToString(CultureInfo.InvariantCulture) + "x"
-                    + OutputResolutionY(mode).ToString(CultureInfo.InvariantCulture);
+            OutputResolutionX(mode).ToString(CultureInfo.InvariantCulture) + "x"
+            + OutputResolutionY(mode).ToString(CultureInfo.InvariantCulture);
 
         private static bool SameOutputResolution(
             CapabilityOption left, CapabilityOption right) =>
             left != null && right != null
-            && (!(left.Id?.StartsWith("pyToneRIP_PhotoFine_", StringComparison.Ordinal) == true
-                  || right.Id?.StartsWith("pyToneRIP_PhotoFine_", StringComparison.Ordinal) == true)
-                || string.Equals(left.Id, right.Id, StringComparison.Ordinal))
             && OutputResolutionX(left) == OutputResolutionX(right)
             && OutputResolutionY(left) == OutputResolutionY(right);
 
@@ -1648,6 +1652,7 @@ namespace pyToneRIP
                 updatingLogicalInks = false;
             }
             RebuildRoutes();
+            RefreshScreenInkRows();
         }
 
         private static string NormalizeLogicalInkText(string value) =>
@@ -1656,6 +1661,7 @@ namespace pyToneRIP
 
         private void RebuildRoutes()
         {
+            RefreshScreenInkRows();
             if (RoutePanel == null) return;
             RoutePanel.Children.Clear();
             var printer = PrinterBox.SelectedItem as PrinterCapability;
@@ -2029,12 +2035,10 @@ namespace pyToneRIP
                 ? LocalizationService.Get("Code.Test")
                 : LocalizationService.Get("Choice." + state);
             TestConnectionButton.ClearValue(Button.BackgroundProperty);
-            TestConnectionButton.ClearValue(Button.StyleProperty);
             switch (state)
             {
                 case PrinterNetworkState.Online:
                     TestConnectionButton.ClearValue(Button.ForegroundProperty);
-                    TestConnectionButton.Style = (Style)Resources["ConnectionTestOnlineButtonStyle"];
                     break;
                 case PrinterNetworkState.Offline:
                     TestConnectionButton.Foreground = (Brush)Application.Current.Resources[
@@ -2537,13 +2541,27 @@ namespace pyToneRIP
                 : LocalizationService.Get("ResamplingHelp." + method);
         }
 
+        private void UpdateRosetteControls() => RefreshScreenInkRows();
+
         private void DitherChanged(object sender, SelectionChangedEventArgs args)
         {
+            UpdateRosetteControls();
             if (DitherDescriptionText == null) return;
-            var algorithm = (DitherBox.SelectedItem as CapabilityOption)?.Id;
+            var algorithm = SelectedDitherId((DitherBox.SelectedItem as CapabilityOption)?.Id);
+            if(IsPrecisionScreen(algorithm))
+            {
+                DitherDescriptionText.Text=LocalizationService.Get("DitherHelp."+PrecisionKey(algorithm));
+                return;
+            }
             string key;
             switch (algorithm)
             {
+                case "AM Rosette": key = "Rosette"; break;
+                case "Hybrid AM/FM": key = "HybridRosette"; break;
+                case "AM Rosette / CV&C (2020)": key = "ClusteredVac"; break;
+                case "Uniform Rosette": key = "UniformRosette"; break;
+                case "Lattice-Based Screen Set": key = "LatticeRosette"; break;
+                case "Lattice-Based Screen Set / 2016": key = "Lattice2016"; break;
                 case "Ordered": key = "Ordered"; break;
                 case "Adaptive Hybrid": key = "AdaptiveHybrid"; break;
                 case "Fast": key = "Fast"; break;
@@ -2555,6 +2573,8 @@ namespace pyToneRIP
                 case "X2Y1": key = "X2Y1"; break;
                 case "Coupled ED": key = "CoupledED"; break;
                 case "Coupled ED (C/M)": key = "CoupledEDCM"; break;
+                case "Dot-aware ED": key = "DotAwareED"; break;
+                case "Dot-aware ED (QUAD range)": key = "DotAwareQuadRangeED"; break;
                 default: DitherDescriptionText.Text = string.Empty; return;
             }
             DitherDescriptionText.Text = LocalizationService.Get("DitherHelp." + key);
@@ -2834,6 +2854,7 @@ namespace pyToneRIP
             var input = RequiredOption(InputSourceBox, "input source");
             var calibrationEnabled = CalibrationEnabledBox.IsChecked == true;
             var dither = RequiredOption(DitherBox, "dither");
+
             if (AllowUnsupportedPpdCombinationsBox.IsChecked != true
                 && page.AllowedMedia != null && page.AllowedMedia.Count > 0
                 && !page.AllowedMedia.Any(id => string.Equals(
@@ -2851,6 +2872,7 @@ namespace pyToneRIP
             var active = curves.Count;
             var inks = LogicalInks();
             if (inks.Count == 0) throw new InvalidOperationException("At least one logical ink is required.");
+            if (!calibrationEnabled) ValidateSelectedScreenChoice(mode, inks);
             var mapping = new Dictionary<string, string>();
             foreach (var ink in inks)
             {
@@ -2902,7 +2924,7 @@ namespace pyToneRIP
                     ConditionFingerprint = !previewProfilePicked && !previewProfileRemoved ? originalConfiguration?.Preview?.ConditionFingerprint : null,
                     IccSha256 = !previewProfilePicked && !previewProfileRemoved ? originalConfiguration?.Preview?.IccSha256 : null,
                 },
-                Adjustments = new AdjustmentSelection { Gamma = (int)GammaSlider.Value, InkLimit = (int)InkLimitSlider.Value, Dither = dither.Id, ProcessingBits = Processing16BitBox.IsChecked == true ? 16 : 8 },
+                Adjustments = new AdjustmentSelection { Gamma = (int)GammaSlider.Value, InkLimit = (int)InkLimitSlider.Value, Dither = SelectedDitherId(dither.Id), ProcessingBits = Processing16BitBox.IsChecked == true ? 16 : 8, RosetteLpi = SelectedScreenLpi, RosetteAngle = SelectedScreenAngle, RosetteDesign = SelectedScreenDesign, ScreenPresetId = SelectedScreenPresetId },
                 Channels = new ChannelSelection { LogicalInks = inks, Routing = mapping },
                 Layout = new LayoutSelection { Sizing = sizing, WidthMm = OptionalNumber(WidthBox.Text), HeightMm = OptionalNumber(HeightBox.Text), ScalePercent = string.Equals(sizing, "fit", StringComparison.OrdinalIgnoreCase) ? null : OptionalNumber(ScaleBox.Text), Orientation = RequiredString(OrientationBox, "orientation"), Placement = placement, XMm = isOffset ? OptionalNumber(XBox.Text) : null, YMm = isOffset ? OptionalNumber(YBox.Text) : null, Resampling = RequiredString(ResamplingBox, "resampling"), ApplyRipLayout = ApplyRipLayoutBox.IsChecked == true },
                 Connection = new ConnectionSelection

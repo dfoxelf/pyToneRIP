@@ -350,7 +350,6 @@
   <data name="PreviewWindow.ProfileMismatch" xml:space="preserve"><value>ICC не соответствует сохранённым условиям печати.</value></data>
   <data name="PreviewWindow.PhysicalUnavailable" xml:space="preserve"><value>Физический статус принтера недоступен.</value></data>
   <data name="PreviewWindow.PhysicalUnconfirmed" xml:space="preserve"><value>Статус устройства не подтверждает завершение этого задания и выход листа.</value></data>
-  <data name="PreviewWindow.PhysicalCancelUnconfirmed" xml:space="preserve"><value>Принтер не подтвердил отмену. Повторите попытку или отмените задание на дисплее принтера.</value></data>
   <data name="PreviewWindow.DeviceOther" xml:space="preserve"><value>Принтер: другое состояние</value></data>
   <data name="PreviewWindow.DeviceUnknown" xml:space="preserve"><value>Принтер: состояние неизвестно</value></data>
   <data name="PreviewWindow.DeviceIdle" xml:space="preserve"><value>Принтер: свободен</value></data>
@@ -372,6 +371,217 @@
   <data name="PreviewWindow.PrintStartHelp" xml:space="preserve"><value>Стрелка указывает край листа, который печатается первым.</value></data>
   <data name="PreviewWindow.PhotoCrop" xml:space="preserve"><value>Тяните белые маркеры посередине сторон для обрезки; потяните наружу, чтобы вернуть скрытую часть. Угловые маркеры изменяют размер фото.</value></data>
   <data name="PreviewWindow.PhotoFill" xml:space="preserve"><value>Заполнить страницу</value></data>
+  <data name="Taskbar.Pin" xml:space="preserve"><value>Закрепить pyToneRIP на панели задач</value></data>
+  <data name="Taskbar.Dismiss" xml:space="preserve"><value>Не сейчас</value></data>
+  <data name="Taskbar.Manual" xml:space="preserve"><value>Для ручного закрепления нажмите правой кнопкой значок pyToneRIP на панели задач и выберите «Закрепить на панели задач».</value></data>
+  <data name="Rosette.Title" xml:space="preserve"><value>Растровая розетка</value></data>
+  <data name="Rosette.Frequency" xml:space="preserve"><value>Линиатура: {0:0.#} LPI</value></data>
+  <data name="Rosette.Angle" xml:space="preserve"><value>Базовый угол растра: {0:0.##}°</value></data>
+  <data name="DitherHelp.Rosette" xml:space="preserve"><value>Круглый AM-растр с переменным размером капли. Перекрытие растров нескольких каналов образует розетку. Предел линиатуры зависит от DPI.</value></data>
+  <data name="Rosette.HybridTitle" xml:space="preserve"><value>Гибридный растр</value></data>
+  <data name="DitherHelp.HybridRosette" xml:space="preserve"><value>Гибридный AM/FM-растр с переменной каплей: круглый AM в полутонах; в светах и тенях меняется число минимальных точек и пробелов. Начальный размер элемента рассчитывается по DPI.</value></data>
+  <data name="DitherHelp.UniformRosette" xml:space="preserve"><value>Экспериментальное согласование экранов QUAD-каналов. Линиатура задаёт верхнюю целевую частоту; фактические частоты и углы каналов различаются.</value></data>
+  <data name="Rosette.CoordinatedAngle" xml:space="preserve"><value>Угол: {0:0.#}°</value></data>
+  <data name="Rosette.UniformTitle" xml:space="preserve"><value>Uniform-rosette — экспериментальный</value></data>
+  <data name="Rosette.CvcTitle" xml:space="preserve"><value>CV&amp;C (2020)</value></data>
+  <data name="DitherHelp.ClusteredVac" xml:space="preserve"><value>Периодический кластерный растр Void and Cluster (2020). Полный порядок порогов балансирует рост точек между фиксированными ячейками. Адаптирован для черно-белых каналов QUAD и переменной капли; зрительный фильтр Гаусса.</value></data>
+  <data name="Screening.LatticeCutoff" xml:space="preserve"><value>Минимальная частота биений, LPI</value></data>
+  <data name="Screening.Value.parallelogram" xml:space="preserve"><value>Параллелограмм</value></data>
+  <data name="Screening.Value.euclidean_round" xml:space="preserve"><value>Круглая Euclidean</value></data>
+  <data name="Screening.AngleHelpSet" xml:space="preserve"><value>Это базовый угол всего набора экранов, а не отдельная регулировка канала K. При значении 45° выбранный Angle Set сохраняет базовую ориентацию: угол K равен 45° в исходном наборе, 37,5° в наборе 1 и 52,5° в наборе 2. Изменение ползунка с 45° на 50° прибавляет 5° к автоматически назначаемым углам. Введённые вручную углы сейчас имеют приоритет и считаются абсолютными. Точные построители могут дополнительно согласовать углы в своих допусках; фактические значения записываются в журнал печати.</value></data>
+  <data name="Screening.AngleAutoValue" xml:space="preserve"><value>Авто: {0}°</value></data>
+  <data name="Screening.Value.auto" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="Screening.Angle" xml:space="preserve"><value>Угол, °</value></data>
+  <data name="Screening.IntegerLevels" xml:space="preserve"><value>Введите целое число.</value></data>
+  <data name="Screening.PhaseHelp" xml:space="preserve"><value>U и V — две оси растра данного канала. 100% соответствует одному полному периоду. Ручные фазы могут изменить выбранный тип центра розетки.</value></data>
+  <data name="Screening.Value.diamond_6" xml:space="preserve"><value>Повёрнутый квадрат — таблица V (до 6 каналов)</value></data>
+  <data name="Screening.LatticeRegular" xml:space="preserve"><value>Требовать целочисленные периоды всех экранов</value></data>
+  <data name="Screening.PrecisionHelp" xml:space="preserve"><value>Строгие допуски и большее число позиций могут увеличить время подготовки и расход памяти. Фактические частоты и углы записываются в журнал печати. Позиции экрана не означают измеренные градации серого.</value></data>
+  <data name="Screening.AngleSetValue" xml:space="preserve"><value>Набор: {0}°</value></data>
+  <data name="Screening.LatticeRegularHelp" xml:space="preserve"><value>Если флажок снят, допускается выборка дробных ячеек внутри точного целочисленного общего периода. Субпиксельное позиционирование не предполагается. Нижняя граница спектра проверяется; регулярность и векторы частот пишутся в журнал. Для большего числа каналов могут понадобиться более высокие DPI или максимальные LPI. Набору square-7 нужно отношение частот не меньше 1,803, diamond-6 — не меньше 1,582.</value></data>
+  <data name="Screening.Value.simple_round" xml:space="preserve"><value>Простая круглая</value></data>
+  <data name="Rosette.Lattice2016Title" xml:space="preserve"><value>Lattice-Based / IEEE 2016</value></data>
+  <data name="DitherHelp.BalancedRosette" xml:space="preserve"><value>Наш построитель автоматически подбирает фазы дополнительных каналов, балансируя номинальное перекрытие чернил по всей входной шкале QUAD. Оптический результат зависит от конкретных чернил и бумаги.</value></data>
+  <data name="Screening.LatticeAngleDeviation" xml:space="preserve"><value>Максимальное отклонение угла ячейки от 90°, градусы</value></data>
+  <data name="Screening.MinimumDot" xml:space="preserve"><value>Минимальный диаметр точки гибрида, пикселей грубой оси (0 = авто)</value></data>
+  <data name="Screening.Algorithm.AdaptivePrecision" xml:space="preserve"><value>AM — адаптивный рост круглых точек (эксп.)</value></data>
+  <data name="Screening.Center" xml:space="preserve"><value>Центр розетки</value></data>
+  <data name="Screening.Algorithm.RationalSupercell" xml:space="preserve"><value>AM — рациональная суперъячейка (эксп.)</value></data>
+  <data name="Screening.Value.fixed_max" xml:space="preserve"><value>Наибольшая настроенная капля</value></data>
+  <data name="Screening.Value.octagon_6" xml:space="preserve"><value>Octagon — таблица II A (до 6 каналов)</value></data>
+  <data name="Screening.Algorithm.PrecisionRosette" xml:space="preserve"><value>AM — замкнутая розетка (эксп.)</value></data>
+  <data name="Screening.Value.square_7" xml:space="preserve"><value>Square — таблица IV (до 7 каналов)</value></data>
+  <data name="DitherHelp.AdaptivePrecision" xml:space="preserve"><value>Наш построитель выравнивает заполнение ячеек разной пиксельной площади и согласует очередность роста точек с одинаковым покрытием. Геометрия каналов согласуется; подготовка дольше прямого расчёта формы точки.</value></data>
+  <data name="Screening.LatticeSet" xml:space="preserve"><value>Набор экранов</value></data>
+  <data name="Screening.Value.variable" xml:space="preserve"><value>Переменная капля</value></data>
+  <data name="Rosette.LatticeTitle" xml:space="preserve"><value>Lattice-Based — экспериментальный</value></data>
+  <data name="Screening.Value.set_1" xml:space="preserve"><value>C 7.5° / M 67.5° / Y 22.5° / K 37.5°</value></data>
+  <data name="Screening.Value.rectangular" xml:space="preserve"><value>Прямоугольный (2:1)</value></data>
+  <data name="Screening.Value.clear_centered" xml:space="preserve"><value>Светлый центр</value></data>
+  <data name="Screening.ToneLevels" xml:space="preserve"><value>Минимум позиций порогового экрана</value></data>
+  <data name="DitherHelp.LatticeRosette" xml:space="preserve"><value>Экспериментальные согласованные экраны каналов QUAD. Линиатура задаёт верхнюю целевую частоту; фактические частоты и углы отличаются по каналам.</value></data>
+  <data name="Screening.MinimumDotTooLarge" xml:space="preserve"><value>Минимальная точка гибрида занимает не меньше половины ячейки. Уменьшите её диаметр или линиатуру.</value></data>
+  <data name="Screening.AddressableDpi" xml:space="preserve"><value>Адресуемый растр: {0} × {1} DPI</value></data>
+  <data name="Screening.AngleTargetValue" xml:space="preserve"><value>Цель: {0}°</value></data>
+  <data name="Screening.Value.set_2" xml:space="preserve"><value>C 22.5° / M 82.5° / Y 7.5° / K 52.5°</value></data>
+  <data name="Screening.PrimaryHelp" xml:space="preserve"><value>Отметьте ровно три основных канала или оставьте все флажки снятыми для автоматического выбора. Они получают основную тройку углов; остальные каналы занимают свободные угловые промежутки.</value></data>
+  <data name="Screening.LatticeInter" xml:space="preserve"><value>Максимальное отношение частот между экранами</value></data>
+  <data name="Screening.PhaseU" xml:space="preserve"><value>Фаза U, %</value></data>
+  <data name="Screening.Value.custom" xml:space="preserve"><value>Значения по каналам</value></data>
+  <data name="Screening.Reset" xml:space="preserve"><value>Сбросить дополнительные параметры</value></data>
+  <data name="Screening.Value.dot_centered" xml:space="preserve"><value>Заполненный центр</value></data>
+  <data name="Screening.AngleJointHelp" xml:space="preserve"><value>Окончательный угол канала определяется совместным построением экранов. Если показано значение из набора, это начальная ориентация Angle Set, а не рассчитанный итоговый угол: активные каналы QUAD и основная тройка могут изменить назначение. Фактические углы записываются в журнал печати. В доступном для ввода поле число задаёт ручной абсолютный целевой угол; очистка возвращает автоматический выбор.</value></data>
+  <data name="Screening.Ink" xml:space="preserve"><value>Канал</value></data>
+  <data name="DitherHelp.PrecisionRosette" xml:space="preserve"><value>Наш построитель совместно замыкает основную тройку экранов в частотной области. Дополнительные каналы согласуются в заданных допусках. Незаметность муара для любого сочетания чернил не гарантируется.</value></data>
+  <data name="Screening.Algorithm.BalancedRosette" xml:space="preserve"><value>AM — совместное размещение (эксп.)</value></data>
+  <data name="Screening.PhaseV" xml:space="preserve"><value>Фаза V, %</value></data>
+  <data name="Screening.AngleSet" xml:space="preserve"><value>Набор углов</value></data>
+  <data name="Screening.LatticeMaximum" xml:space="preserve"><value>Максимальная линиатура экрана: {0:0.#} LPI</value></data>
+  <data name="Screening.AngleTargetHelp" xml:space="preserve"><value>Светлым текстом показан целевой автоматический угол из Angle Set с учётом базового ползунка. Фактический угол может отличаться в заданных допусках. Пустое поле сохраняет автоматический выбор; введённое число задаёт ручной абсолютный целевой угол. Фактические углы записываются в журнал печати.</value></data>
+  <data name="Screening.DropMode" xml:space="preserve"><value>Выбор капель</value></data>
+  <data name="Screening.FrequencyAccuracy" xml:space="preserve"><value>Допуск согласования частот, LPI</value></data>
+  <data name="Screening.Value.square" xml:space="preserve"><value>Квадратный / повёрнутый квадратный</value></data>
+  <data name="Screening.LatticeBasis" xml:space="preserve"><value>Семейство базисной решётки</value></data>
+  <data name="DitherHelp.Lattice2016" xml:space="preserve"><value>Полный метод построения геометрии решёток: опубликованные Octagon, квадратный и повёрнутый наборы либо автоматический поиск для N каналов. Круглые точки; проверки спектрального порога, симметрии и целочисленных периодов. Математическая граница относится к периодическим экранам, а не к узорам исходного фото или механическим дефектам.</value></data>
+  <data name="Screening.LatticeCustomBasis" xml:space="preserve"><value>Целочисленная матрица пространственного базиса K, положительный определитель</value></data>
+  <data name="Screening.AngleHelpCoordinated" xml:space="preserve"><value>Задаёт желаемый поворот общего базиса всего набора экранов. Углы отдельных каналов определяются совместным построением, поэтому это значение не является углом K. Из-за целочисленной сетки фактический поворот может отличаться. Фактические углы каналов записываются в журнал печати.</value></data>
+  <data name="Screening.LatticeIntra" xml:space="preserve"><value>Максимальное отношение частот внутри экрана</value></data>
+  <data name="Screening.DotShape" xml:space="preserve"><value>Форма круглой точки</value></data>
+  <data name="Screening.PhaseSteps" xml:space="preserve"><value>Сетка автоматической фазы, шагов на ось</value></data>
+  <data name="Screening.Value.custom_basis" xml:space="preserve"><value>Произвольный целочисленный базис</value></data>
+  <data name="Screening.LatticeMinimum" xml:space="preserve"><value>Минимальная линиатура (0 = половина максимальной)</value></data>
+  <data name="Screening.Channels" xml:space="preserve"><value>Растры каналов</value></data>
+  <data name="Screening.AngleHelpCvc" xml:space="preserve"><value>Заданный угол общего экрана CV&amp;C. Поворачивает экран, используемый каналами, а не отдельно канал K. Окончательный доступный угол определяется конечной растровой сеткой и записывается в журнал печати.</value></data>
+  <data name="Screening.Value.legacy" xml:space="preserve"><value>C 15° / M 75° / Y 0° / K 45°</value></data>
+  <data name="DitherHelp.RationalSupercell" xml:space="preserve"><value>Наш построитель квадратных рациональных экранов с согласованными отклонениями частот и явными допусками. Круглые точки; подача по QUAD сохраняется.</value></data>
+  <data name="Screening.FrequencyDeviation" xml:space="preserve"><value>Отклонение линиатуры, %</value></data>
+  <data name="Screening.AngleAccuracy" xml:space="preserve"><value>Допуск угла, градусы</value></data>
+  <data name="Screening.AngleAutoHelp" xml:space="preserve"><value>Светлым текстом показан текущий автоматический угол из Angle Set с учётом базового ползунка. Оставьте поле пустым, чтобы угол следовал за набором. Введённое число задаёт ручной абсолютный угол данного канала; очистите поле для возврата к автоматическому выбору. Подсказанное значение не сохраняется как ручное.</value></data>
+  <data name="Screening.Range" xml:space="preserve"><value>Введите число от {0} до {1}.</value></data>
+  <data name="Screening.LatticeHelp" xml:space="preserve"><value>Построение по IEEE 2016: ограничивает биения экранов всех порядков в периодической модели. Порог, диапазон линиатур, симметрия и пиксельные периоды должны быть совместимы. Фактические значения записываются в журнал печати.</value></data>
+  <data name="Screening.AngleJointValue" xml:space="preserve"><value>Подбор</value></data>
+  <data name="Screening.AutoChannelHelp" xml:space="preserve"><value>Пустые поля линиатуры и угла означают автоматический выбор. Режимы общей спектральной решётки согласуют эти значения автоматически и допускают только изменение фаз.</value></data>
+  <data name="Screening.AngleHelpLattice2016" xml:space="preserve"><value>Желаемый поворот общей решётки, а не отдельный угол K. В автоматическом построении это целевой поворот базиса. Для опубликованных наборов Octagon, Square и Rotated Square значение 45° сохраняет ориентацию из статьи; отклонение от 45° задаёт поворот всего набора. Итоговая решётка должна также удовлетворять условиям пиксельной сетки, частот и симметрии, поэтому фактические углы могут отличаться и записываются в журнал печати.</value></data>
+  <data name="Screening.Value.design" xml:space="preserve"><value>Автоматическое построение для N каналов</value></data>
+  <data name="Screening.LatticeSingular" xml:space="preserve"><value>Определитель матрицы пространственного базиса должен быть положительным.</value></data>
+  <data name="Screening.LatticeUpperBoundError" xml:space="preserve"><value>{0}: при пороге биений {1:0.##} LPI максимальная линиатура должна быть не меньше {2:0.###} LPI; сейчас {3:0.##} LPI. Пиксельная сетка может потребовать большего значения. Увеличьте максимальные LPI или уменьшите порог биений.</value></data>
+  <data name="ScreenEditor.AdvancedButton" xml:space="preserve"><value>Дополнительные параметры</value></data>
+  <data name="ScreenEditor.Advanced.AngleAccuracy" xml:space="preserve"><value>Допуск угла, °</value></data>
+  <data name="ScreenEditor.Advanced.AngleSet" xml:space="preserve"><value>Набор углов</value></data>
+  <data name="ScreenEditor.Advanced.BasisMatrix" xml:space="preserve"><value>Целочисленная матрица базиса</value></data>
+  <data name="ScreenEditor.Advanced.Center" xml:space="preserve"><value>Центр розетки</value></data>
+  <data name="ScreenEditor.Advanced.DotShape" xml:space="preserve"><value>Форма точки</value></data>
+  <data name="ScreenEditor.Advanced.DropMode" xml:space="preserve"><value>Выбор капли</value></data>
+  <data name="ScreenEditor.Advanced.FrequencyAccuracy" xml:space="preserve"><value>Допуск частоты, LPI</value></data>
+  <data name="ScreenEditor.Advanced.FrequencyDeviation" xml:space="preserve"><value>Отклонение линиатуры, %</value></data>
+  <data name="ScreenEditor.Advanced.LatticeAngleDeviation" xml:space="preserve"><value>Отклонение от 90°, °</value></data>
+  <data name="ScreenEditor.Advanced.LatticeBasis" xml:space="preserve"><value>Базис</value></data>
+  <data name="ScreenEditor.Advanced.LatticeCutoff" xml:space="preserve"><value>Порог биений, LPI</value></data>
+  <data name="ScreenEditor.Advanced.LatticeInterscreen" xml:space="preserve"><value>Отношение частот экранов</value></data>
+  <data name="ScreenEditor.Advanced.LatticeIntrascreen" xml:space="preserve"><value>Отношение частот внутри экрана</value></data>
+  <data name="ScreenEditor.Advanced.LatticeMinimumLpi" xml:space="preserve"><value>Минимальная линиатура, LPI</value></data>
+  <data name="ScreenEditor.Advanced.LatticeRequireRegular" xml:space="preserve"><value>Регулярные экраны</value></data>
+  <data name="ScreenEditor.Advanced.LatticeSet" xml:space="preserve"><value>Набор экранов</value></data>
+  <data name="ScreenEditor.Advanced.MinimumDotPixels" xml:space="preserve"><value>Минимальный диаметр, px</value></data>
+  <data name="ScreenEditor.Advanced.PhaseSteps" xml:space="preserve"><value>Шагов сетки фаз</value></data>
+  <data name="ScreenEditor.Advanced.ToneLevels" xml:space="preserve"><value>Позиций порога</value></data>
+  <data name="ScreenEditor.Advanced.auto" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="ScreenEditor.Advanced.clear_centered" xml:space="preserve"><value>Пустой центр</value></data>
+  <data name="ScreenEditor.Advanced.custom" xml:space="preserve"><value>Свои углы каналов</value></data>
+  <data name="ScreenEditor.Advanced.custom_basis" xml:space="preserve"><value>Свой базис</value></data>
+  <data name="ScreenEditor.Advanced.design" xml:space="preserve"><value>Автоматический расчёт</value></data>
+  <data name="ScreenEditor.Advanced.diamond_6" xml:space="preserve"><value>Ромб (до 6)</value></data>
+  <data name="ScreenEditor.Advanced.dot_centered" xml:space="preserve"><value>Заполненный центр</value></data>
+  <data name="ScreenEditor.Advanced.euclidean_round" xml:space="preserve"><value>Евклидова круглая</value></data>
+  <data name="ScreenEditor.Advanced.fixed_max" xml:space="preserve"><value>Самая крупная капля</value></data>
+  <data name="ScreenEditor.Advanced.legacy" xml:space="preserve"><value>C 15° / M 75° / Y 0° / K 45°</value></data>
+  <data name="ScreenEditor.Advanced.octagon_6" xml:space="preserve"><value>Восьмиугольник (до 6)</value></data>
+  <data name="ScreenEditor.Advanced.parallelogram" xml:space="preserve"><value>Параллелограмм</value></data>
+  <data name="ScreenEditor.Advanced.rectangular" xml:space="preserve"><value>Прямоугольный базис</value></data>
+  <data name="ScreenEditor.Advanced.set_1" xml:space="preserve"><value>C 7.5° / M 67.5° / Y 22.5° / K 37.5°</value></data>
+  <data name="ScreenEditor.Advanced.set_2" xml:space="preserve"><value>C 22.5° / M 82.5° / Y 7.5° / K 52.5°</value></data>
+  <data name="ScreenEditor.Advanced.simple_round" xml:space="preserve"><value>Простая круглая</value></data>
+  <data name="ScreenEditor.Advanced.square" xml:space="preserve"><value>Квадратный базис</value></data>
+  <data name="ScreenEditor.Advanced.square_7" xml:space="preserve"><value>Квадрат (до 7)</value></data>
+  <data name="ScreenEditor.Advanced.variable" xml:space="preserve"><value>Переменная капля</value></data>
+  <data name="ScreenEditor.AlgorithmLabel" xml:space="preserve"><value>Алгоритм</value></data>
+  <data name="ScreenEditor.Algorithm.Adaptive" xml:space="preserve"><value>AM · адаптивные точки</value></data>
+  <data name="ScreenEditor.Algorithm.Balanced" xml:space="preserve"><value>AM · сбалансированное наложение</value></data>
+  <data name="ScreenEditor.Algorithm.Classic" xml:space="preserve"><value>AM · классическая розетка</value></data>
+  <data name="ScreenEditor.Algorithm.Hybrid" xml:space="preserve"><value>AM/FM · гибридный</value></data>
+  <data name="ScreenEditor.Algorithm.Lattice" xml:space="preserve"><value>Решётчатые экраны</value></data>
+  <data name="ScreenEditor.Algorithm.Precision" xml:space="preserve"><value>AM · замкнутая розетка</value></data>
+  <data name="ScreenEditor.Algorithm.Rational" xml:space="preserve"><value>AM · рациональная суперъячейка</value></data>
+  <data name="ScreenEditor.Algorithm.Uniform" xml:space="preserve"><value>Равномерная розетка</value></data>
+  <data name="ScreenEditor.Applied" xml:space="preserve"><value>Пресет растра применён: {0}</value></data>
+  <data name="ScreenEditor.Apply" xml:space="preserve"><value>Применить к принтеру</value></data>
+  <data name="ScreenEditor.AutoLpiHelp" xml:space="preserve"><value>Оставьте пустым для общей линиатуры LPI.</value></data>
+  <data name="ScreenEditor.CannotOpen" xml:space="preserve"><value>Windows не удалось открыть редактор растров.</value></data>
+  <data name="ScreenEditor.ChannelSummary" xml:space="preserve"><value>{0}: {1:0.###} LPI / {2:0.###}°</value></data>
+  <data name="ScreenEditor.Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="ScreenEditor.Copy" xml:space="preserve"><value> — копия</value></data>
+  <data name="ScreenEditor.CurrentSettings" xml:space="preserve"><value>Текущая настройка</value></data>
+  <data name="ScreenEditor.DemandHelp" xml:space="preserve"><value>Заполнение канала без QUAD.</value></data>
+  <data name="ScreenEditor.DotView" xml:space="preserve"><value>Вид точек</value></data>
+  <data name="ScreenEditor.Duplicate" xml:space="preserve"><value>Создать копию</value></data>
+  <data name="ScreenEditor.Error" xml:space="preserve"><value>Операция не выполнена. Проверьте настройки или файл. Подробности в журнале менеджера.</value></data>
+  <data name="ScreenEditor.ExactPixels" xml:space="preserve"><value>Точные пиксели RIP</value></data>
+  <data name="ScreenEditor.ExportJson" xml:space="preserve"><value>Экспорт JSON</value></data>
+  <data name="ScreenEditor.Field" xml:space="preserve"><value>Поле</value></data>
+  <data name="ScreenEditor.Gradient" xml:space="preserve"><value>Градиент</value></data>
+  <data name="ScreenEditor.InvalidPreset" xml:space="preserve"><value>Пресет несовместим с этим принтером или режимом.</value></data>
+  <data name="ScreenEditor.InvalidValue" xml:space="preserve"><value>Некорректное значение: {0}.</value></data>
+  <data name="ScreenEditor.LoadPhoto" xml:space="preserve"><value>Загрузить фото</value></data>
+  <data name="ScreenEditor.LoadQuad" xml:space="preserve"><value>Загрузить QUAD</value></data>
+  <data name="ScreenEditor.LoadingPhoto" xml:space="preserve"><value>Чтение фото…</value></data>
+  <data name="ScreenEditor.Macro" xml:space="preserve"><value>Макроструктура</value></data>
+  <data name="ScreenEditor.ManagerHelp" xml:space="preserve"><value>Создать и проверить пресеты растра для выбранного принтера.</value></data>
+  <data name="ScreenEditor.Micro" xml:space="preserve"><value>Микроструктура</value></data>
+  <data name="ScreenEditor.MissingMetadata" xml:space="preserve"><value>Пересоберите ресурсы моделей: отсутствуют данные капель редактора.</value></data>
+  <data name="ScreenEditor.MonoHelp" xml:space="preserve"><value>Нейтральный серый с отдельной относительной силой каждого канала. QUAD не содержит концентраций чернил. Это не измеренный softproof.</value></data>
+  <data name="ScreenEditor.Monochrome" xml:space="preserve"><value>Монохромное отображение</value></data>
+  <data name="ScreenEditor.NewScreen" xml:space="preserve"><value>Новый растр</value></data>
+  <data name="ScreenEditor.NoLattice" xml:space="preserve"><value>Набор экранов не удовлетворяет ограничениям. Измените LPI, порог биений или симметрию. Подробности в журнале менеджера.</value></data>
+  <data name="ScreenEditor.OpenJson" xml:space="preserve"><value>Открыть JSON</value></data>
+  <data name="ScreenEditor.Phase" xml:space="preserve"><value>Фаза {0} (0–1)</value></data>
+  <data name="ScreenEditor.Photo" xml:space="preserve"><value>Фото</value></data>
+  <data name="ScreenEditor.PhotoWidth" xml:space="preserve"><value>Ширина фото, мм</value></data>
+  <data name="ScreenEditor.PositiveSize" xml:space="preserve"><value>Физические размеры должны быть положительными.</value></data>
+  <data name="ScreenEditor.Preparing" xml:space="preserve"><value>Подготовка экранов для этих параметров…</value></data>
+  <data name="ScreenEditor.PresetName" xml:space="preserve"><value>Имя пресета</value></data>
+  <data name="ScreenEditor.Primary" xml:space="preserve"><value>Основной</value></data>
+  <data name="ScreenEditor.PrimaryHelp" xml:space="preserve"><value>Выберите три основных канала либо ни одного для автовыбора. Они определяют основную тройку углов.</value></data>
+  <data name="ScreenEditor.PrintMode" xml:space="preserve"><value>Режим печати</value></data>
+  <data name="ScreenEditor.PrinterChanged" xml:space="preserve"><value>Режим или каналы принтера изменились. Пресет сохранён, но не применён.</value></data>
+  <data name="ScreenEditor.PrinterRemoved" xml:space="preserve"><value>Принтер удалён. Пресет сохранён, но не применён.</value></data>
+  <data name="ScreenEditor.RasterSummary" xml:space="preserve"><value>{0:0.##} × {1:0.##} мм · {2} × {3} DPI · {4} бит</value></data>
+  <data name="ScreenEditor.Region" xml:space="preserve"><value>Область, мм</value></data>
+  <data name="ScreenEditor.Rotation" xml:space="preserve"><value>Поворот набора: {0}°</value></data>
+  <data name="ScreenEditor.SaveFirst" xml:space="preserve"><value>Сначала сохраните настройки принтера.</value></data>
+  <data name="ScreenEditor.SavePreset" xml:space="preserve"><value>Сохранить пресет</value></data>
+  <data name="ScreenEditor.Saved" xml:space="preserve"><value>Пресет сохранён: {0}</value></data>
+  <data name="ScreenEditor.SavedPresets" xml:space="preserve"><value>Сохранённые пресеты</value></data>
+  <data name="ScreenEditor.Set" xml:space="preserve"><value>Набор</value></data>
+  <data name="ScreenEditor.SmoothDrops" xml:space="preserve"><value>Сглаженные капли</value></data>
+  <data name="ScreenEditor.Statistics" xml:space="preserve"><value>Подготовка: {0} мс · область: {1} мс · новые тайлы: {2} · в кэше: {3}</value></data>
+  <data name="ScreenEditor.Strength" xml:space="preserve"><value>Относительная сила чернил: {0}%</value></data>
+  <data name="ScreenEditor.StrengthHelp" xml:space="preserve"><value>Только отображение, 0–100%. Меньшие значения — более светлые чернила; 100% — самый тёмный эталон. Печать не меняется.</value></data>
+  <data name="ScreenEditor.Title" xml:space="preserve"><value>Редактор растров</value></data>
+  <data name="ScreenEditor.Updating" xml:space="preserve"><value>Обновление видимой области…</value></data>
+  <data name="ScreenEditor.ViewHelp" xml:space="preserve"><value>Колесо — масштаб, перетаскивание — движение. Сглаженные капли показывают условную форму; пиксели RIP — точную сетку. Цвет наложения приблизительный.</value></data>
+  <data name="ScreenEditor.Wait" xml:space="preserve"><value>Дождитесь подготовки экрана.</value></data>
+  <data name="ScreenEditor.WheelHelp" xml:space="preserve"><value>Тяните стрелку канала или внешнее кольцо. Поворот: 0–360°. Период экрана 90° нормализуется при сохранении.</value></data>
+  <data name="ScreenEditor.Tone" xml:space="preserve"><value>Входной уровень / заполнение: {0}%</value></data>
+  <data name="ScreenEditor.PresetPrompt" xml:space="preserve"><value>Выберите сохранённый пресет</value></data>
+  <data name="ScreenEditor.PresetRequired" xml:space="preserve"><value>Создайте или выберите совместимый пресет в редакторе растров.</value></data>
+  <data name="ScreenEditor.PlayRotation" xml:space="preserve"><value>Запустить плавное вращение растра</value></data>
+  <data name="ScreenEditor.PauseRotation" xml:space="preserve"><value>Остановить вращение на текущем отображаемом кадре</value></data>
+  <data name="ScreenEditor.PhotoIntensity" xml:space="preserve"><value>Интенсивность канала: {0}%</value></data>
+  <data name="ScreenEditor.PhotoDemandHelp" xml:space="preserve"><value>Интенсивность канала фотографии после применения кривых QUAD, если они включены. 100% сохраняет исходное значение; 0% отключает канал.</value></data>
+  <data name="ScreenEditor.ApplyHelp" xml:space="preserve"><value>Сохраняет текущий пресет, назначает его и выбранный алгоритм дизеринга принтеру и закрывает редактор. Печать не запускается.</value></data>
+  <data name="ScreenEditor.InputSource" xml:space="preserve"><value>Источник изображения</value></data>
+  <data name="DitherHelp.DotAwareED" xml:space="preserve"><value>Совместная обработка всех каналов на основе Coupled ED. Предпочитает промежутки между точками других каналов, учитывает размеры капель и допускает перекрытия в плотных тонах. Оптическая плотность чернил отдельно не моделируется.</value></data>
+  <data name="DitherHelp.DotAwareQuadRangeED" xml:space="preserve"><value>Dot-aware ED с оценкой относительной роли чернил по основным диапазонам действующих кривых QUAD. Слабые хвосты имеют меньший вес. Оценка влияет на приоритет размещения капель, а не на заданное количество чернил; это не измеренная светлота Lab.</value></data>
   <data name="PrinterInfo.Read.Content" xml:space="preserve"><value>Считать информацию о принтере</value></data>
   <data name="PrinterInfo.Help.Text" xml:space="preserve"><value>Чтение сведений, которые выбранный принтер передаёт по USB или сети.</value></data>
   <data name="PrinterInfo.Title.Text" xml:space="preserve"><value>Информация о принтере</value></data>
@@ -403,8 +613,6 @@
   <data name="PrinterInfo.Unsupported" xml:space="preserve"><value>Не поддерживается или нет ответа</value></data>
   <data name="PrinterInfo.Source" xml:space="preserve"><value>Источник</value></data>
   <data name="MainPage.CancelJob.Content"><value>Отменить задание</value></data>
-  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>У выбранного принтера нет активного задания.</value></data>
-  <data name="MainPage.CancelJobFailed" xml:space="preserve"><value>Не удалось отменить задание. Проверьте подключение принтера и попробуйте ещё раз.</value></data>
   <data name="Network.Search"><value>Найти принтеры</value></data>
   <data name="Network.Device"><value>Выберите найденный принтер</value></data>
   <data name="Network.DeviceHint"><value>В списке показаны модель и IP-адрес каждого принтера.</value></data>

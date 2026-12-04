@@ -21,8 +21,92 @@ namespace pyToneRIP
 {
     public sealed partial class MainPage : Page
     {
+        internal const string TaskbarOfferSetting = "OfferTaskbarPinOnNextLaunch";
+        private bool taskbarPinPending;
+
+        // An installer only records intent. The OS request belongs to an
+        // explicit click in the foreground packaged app, never to prelaunch.
+        internal async Task OfferTaskbarPinIfRequestedAsync()
+        {
+            var settings = ApplicationData.Current.LocalSettings.Values;
+            if (!settings.TryGetValue(TaskbarOfferSetting, out var offer) || !(offer is bool requested) || !requested)
+                return;
+            settings.Remove(TaskbarOfferSetting); // One offer per explicit installer selection.
+            try
+            {
+                if (!Windows.Foundation.Metadata.ApiInformation.IsTypePresent("Windows.UI.Shell.TaskbarManager"))
+                    return;
+                var manager = Windows.UI.Shell.TaskbarManager.GetDefault();
+                if (!manager.IsSupported || !manager.IsPinningAllowed || await manager.IsCurrentAppPinnedAsync())
+                    return;
+                if ((await Package.Current.GetAppListEntriesAsync()).Count == 0)
+                    return;
+                // Disabled notifications can silently prevent the OS prompt.
+                if (Windows.UI.Notifications.ToastNotificationManager.CreateToastNotifier().Setting !=
+                    Windows.UI.Notifications.NotificationSetting.Enabled)
+                    return;
+                TaskbarPinButton.Content = LocalizationService.Get("Taskbar.Pin");
+                TaskbarDismissButton.Content = LocalizationService.Get("Taskbar.Dismiss");
+                TaskbarPinOffer.Visibility = Visibility.Visible;
+            }
+            catch (Exception error)
+            {
+                ManagerLogger.WriteException("Checking taskbar pinning availability", error);
+            }
+        }
+
+        private async void PinToTaskbar(object sender, RoutedEventArgs args)
+        {
+            if (taskbarPinPending) return;
+            taskbarPinPending = true;
+            TaskbarPinButton.IsEnabled = false;
+            try
+            {
+                var manager = Windows.UI.Shell.TaskbarManager.GetDefault();
+                if (await manager.IsCurrentAppPinnedAsync())
+                {
+                    TaskbarPinOffer.Visibility = Visibility.Collapsed;
+                    return;
+                }
+                // Recheck after the await: the window or policy may have changed.
+                if (!manager.IsSupported || !manager.IsPinningAllowed || !Window.Current.Visible ||
+                    TaskbarPinOffer.Visibility != Visibility.Visible ||
+                    Window.Current.CoreWindow.ActivationMode !=
+                        Windows.UI.Core.CoreWindowActivationMode.ActivatedInForeground ||
+                    Windows.UI.Notifications.ToastNotificationManager.CreateToastNotifier().Setting !=
+                        Windows.UI.Notifications.NotificationSetting.Enabled)
+                {
+                    ShowTaskbarManualHelp();
+                    return;
+                }
+                if (await manager.RequestPinCurrentAppAsync())
+                    TaskbarPinOffer.Visibility = Visibility.Collapsed;
+                else
+                    // False includes declining and OS restrictions; do not claim a cause.
+                    ShowTaskbarManualHelp();
+            }
+            catch (Exception error)
+            {
+                // Older Windows may require a Microsoft-issued LAF token.
+                // Do not fabricate a token or bypass the OS restriction.
+                ManagerLogger.WriteException("Requesting taskbar pinning", error);
+                ShowTaskbarManualHelp();
+            }
+            finally { taskbarPinPending = false; }
+        }
+
+        private void ShowTaskbarManualHelp()
+        {
+            TaskbarPinButton.Visibility = Visibility.Collapsed;
+            TaskbarPinHelp.Text = LocalizationService.Get("Taskbar.Manual");
+            TaskbarPinHelp.Visibility = Visibility.Visible;
+        }
+
+        private void DismissTaskbarPin(object sender, RoutedEventArgs args) =>
+            TaskbarPinOffer.Visibility = Visibility.Collapsed;
+
         private const string RuntimeReadinessSetting = "RuntimeReadinessContract";
-        private const string RuntimeReadinessContract = "cython-kernels-v1";
+        private const string RuntimeReadinessContract = "managed-rip-v2";
         private CapabilityExport capabilities;
         private PrinterInstanceRegistry registry;
         private readonly DispatcherTimer networkTimer;
@@ -473,6 +557,10 @@ namespace pyToneRIP
                     case "preferences": item.Text = LocalizationService.Get("MainPage.Preferences.Label"); break;
                     case "rename": item.Text = LocalizationService.Get("MainPage.Rename.Label"); break;
                     case "remove": item.Text = LocalizationService.Get("MainPage.Remove.Label"); break;
+                    case "screen-editor":
+                        item.Text = ScreenEditorTitle;
+                        item.IsEnabled = selected.Configured && !printerLifecycleRunning && !screenEditorQueues.Contains(selected.PrinterUri ?? selected.QueueName);
+                        break;
                     case "default":
                         item.Text = LocalizationService.Get("MainPage.SetDefault.Label");
                         item.IsEnabled = CanSetDefaultPrinter(selected);
@@ -494,8 +582,8 @@ namespace pyToneRIP
                             var windowsJob = await QueueHelperClient.HasCancelableJobAsync(
                                 selected.QueueName);
                             if (ReferenceEquals(menu.Target, target))
-                                item.IsEnabled = !printCancellationRunning && (windowsJob || ripJobs == 1
-                                    || runningRipJobs == 1);
+                                item.IsEnabled = windowsJob || ripJobs == 1
+                                    || runningRipJobs == 1;
                         }
                         catch (Exception error)
                         {
@@ -508,14 +596,15 @@ namespace pyToneRIP
         }
 
         private bool printCancellationRunning;
-        private bool cancellationCheckRunning;
 
         private void UpdateSelectedPrinterActions()
         {
             var selected = PrinterList.SelectedItem as PrinterInstanceRecord;
             OpenJobsButton.IsEnabled = selected != null;
-            CancelJobButton.IsEnabled = false;
-            _ = RefreshCancelJobAvailabilityAsync();
+            CancelJobButton.IsEnabled = selected != null && !printCancellationRunning;
+            ScreenEditorButton.Label = ScreenEditorTitle;
+            ToolTipService.SetToolTip(ScreenEditorButton, ScreenEditorHint);
+            ScreenEditorButton.IsEnabled = selected?.Configured == true && !printerLifecycleRunning && !screenEditorQueues.Contains(selected.PrinterUri ?? selected.QueueName);
             SetDefaultPrinterButton.IsEnabled = CanSetDefaultPrinter(selected);
         }
 
@@ -523,36 +612,6 @@ namespace pyToneRIP
         {
             return printer != null && !printer.IsSystemDefault
                 && !printerLifecycleRunning && !defaultPrinterChangeRunning;
-        }
-
-        private async Task RefreshCancelJobAvailabilityAsync()
-        {
-            if (cancellationCheckRunning || printCancellationRunning) return;
-            cancellationCheckRunning = true;
-            PrinterInstanceRecord selected = null;
-            try
-            {
-                selected = PrinterList.SelectedItem as PrinterInstanceRecord;
-                if (selected == null) { CancelJobButton.IsEnabled = false; return; }
-                var activities = await JobProgressReader.ReadActiveJobActivitiesAsync();
-                var matching = activities.Where(activity => string.Equals(activity.QueueName,
-                    selected.QueueName, StringComparison.OrdinalIgnoreCase)).ToList();
-                var available = matching.Count == 1 || matching.Count(activity => activity.State != "Queued") == 1;
-                available |= await QueueHelperClient.HasCancelableJobAsync(selected.QueueName);
-                if (ReferenceEquals(PrinterList.SelectedItem, selected))
-                    CancelJobButton.IsEnabled = available && !printCancellationRunning;
-            }
-            catch (Exception error)
-            {
-                if (ReferenceEquals(PrinterList.SelectedItem, selected)) CancelJobButton.IsEnabled = false;
-                ManagerLogger.WriteException("Checking current print job", error);
-            }
-            finally
-            {
-                cancellationCheckRunning = false;
-                if (!ReferenceEquals(PrinterList.SelectedItem, selected))
-                    _ = RefreshCancelJobAvailabilityAsync();
-            }
         }
 
         private void ShowLogChanged(object sender, RoutedEventArgs args)
@@ -880,7 +939,6 @@ namespace pyToneRIP
                 }
                 activeTransmissionHosts = current;
                 activeJobActivities = activities;
-                _ = RefreshCancelJobAvailabilityAsync();
                 if (ended) _ = RefreshNetworkStatesAsync();
                 if (registry.Instances.Any(item => item.IsWindowsQueueMissing))
                 {
@@ -2062,6 +2120,9 @@ namespace pyToneRIP
                 var running = activities.Where(activity => activity.State != "Queued").ToList();
                 var current = activities.Count == 1 ? activities[0]
                     : running.Count == 1 ? running[0] : null;
+                var hasWindowsJob = await QueueHelperClient.HasCurrentJobAsync(
+                    selected.QueueName);
+
                 if (current != null)
                 {
                     var jobs = await Shared.SharedApplicationStorage.Root.GetFolderAsync("jobs");
@@ -2071,16 +2132,11 @@ namespace pyToneRIP
                     await FileIO.WriteTextAsync(marker,
                         DateTimeOffset.UtcNow.ToString("O") + Environment.NewLine
                         + "Cancelled from pyToneRIP Manager." + Environment.NewLine);
-                    // The exact workflow owns cancellation until transport finishes.
-                    // A queue-level lookup here could select the next Windows job.
-                    if (await folder.TryGetItemAsync("transport-result.json") is StorageFile)
-                        await QueueHelperClient.RequestPhysicalCancellationAsync(current.JobFolderName);
                 }
-                else if (!await QueueHelperClient.CancelCurrentJobAsync(selected.QueueName))
-                {
-                    StatusText.Text = LocalizationService.Get("MainPage.NoActiveJob");
-                    return;
-                }
+                if (current != null)
+                    await QueueHelperClient.RequestPhysicalCancellationAsync(current.JobFolderName);
+                if (hasWindowsJob || current == null)
+                    await QueueHelperClient.CancelCurrentJobAsync(selected.QueueName);
                 StatusText.Text = LocalizationService.Get("MainPage.Context.CancelJob.Text")
                     + ": " + selected.QueueName;
                 ManagerLogger.Write("Current print job cancellation requested for "
@@ -2091,9 +2147,8 @@ namespace pyToneRIP
             {
                 ManagerLogger.WriteException(
                     "Cancelling current print job for " + selected.QueueName, error);
-                StatusText.Text = LocalizationService.Get("MainPage.CancelJobFailed");
                 await MessageAsync(LocalizationService.Get("MainPage.Context.CancelJob.Text"),
-                    LocalizationService.Get("MainPage.CancelJobFailed"));
+                    error.Message);
             }
             finally
             {

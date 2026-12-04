@@ -188,7 +188,7 @@ namespace pyToneRIP.Services
                 var catalog = (CapabilityExport)serializer.ReadObject(stream);
                 if (catalog.Schema != "pytone-rip.capabilities" || catalog.Version != 1)
                 {
-                    throw new InvalidDataException("Unsupported Python capability export schema.");
+                    throw new InvalidDataException("Unsupported capability catalog schema.");
                 }
                 return catalog;
             }

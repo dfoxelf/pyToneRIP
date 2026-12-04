@@ -1,139 +1,109 @@
 # pyToneRIP
 
-[![Prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&style=flat-square&label=prerelease&v=270)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.270-beta)
-[![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=270)](https://github.com/dfoxelf/pyToneRIP/releases)
-[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/blob/main/LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](#install)
-[![Download Beta 1.0.0.270](https://img.shields.io/badge/Download-Beta%201.0.0.270-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe)
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](LICENSE)
+[![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#requirements)
+[![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#requirements)
+[![UWP PSA MSIX builds](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml/badge.svg?branch=uwp-psa&event=push)](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml?query=branch%3Auwp-psa)
+[![UWP PSA x64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.7-uwp_psa/pyToneRIP-Setup-2.0.0.7-x64-Beta-uwp-psa.exe?style=flat-square&label=x64%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.7-uwp_psa)
+[![UWP PSA ARM64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.7-uwp_psa/pyToneRIP-Setup-2.0.0.7-arm64-Beta-uwp-psa.exe?style=flat-square&label=ARM64%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.7-uwp_psa)
+[![Architecture](https://img.shields.io/badge/backend-C%23-512BD4?style=flat-square)](#architecture)
+[![Development version](https://img.shields.io/badge/development-2.0.0.0-orange?style=flat-square)](windows_psa/Version.props)
 
 Copyright © 2026 Alexander Eichhorn.
 
-pyToneRIP is a monochrome Epson raster image processor for Windows 11. Print from Windows applications, choose your grayscale `.quad` curves, and control how the image is rendered and delivered to the printer. The project includes a Python/Cython raster engine, a model-specific printer catalog, a Windows Print Support App, and a bootstrap installer.
+pyToneRIP is a monochrome Epson RIP with a Windows Print Support App, photo
+preview and placement, QUAD curves, configurable physical ink routing, and
+streamed native printer output. This `uwp-psa` branch moves the backend and its
+build tools to C#. The new architecture starts at **2.0.0.0**. A development
+version number does not mean an installer has been built or a release published.
 
-## Download the beta
+## Architecture
 
-The current beta is **1.0.0.270**. [Download the setup installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe).
+| Project | Responsibility |
+| --- | --- |
+| `pyToneRIP` / `pyToneRIP.Tasks` | UWP interface, PSA workflow, preferences, preview and job capture |
+| `pyToneRIP.RipCore` | QUAD evaluation, tonal processing, resampling, dithering, weave and ESC/P2 |
+| `pyToneRIP.RipWindows` | TIFF/WIC and high precision XPS adapters, USBPRINT and physical RAW queues |
+| `pyToneRIP.QueueHelper` | Packaged desktop host; calls the backend libraries directly and handles system queue operations |
+| `pyToneRIP.AssetCompiler` | Build-time capabilities, PDC/PDR and catalog generation |
 
-This is a **prerelease** for Windows 11 x64, build 26100 or later. Printer support and the available settings depend on the selected model. Start with a small test print when using a new printer, paper, curve set, or print mode.
+The desktop host remains necessary for the existing USBPRINT, spooler and
+desktop XPS APIs. It runs the managed backend in its own process, without a
+second backend executable or an interpreter. UWP and desktop components retain
+their existing job handoff and cancellation contracts.
 
-<details>
-<summary>Verify the installer checksum</summary>
+The 8-bit and 16-bit paths keep separate sample calculations. The 16-bit path
+uses the original 256 QUAD nodes to calculate 65536 input levels and retains
+the high precision Windows XPS raster. It does not pass through an 8-bit raster.
 
-Installer size: **69,614,050 bytes**. SHA-256:
+Raster processing uses rows or bounded bands. Online delivery starts sending
+native output as it is generated. Strict offline delivery renders and validates
+the complete native stream before opening the printer connection. Copies are
+rendered once and replayed in the requested collated or uncollated order.
 
-```text
-cbdd3eb5e166b63212e4ca6f16c4f855c0bbadfc1ba750d3301783e3a722c4b8
-```
+## Requirements
 
-```powershell
-Get-FileHash .\pyToneRIP-Setup-1.0.0.270-Beta.exe -Algorithm SHA256
-```
-
-</details>
-
-## What's new in beta 270
-
-### Find and connect your Epson printer
-
-- **Network.** Search for supported Epson printers on your local network. Choose a result by model and IP address, and pyToneRIP fills in the connection. When switching an existing printer to Network, search results are limited to its model. Manual IP entry is still available.
-- **Windows queue (RAW).** Use an existing Epson queue with the official Epson driver when one is installed. Continue printing from the pyToneRIP virtual printer. pyToneRIP applies the selected curves and sends the rendered printer data through the Epson queue.
-- **Direct USB.** Connect directly when the official Epson driver is absent. Printer setup now opens with Network selected.
-
-The built-in Epson V4 class driver can handle ordinary Windows printing while being incompatible with this RAW path. pyToneRIP detects the affected drivers and tells you to install the official driver. Network discovery requires local reachability and may miss printers across routed networks or virtual-machine NAT.
-
-### WorkForce and printer maintenance
-
-- Extended tuned WorkForce printhead geometry and page offsets to related profiles. **Super Photo Fine 2400 x 1200 dpi PyToneRIP** is available for WF-3620, WF-3640, WF-7110, WF-7610 and WF-7620. Physical validation varies by model.
-- Added a catalog profile for **WF-4820**. Physical output for this model still needs validation.
-- Improved repeated USB ink readings and offline-state reporting for Windows queues. Ink readings can use direct USB when a supported Windows queue cannot return them and the matching USB device is available.
-- Nozzle checks and supported maintenance commands follow the configured connection. For supported local USB queues using the built-in Epson class driver, a nozzle check can use direct USB.
-
-### Windows integration
-
-- Queue commands now use Windows App Services for the normal request path. Opening Windows print jobs and receiving printer status can proceed independently.
-- Improved recovery when applying legacy Windows printer defaults. If the helper does not reply in time, pyToneRIP reads back the settings before flagging the write as unconfirmed.
-- Improved upgrade and uninstall handling, including guidance to close the old app and cleanup of app-owned virtual-printer state.
-
-## Monochrome printing controls
-
-- Select grayscale `.quad` channel curves for your ink set and paper.
-- Choose the model's supported paper, size, physical feed source, print mode and borderless options.
-- Use the available dithering, resampling and ink controls; calibration printing provides a separate workflow for evaluating channels.
-- Use the optional 16-bit processing path for suitable source data. Enabling it cannot recover tonal information missing from an 8-bit source.
-- Prepare large pages with bounded working buffers and buffered USB delivery where the selected transport supports it.
-
-The printer catalog includes desktop Stylus Photo and Expression models, EcoTank and WorkForce printers, Stylus Pro wide-format models and SureColor families. A catalog entry is not a claim that every paper/mode/feed combination has been physically tested. Consult the settings available for the selected model.
-
-## Soft Proof preview and viewing simulation
-
-Enable the optional preview in printer preferences to inspect a Windows print job before approving transmission. You can approve it, use Print and Close, or cancel the job and close the preview.
-
-### Inspect and arrange the page
-
-The preview includes page thumbnails, printer/paper/mode/curve/ICC details, the selected dithering algorithm, numerical zoom, Ctrl + mouse-wheel zoom, page fitting, and rulers in millimetres or inches. Rulers are enabled by default. A leading-edge marker shows where printing starts for portrait and landscape pages.
-
-Photo Placement supports mouse dragging, corner resizing, edge cropping, 90-degree rotation, fitting or filling the page, and horizontal/vertical centering. Open the job settings from the preview to change supported print options and then return to the page. Preview controls and explanations are localized in all 27 application languages.
-
-### Compare paper and viewing light
-
-Use a measured print ICC profile when one is available, or explore the built-in paper and viewing-light simulations without selecting a profile. The paper models use measurement data grouped by paper category to estimate paper white and black levels. Compare paper with and without optical brighteners under D50, D55, D60 and D65 viewing light, with chromatic adaptation accounting for the lighting change.
-
-These controls provide a practical visual comparison of paper tone, contrast and lighting choices. For a specific measured printing condition, choose its ICC profile. Preview rendering uses the system display-color settings. The ICC, paper/OBA and viewing-light controls affect the preview; they do not replace or modify the `.quad` curves used to print.
-
-## Beta validation and current scope
-
-Validation combines targeted automated checks, independently decoded printer streams and physical prints on selected setups. Pass order is implemented by this project; matching every pass of another implementation is not claimed.
-
-The latest edge-scheduling audit covers selected full-page cases for 26 models. Other catalog entries still need separate full-page qualification. Confirmed physical removal of the reported leading-edge bands applies to the tested P50 setup; stream checks on other models do not substitute for physical print testing.
-
-Print progress covers preparation and transmission. Confirmation of the final physical sheet state depends on the status available from the printer. Each preview approves one Windows print job; start another job to print again after completion.
-
-Violet printing in wide-format Commercial Edition models is not implemented. Roll/borderless operation and additional printer/paper combinations continue to require hardware validation. The previously reported P900 configuration issue on a tester's machine is not confirmed resolved. Support reports are generated locally and are not uploaded automatically; review them before sharing.
-
-## Install
-
-1. Run the [pyToneRIP 1.0.0.270 Beta installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe) on Windows 11 x64 build 26100 or later.
-2. Approve the administrator request to trust the package certificate and install the Manager.
-3. Start pyToneRIP, add your printer, and select its paper, physical feed, size, mode and `.quad` curves.
-4. Enable Soft Proof if you want to inspect and approve jobs before transmission, then print through the Windows printer queue from your application.
-
-The bootstrap EXE is not Authenticode signed. Windows may show a publisher or SmartScreen warning during beta testing. The MSIX inside is signed with a development certificate; the installer imports its public certificate into the local machine's Trusted People store.
-
-For a package without the bootstrap installer, open PowerShell as Administrator and run:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\artifacts\pyToneRIP-ModuleSet-1.0.0.270\Install-ModuleSet-Manager.ps1
-```
-
-## Build requirements
-
-- Windows 11 x64, build 26100 or later.
-- Python 3.14 x64 and [uv](https://docs.astral.sh/uv/).
-- Visual Studio 2022 Build Tools with MSVC x64, UWP build tools and MSBuild.
-- Windows 11 SDK with `signtool.exe` and `rc.exe`.
+- Windows 11 x64 or ARM64, build 26100 or later.
+- Visual Studio 2022 with UWP/XAML build tools and MSBuild.
+- .NET SDK for the SDK-style backend projects.
+- .NET Framework 4.8.1 developer targeting pack.
+- Windows SDK 10.0.26100.0, including SignTool.
 - Inno Setup 6 for the bootstrap installer.
 
-The build reads printer packages and their PPDs from `printer_catalog`; a sibling source checkout is not required. Included Epson ESC/P-R PPDs for XP-750, XP-760 and XP-960 are licensed under GPL 2.0 or later; see [the Epson PPD license](licenses/Epson-escpr-GPL-2.0.txt).
+No Python environment, Cython compiler or interpreter packaging step is needed.
+The canonical managed printer descriptions live in
+`windows_psa/pyToneRIP.RipWindows/Catalog`. Threshold resources retain their
+original bytes and license notices. Source PPDs and other model inputs remain
+in `printer_catalog`; included Epson ESC/P-R PPDs retain their GPL 2.0-or-later
+license in `licenses/Epson-escpr-GPL-2.0.txt`.
 
 ## Build the package and installer
 
-Run PowerShell from the repository root:
+Run from this checkout's root:
 
 ```powershell
-uv sync --locked
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-ModelPackageSet.ps1 -Version 1.0.0.270
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-InnoSetup.ps1 -Version 1.0.0.270
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-ModelPackageSet.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-InnoSetup.ps1
 ```
 
-Use a new four-part version for each build. The first script compiles Cython, freezes the Python runtime, builds and signs the Manager MSIX, and checks the result. The second creates `windows_psa/artifacts/pyToneRIP-Setup-<version>-Beta.exe`.
+Both scripts read `windows_psa/Version.props`, initially `2.0.0.0`. An explicit
+`-Version 2.0.0.1` overrides that value for the requested build. Each issued build
+needs a new four-part version. The package factory builds the C# libraries and
+asset compiler, generates model assets, builds and signs the Manager MSIX, and
+audits its contents. Inno Setup accepts only the matching verified package set.
+It writes `windows_psa/artifacts/pyToneRIP-Setup-<version>-<arch>-Beta-uwp-psa.exe`.
 
-On first use, the package builder creates a self-signed development certificate and a random password in `windows_psa/signing-local`. This directory is ignored by Git. Keep its PFX and password together and do not commit or share them. To reuse an existing signing identity outside the checkout, pass `-SigningRoot 'C:\path\to\private-signing-dir'` to `Build-ModelPackageSet.ps1`.
+Existing complete artifact directories are protected against overwrite.
+`-Resume` continues an incomplete package build; it does not overwrite a
+completed release. Run the factory with access to its external build/signing
+tools. The MSIX and installer build scripts must be run explicitly.
 
-## Source layout and license
+The development signing identity is stored in the ignored
+`windows_psa/signing-local` directory. Keep its PFX and password private and
+together. To reuse an existing identity outside the checkout, pass
+`-SigningRoot 'C:\path\to\private-signing-dir'` to the package factory.
 
-- `src/xp750_rip`: raster engine, printer command generation, calibration and package generation.
-- `printer_catalog`: source printer capabilities, runtime descriptors and PPDs.
-- `windows_psa`: Windows app, build scripts and installer.
-- `licenses`: third-party license notices.
+### GitHub Actions
 
-The project is licensed under GPL 3.0 only unless a file says otherwise; see [LICENSE](LICENSE).
+The UWP PSA workflow builds independent x64 and ARM64 MSIX packages with the
+Visual Studio UWP tools. Inno Setup wraps each package, dependencies and the
+public test certificate in an EXE. Download the EXE for your Windows
+architecture from Releases. Its MSIX uses a CI-generated test certificate.
+The Inno bootstrap executable has no public Authenticode signature.
+
+The local scripts default to x64. Pass -Architecture ARM64 to both
+Build-ModelPackageSet.ps1 and Build-InnoSetup.ps1 to prepare an ARM64 installer.
+
+Both architectures use the same MSIX version in each Actions run. Its first
+three components come from Version.props and its fourth is the workflow run
+number. A new run increments the number. Retrying a run preserves its version.
+Local builds continue to read the full version from Version.props.
+
+The Python edition keeps its existing release tags on main. UWP PSA releases
+use the suffix -uwp_psa, for example v2.0.0.5-uwp_psa for MSIX version 2.0.0.5.
+A release tag points to the commit of a successful workflow run, whose
+verified artifacts are uploaded to GitHub Releases. Tagging does not start
+another build.
+
+The project is licensed under GPL 3.0 only unless a file states otherwise;
+see [LICENSE](LICENSE).

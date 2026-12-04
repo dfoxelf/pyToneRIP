@@ -19,25 +19,17 @@ namespace pyToneRIP.QueueHelper
         internal static bool HasJob(string localState, string queue)
         {
             var job = Latest(ReadJobs(localState).Where(item => Same(item.Queue, queue)));
-            return IsCancelable(job);
+            if (job == null || !IsDelivered(job) || Acknowledged(job.Folder)) return false;
+            var connection = job.Config.Connection;
+            return connection.Kind != "windows_queue" || UsbRawJobCleanup.HasActiveJob(
+                job.Folder, connection.PrinterQueue, null, connection.PrinterQueueDriver);
         }
 
-        private static bool IsCancelable(Job job)
-        {
-            if (job == null || !HasPhysicalData(job) || Acknowledged(job)) return false;
-            if (job.Config.Connection.Kind == "network")
-                return EpsonNetworkCancellation.IsPrinting(job.Config.Connection.Host);
-            return UsesQueue(job.Config.Connection) && UsbRawJobCleanup.HasActiveJob(
-                job.Folder, job.Config.Connection.PrinterQueue, job.Config.Connection.UsbDeviceId,
-                job.Config.Connection.PrinterQueueDriver);
-        }
-
-        internal static bool CancelQueue(string localState, string queue)
+        internal static void CancelQueue(string localState, string queue)
         {
             var job = Latest(ReadJobs(localState).Where(item => Same(item.Queue, queue)));
-            if (!IsCancelable(job)) return false;
+            if (job == null) throw new InvalidOperationException("The printer has no delivered print job.");
             Request(localState, job.Id);
-            return true;
         }
 
         internal static void Request(string localState, string id)
@@ -45,16 +37,16 @@ namespace pyToneRIP.QueueHelper
             var matches = ReadJobs(localState).Where(item => item.Id == id).ToList();
             if (matches.Count != 1) throw new InvalidDataException("Print job identity is missing or ambiguous.");
             var job = matches[0];
-            if (Acknowledged(job)) return;
+            if (Acknowledged(job.Folder)) return;
             var snapshot = Read<Transport>(Path.Combine(job.Folder, "transport-result.json"));
-            if (snapshot != null && snapshot.Bytes > 0 && !HasPhysicalData(job))
+            if (snapshot?.Status == "SENT" && !IsDelivered(job))
                 throw new InvalidDataException("Delivered print target failed validation.");
-            if (!HasPhysicalData(job))
+            if (!IsDelivered(job))
             {
                 File.WriteAllText(Path.Combine(job.Folder, "cancel.requested"), "Print cancellation requested.\r\n");
                 // If delivery finishes during this write, the worker or this
                 // second read must observe the cancellation before returning.
-                if (!HasPhysicalData(job)) return;
+                if (!IsDelivered(job)) return;
             }
             // Use the scheduler's existing device lock, before the cancellation
             // lock. This also permits the owning worker's final cancellation.
@@ -86,14 +78,14 @@ namespace pyToneRIP.QueueHelper
                     var matches = jobs.Where(item => item.Id == id).ToList();
                     if (matches.Count != 1) throw new InvalidDataException("Print job identity is missing or ambiguous.");
                     var job = matches[0];
-                    if (Acknowledged(job)) return;
+                    if (Acknowledged(job.Folder)) return;
                     // A reset is interface-wide. Never use an old preview to reset
                     // a newer job, including jobs sent through another virtual queue.
                     var related = jobs.Where(item => Same(item.Queue, job.Queue) || SameTarget(item, job));
                     if (Latest(related)?.Id != id)
                         throw new InvalidOperationException("A newer job exists for this printer; cancel that job instead.");
                     File.WriteAllText(Path.Combine(job.Folder, "cancel.requested"), "Physical cancellation requested.\r\n");
-                    if (!HasPhysicalData(job)) return; // Running worker observes the durable marker.
+                    if (!IsDelivered(job)) return; // Running worker observes the durable marker.
                     try
                     {
                         if (job.Config.Connection.Kind == "network")
@@ -122,22 +114,15 @@ namespace pyToneRIP.QueueHelper
         internal static void CompletePending(string localState, string folder)
         {
             if (!File.Exists(Path.Combine(folder, "cancel.requested"))) return;
-            // A request can arrive as the sender writes its final result.
-            // The runtime owns any abort it already attempted.
-            var transport = Read<Transport>(Path.Combine(folder, "transport-result.json"));
-            if (transport == null || transport.Bytes <= 0 || transport.AbortAttempted) return;
             try { Request(localState, Path.GetFileName(folder)); }
             catch (Exception error) { Program.Log(localState, "Physical cancellation was not acknowledged: " + error.Message); }
         }
 
-        private static bool HasPhysicalData(Job job)
+        private static bool IsDelivered(Job job)
         {
             var result = Read<Transport>(Path.Combine(job.Folder, "transport-result.json"));
-            // A cancelled/failed sender may already have filled the printer's
-            // buffer. Cancelling RIP alone does not stop those physical bytes.
             return result != null && result.Schema == "pytone-rip.transport-result" && result.Version == 1
-                && result.JobId == job.Id && (result.Status == "SENT" || result.Status == "CANCELLED"
-                    || result.Status == "FAILED") && result.Bytes > 0
+                && result.JobId == job.Id && result.Status == "SENT" && result.Bytes > 0
                 && result.Destination == Destination(job.Config.Connection);
         }
 
@@ -170,15 +155,15 @@ namespace pyToneRIP.QueueHelper
                         || record.Id != Path.GetFileName(folder) || record.Metadata == null
                         || string.IsNullOrWhiteSpace(record.Metadata.Queue)
                         || !DateTimeOffset.TryParse(record.Created, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out created)
-                        || config == null || config.Schema != "pytone-rip.rip-configuration" || config.Version != 1
+                        || config == null || config.Schema != "pytone-rip.configuration" || config.Version != 1
                         || config.Connection == null || (config.Connection.Kind != "network"
                             && config.Connection.Kind != "usb" && config.Connection.Kind != "windows_queue")) continue;
+                    if (config.Connection.Kind == "windows_queue" && (string.IsNullOrWhiteSpace(config.Connection.PrinterQueue)
+                        || string.IsNullOrWhiteSpace(config.Connection.PrinterQueueDriver))) continue;
                     if (config.Connection.Kind == "network" && (string.IsNullOrWhiteSpace(config.Connection.Host)
                         || config.Connection.Port < 1 || config.Connection.Port > 65535)) continue;
                     if (config.Connection.Kind == "usb" && (config.Connection.UsbDeviceId == null
                         || !config.Connection.UsbDeviceId.StartsWith("USBPRINT\\", StringComparison.OrdinalIgnoreCase))) continue;
-                    if (config.Connection.Kind == "windows_queue" && (string.IsNullOrWhiteSpace(config.Connection.PrinterQueue)
-                        || string.IsNullOrWhiteSpace(config.Connection.PrinterQueueDriver))) continue;
                     yield return new Job {Id=record.Id, Queue=record.Metadata.Queue, Created=created, Folder=folder, Config=config};
                 }
             }
@@ -196,14 +181,11 @@ namespace pyToneRIP.QueueHelper
             catch (SerializationException) { return null; }
             catch (UnauthorizedAccessException) { return null; }
         }
-        private static bool Acknowledged(Job job)
+        private static bool Acknowledged(string folder)
         {
-            var result = Read<CancelResult>(Path.Combine(job.Folder, "physical-cancel-result.json"));
-            if (result != null && result.Schema == "pytone-rip.physical-cancel-result" && result.Version == 1
-                && result.JobId == job.Id && result.Acknowledged) return true;
-            var transport = Read<Transport>(Path.Combine(job.Folder, "transport-result.json"));
-            return transport != null && transport.AbortAttempted && transport.AbortSucceeded
-                && HasPhysicalData(job);
+            var result = Read<CancelResult>(Path.Combine(folder, "physical-cancel-result.json"));
+            return result != null && result.Schema == "pytone-rip.physical-cancel-result" && result.Version == 1
+                && result.JobId == Path.GetFileName(folder) && result.Acknowledged;
         }
         private static void WriteResult(Job job, bool acknowledged, string error)
         {
@@ -246,8 +228,6 @@ namespace pyToneRIP.QueueHelper
             [DataMember(Name="version")] public int Version { get; set; }
             [DataMember(Name="job_id")] public string JobId { get; set; }
             [DataMember(Name="status")] public string Status { get; set; }
-            [DataMember(Name="abort_attempted")] public bool AbortAttempted { get; set; }
-            [DataMember(Name="abort_succeeded")] public bool AbortSucceeded { get; set; }
             [DataMember(Name="destination")] public string Destination { get; set; }
             [DataMember(Name="bytes_sent")] public long Bytes { get; set; }
         }

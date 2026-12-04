@@ -1,0 +1,2064 @@
+{
+    "Schema":  "pytone-rip.windows-print-schema-reference",
+    "Version":  1,
+    "Sources":  [
+                    "https://github.com/dotnet/wpf/blob/main/src/Microsoft.DotNet.Wpf/src/ReachFramework/PrintConfig/PrintSchema.cs",
+                    "https://learn.microsoft.com/en-us/uwp/api/windows.graphics.printing.printmediasize",
+                    "https://learn.microsoft.com/en-us/windows-hardware/drivers/print/default-pagemediasize-mappings"
+                ],
+    "SourceLicense":  "MIT: .NET Foundation and Contributors; see licenses/Microsoft-WPF-MIT.txt",
+    "WindowsSdkVersion":  "10.0.26100.0",
+    "VariableLengthSentinel":  -1,
+    "WinRtNonSizeValues":  {
+                               "Default":  0,
+                               "NotAvailable":  1,
+                               "PrinterCustom":  2
+                           },
+    "StandardPages":  {
+                          "ISOA0":  {
+                                        "Id":  "ISOA0",
+                                        "WidthUm":  841000,
+                                        "HeightUm":  1189000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA0",
+                                        "WinRtValue":  5
+                                    },
+                          "ISOA1":  {
+                                        "Id":  "ISOA1",
+                                        "WidthUm":  594000,
+                                        "HeightUm":  841000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA1",
+                                        "WinRtValue":  6
+                                    },
+                          "ISOA10":  {
+                                         "Id":  "ISOA10",
+                                         "WidthUm":  26000,
+                                         "HeightUm":  37000,
+                                         "VariableLength":  false,
+                                         "WinRtName":  "IsoA10",
+                                         "WinRtValue":  7
+                                     },
+                          "ISOA2":  {
+                                        "Id":  "ISOA2",
+                                        "WidthUm":  420000,
+                                        "HeightUm":  594000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA2",
+                                        "WinRtValue":  8
+                                    },
+                          "ISOA3":  {
+                                        "Id":  "ISOA3",
+                                        "WidthUm":  297000,
+                                        "HeightUm":  420000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA3",
+                                        "WinRtValue":  9
+                                    },
+                          "ISOA3Rotated":  {
+                                               "Id":  "ISOA3Rotated",
+                                               "WidthUm":  420000,
+                                               "HeightUm":  297000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "IsoA3Rotated",
+                                               "WinRtValue":  11
+                                           },
+                          "ISOA3Extra":  {
+                                             "Id":  "ISOA3Extra",
+                                             "WidthUm":  322000,
+                                             "HeightUm":  445000,
+                                             "VariableLength":  false,
+                                             "WinRtName":  "IsoA3Extra",
+                                             "WinRtValue":  10
+                                         },
+                          "ISOA4":  {
+                                        "Id":  "ISOA4",
+                                        "WidthUm":  210000,
+                                        "HeightUm":  297000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA4",
+                                        "WinRtValue":  12
+                                    },
+                          "ISOA4Rotated":  {
+                                               "Id":  "ISOA4Rotated",
+                                               "WidthUm":  297000,
+                                               "HeightUm":  210000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "IsoA4Rotated",
+                                               "WinRtValue":  14
+                                           },
+                          "ISOA4Extra":  {
+                                             "Id":  "ISOA4Extra",
+                                             "WidthUm":  235500,
+                                             "HeightUm":  322300,
+                                             "VariableLength":  false,
+                                             "WinRtName":  "IsoA4Extra",
+                                             "WinRtValue":  13
+                                         },
+                          "ISOA5":  {
+                                        "Id":  "ISOA5",
+                                        "WidthUm":  148000,
+                                        "HeightUm":  210000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA5",
+                                        "WinRtValue":  15
+                                    },
+                          "ISOA5Rotated":  {
+                                               "Id":  "ISOA5Rotated",
+                                               "WidthUm":  210000,
+                                               "HeightUm":  148000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "IsoA5Rotated",
+                                               "WinRtValue":  17
+                                           },
+                          "ISOA5Extra":  {
+                                             "Id":  "ISOA5Extra",
+                                             "WidthUm":  174000,
+                                             "HeightUm":  235000,
+                                             "VariableLength":  false,
+                                             "WinRtName":  "IsoA5Extra",
+                                             "WinRtValue":  16
+                                         },
+                          "ISOA6":  {
+                                        "Id":  "ISOA6",
+                                        "WidthUm":  105000,
+                                        "HeightUm":  148000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA6",
+                                        "WinRtValue":  18
+                                    },
+                          "ISOA6Rotated":  {
+                                               "Id":  "ISOA6Rotated",
+                                               "WidthUm":  148000,
+                                               "HeightUm":  105000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "IsoA6Rotated",
+                                               "WinRtValue":  19
+                                           },
+                          "ISOA7":  {
+                                        "Id":  "ISOA7",
+                                        "WidthUm":  74000,
+                                        "HeightUm":  105000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA7",
+                                        "WinRtValue":  20
+                                    },
+                          "ISOA8":  {
+                                        "Id":  "ISOA8",
+                                        "WidthUm":  52000,
+                                        "HeightUm":  74000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA8",
+                                        "WinRtValue":  21
+                                    },
+                          "ISOA9":  {
+                                        "Id":  "ISOA9",
+                                        "WidthUm":  37000,
+                                        "HeightUm":  52000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoA9",
+                                        "WinRtValue":  22
+                                    },
+                          "ISOB0":  {
+                                        "Id":  "ISOB0",
+                                        "WidthUm":  1000000,
+                                        "HeightUm":  1414000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB0",
+                                        "WinRtValue":  23
+                                    },
+                          "ISOB1":  {
+                                        "Id":  "ISOB1",
+                                        "WidthUm":  707000,
+                                        "HeightUm":  1000000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB1",
+                                        "WinRtValue":  24
+                                    },
+                          "ISOB10":  {
+                                         "Id":  "ISOB10",
+                                         "WidthUm":  31000,
+                                         "HeightUm":  44000,
+                                         "VariableLength":  false,
+                                         "WinRtName":  "IsoB10",
+                                         "WinRtValue":  25
+                                     },
+                          "ISOB2":  {
+                                        "Id":  "ISOB2",
+                                        "WidthUm":  500000,
+                                        "HeightUm":  707000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB2",
+                                        "WinRtValue":  26
+                                    },
+                          "ISOB3":  {
+                                        "Id":  "ISOB3",
+                                        "WidthUm":  353000,
+                                        "HeightUm":  500000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB3",
+                                        "WinRtValue":  27
+                                    },
+                          "ISOB4":  {
+                                        "Id":  "ISOB4",
+                                        "WidthUm":  250000,
+                                        "HeightUm":  353000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB4",
+                                        "WinRtValue":  28
+                                    },
+                          "ISOB4Envelope":  {
+                                                "Id":  "ISOB4Envelope",
+                                                "WidthUm":  250000,
+                                                "HeightUm":  353000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoB4Envelope",
+                                                "WinRtValue":  29
+                                            },
+                          "ISOB5Envelope":  {
+                                                "Id":  "ISOB5Envelope",
+                                                "WidthUm":  176000,
+                                                "HeightUm":  250000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoB5Envelope",
+                                                "WinRtValue":  30
+                                            },
+                          "ISOB5Extra":  {
+                                             "Id":  "ISOB5Extra",
+                                             "WidthUm":  201000,
+                                             "HeightUm":  276000,
+                                             "VariableLength":  false,
+                                             "WinRtName":  "IsoB5Extra",
+                                             "WinRtValue":  31
+                                         },
+                          "ISOB7":  {
+                                        "Id":  "ISOB7",
+                                        "WidthUm":  88000,
+                                        "HeightUm":  125000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB7",
+                                        "WinRtValue":  32
+                                    },
+                          "ISOB8":  {
+                                        "Id":  "ISOB8",
+                                        "WidthUm":  62000,
+                                        "HeightUm":  88000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB8",
+                                        "WinRtValue":  33
+                                    },
+                          "ISOB9":  {
+                                        "Id":  "ISOB9",
+                                        "WidthUm":  44000,
+                                        "HeightUm":  62000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoB9",
+                                        "WinRtValue":  34
+                                    },
+                          "ISOC0":  {
+                                        "Id":  "ISOC0",
+                                        "WidthUm":  917000,
+                                        "HeightUm":  1297000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC0",
+                                        "WinRtValue":  35
+                                    },
+                          "ISOC1":  {
+                                        "Id":  "ISOC1",
+                                        "WidthUm":  648000,
+                                        "HeightUm":  917000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC1",
+                                        "WinRtValue":  36
+                                    },
+                          "ISOC10":  {
+                                         "Id":  "ISOC10",
+                                         "WidthUm":  28000,
+                                         "HeightUm":  40000,
+                                         "VariableLength":  false,
+                                         "WinRtName":  "IsoC10",
+                                         "WinRtValue":  37
+                                     },
+                          "ISOC2":  {
+                                        "Id":  "ISOC2",
+                                        "WidthUm":  458000,
+                                        "HeightUm":  648000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC2",
+                                        "WinRtValue":  38
+                                    },
+                          "ISOC3":  {
+                                        "Id":  "ISOC3",
+                                        "WidthUm":  324000,
+                                        "HeightUm":  458000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC3",
+                                        "WinRtValue":  39
+                                    },
+                          "ISOC3Envelope":  {
+                                                "Id":  "ISOC3Envelope",
+                                                "WidthUm":  324000,
+                                                "HeightUm":  458000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoC3Envelope",
+                                                "WinRtValue":  40
+                                            },
+                          "ISOC4":  {
+                                        "Id":  "ISOC4",
+                                        "WidthUm":  229000,
+                                        "HeightUm":  324000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC4",
+                                        "WinRtValue":  41
+                                    },
+                          "ISOC4Envelope":  {
+                                                "Id":  "ISOC4Envelope",
+                                                "WidthUm":  229000,
+                                                "HeightUm":  324000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoC4Envelope",
+                                                "WinRtValue":  42
+                                            },
+                          "ISOC5":  {
+                                        "Id":  "ISOC5",
+                                        "WidthUm":  162000,
+                                        "HeightUm":  229000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC5",
+                                        "WinRtValue":  43
+                                    },
+                          "ISOC5Envelope":  {
+                                                "Id":  "ISOC5Envelope",
+                                                "WidthUm":  162000,
+                                                "HeightUm":  229000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoC5Envelope",
+                                                "WinRtValue":  44
+                                            },
+                          "ISOC6":  {
+                                        "Id":  "ISOC6",
+                                        "WidthUm":  114000,
+                                        "HeightUm":  162000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC6",
+                                        "WinRtValue":  45
+                                    },
+                          "ISOC6Envelope":  {
+                                                "Id":  "ISOC6Envelope",
+                                                "WidthUm":  114000,
+                                                "HeightUm":  162000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoC6Envelope",
+                                                "WinRtValue":  47
+                                            },
+                          "ISOC6C5Envelope":  {
+                                                  "Id":  "ISOC6C5Envelope",
+                                                  "WidthUm":  114000,
+                                                  "HeightUm":  229000,
+                                                  "VariableLength":  false,
+                                                  "WinRtName":  "IsoC6C5Envelope",
+                                                  "WinRtValue":  46
+                                              },
+                          "ISOC7":  {
+                                        "Id":  "ISOC7",
+                                        "WidthUm":  81000,
+                                        "HeightUm":  114000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC7",
+                                        "WinRtValue":  48
+                                    },
+                          "ISOC8":  {
+                                        "Id":  "ISOC8",
+                                        "WidthUm":  57000,
+                                        "HeightUm":  81000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC8",
+                                        "WinRtValue":  49
+                                    },
+                          "ISOC9":  {
+                                        "Id":  "ISOC9",
+                                        "WidthUm":  40000,
+                                        "HeightUm":  57000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "IsoC9",
+                                        "WinRtValue":  50
+                                    },
+                          "ISODLEnvelope":  {
+                                                "Id":  "ISODLEnvelope",
+                                                "WidthUm":  110000,
+                                                "HeightUm":  220000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "IsoDLEnvelope",
+                                                "WinRtValue":  51
+                                            },
+                          "ISODLEnvelopeRotated":  {
+                                                       "Id":  "ISODLEnvelopeRotated",
+                                                       "WidthUm":  220000,
+                                                       "HeightUm":  110000,
+                                                       "VariableLength":  false,
+                                                       "WinRtName":  "IsoDLEnvelopeRotated",
+                                                       "WinRtValue":  52
+                                                   },
+                          "ISOSRA3":  {
+                                          "Id":  "ISOSRA3",
+                                          "WidthUm":  320000,
+                                          "HeightUm":  450000,
+                                          "VariableLength":  false,
+                                          "WinRtName":  "IsoSRA3",
+                                          "WinRtValue":  53
+                                      },
+                          "JapanQuadrupleHagakiPostcard":  {
+                                                               "Id":  "JapanQuadrupleHagakiPostcard",
+                                                               "WidthUm":  200000,
+                                                               "HeightUm":  296000,
+                                                               "VariableLength":  false,
+                                                               "WinRtName":  "JapanQuadrupleHagakiPostcard",
+                                                               "WinRtValue":  68
+                                                           },
+                          "JISB0":  {
+                                        "Id":  "JISB0",
+                                        "WidthUm":  1030000,
+                                        "HeightUm":  1456000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB0",
+                                        "WinRtValue":  76
+                                    },
+                          "JISB1":  {
+                                        "Id":  "JISB1",
+                                        "WidthUm":  728000,
+                                        "HeightUm":  1030000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB1",
+                                        "WinRtValue":  77
+                                    },
+                          "JISB10":  {
+                                         "Id":  "JISB10",
+                                         "WidthUm":  32000,
+                                         "HeightUm":  45000,
+                                         "VariableLength":  false,
+                                         "WinRtName":  "JisB10",
+                                         "WinRtValue":  78
+                                     },
+                          "JISB2":  {
+                                        "Id":  "JISB2",
+                                        "WidthUm":  515000,
+                                        "HeightUm":  728000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB2",
+                                        "WinRtValue":  79
+                                    },
+                          "JISB3":  {
+                                        "Id":  "JISB3",
+                                        "WidthUm":  364000,
+                                        "HeightUm":  515000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB3",
+                                        "WinRtValue":  80
+                                    },
+                          "JISB4":  {
+                                        "Id":  "JISB4",
+                                        "WidthUm":  257000,
+                                        "HeightUm":  364000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB4",
+                                        "WinRtValue":  81
+                                    },
+                          "JISB4Rotated":  {
+                                               "Id":  "JISB4Rotated",
+                                               "WidthUm":  364000,
+                                               "HeightUm":  257000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "JisB4Rotated",
+                                               "WinRtValue":  82
+                                           },
+                          "JISB5":  {
+                                        "Id":  "JISB5",
+                                        "WidthUm":  182000,
+                                        "HeightUm":  257000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB5",
+                                        "WinRtValue":  83
+                                    },
+                          "JISB5Rotated":  {
+                                               "Id":  "JISB5Rotated",
+                                               "WidthUm":  257000,
+                                               "HeightUm":  182000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "JisB5Rotated",
+                                               "WinRtValue":  84
+                                           },
+                          "JISB6":  {
+                                        "Id":  "JISB6",
+                                        "WidthUm":  128000,
+                                        "HeightUm":  182000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB6",
+                                        "WinRtValue":  85
+                                    },
+                          "JISB6Rotated":  {
+                                               "Id":  "JISB6Rotated",
+                                               "WidthUm":  182000,
+                                               "HeightUm":  128000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "JisB6Rotated",
+                                               "WinRtValue":  86
+                                           },
+                          "JISB7":  {
+                                        "Id":  "JISB7",
+                                        "WidthUm":  91000,
+                                        "HeightUm":  128000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB7",
+                                        "WinRtValue":  87
+                                    },
+                          "JISB8":  {
+                                        "Id":  "JISB8",
+                                        "WidthUm":  64000,
+                                        "HeightUm":  91000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB8",
+                                        "WinRtValue":  88
+                                    },
+                          "JISB9":  {
+                                        "Id":  "JISB9",
+                                        "WidthUm":  45000,
+                                        "HeightUm":  64000,
+                                        "VariableLength":  false,
+                                        "WinRtName":  "JisB9",
+                                        "WinRtValue":  89
+                                    },
+                          "JapanChou3Envelope":  {
+                                                     "Id":  "JapanChou3Envelope",
+                                                     "WidthUm":  120000,
+                                                     "HeightUm":  235000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "JapanChou3Envelope",
+                                                     "WinRtValue":  55
+                                                 },
+                          "JapanChou3EnvelopeRotated":  {
+                                                            "Id":  "JapanChou3EnvelopeRotated",
+                                                            "WidthUm":  235000,
+                                                            "HeightUm":  120000,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "JapanChou3EnvelopeRotated",
+                                                            "WinRtValue":  56
+                                                        },
+                          "JapanChou4Envelope":  {
+                                                     "Id":  "JapanChou4Envelope",
+                                                     "WidthUm":  90000,
+                                                     "HeightUm":  205000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "JapanChou4Envelope",
+                                                     "WinRtValue":  57
+                                                 },
+                          "JapanChou4EnvelopeRotated":  {
+                                                            "Id":  "JapanChou4EnvelopeRotated",
+                                                            "WidthUm":  205000,
+                                                            "HeightUm":  90000,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "JapanChou4EnvelopeRotated",
+                                                            "WinRtValue":  58
+                                                        },
+                          "JapanHagakiPostcard":  {
+                                                      "Id":  "JapanHagakiPostcard",
+                                                      "WidthUm":  100000,
+                                                      "HeightUm":  148000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "JapanHagakiPostcard",
+                                                      "WinRtValue":  61
+                                                  },
+                          "JapanHagakiPostcardRotated":  {
+                                                             "Id":  "JapanHagakiPostcardRotated",
+                                                             "WidthUm":  148000,
+                                                             "HeightUm":  100000,
+                                                             "VariableLength":  false,
+                                                             "WinRtName":  "JapanHagakiPostcardRotated",
+                                                             "WinRtValue":  62
+                                                         },
+                          "JapanKaku2Envelope":  {
+                                                     "Id":  "JapanKaku2Envelope",
+                                                     "WidthUm":  240000,
+                                                     "HeightUm":  332000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "JapanKaku2Envelope",
+                                                     "WinRtValue":  63
+                                                 },
+                          "JapanKaku2EnvelopeRotated":  {
+                                                            "Id":  "JapanKaku2EnvelopeRotated",
+                                                            "WidthUm":  332000,
+                                                            "HeightUm":  240000,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "JapanKaku2EnvelopeRotated",
+                                                            "WinRtValue":  64
+                                                        },
+                          "JapanKaku3Envelope":  {
+                                                     "Id":  "JapanKaku3Envelope",
+                                                     "WidthUm":  216000,
+                                                     "HeightUm":  277000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "JapanKaku3Envelope",
+                                                     "WinRtValue":  65
+                                                 },
+                          "JapanKaku3EnvelopeRotated":  {
+                                                            "Id":  "JapanKaku3EnvelopeRotated",
+                                                            "WidthUm":  277000,
+                                                            "HeightUm":  216000,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "JapanKaku3EnvelopeRotated",
+                                                            "WinRtValue":  66
+                                                        },
+                          "JapanYou4Envelope":  {
+                                                    "Id":  "JapanYou4Envelope",
+                                                    "WidthUm":  105000,
+                                                    "HeightUm":  235000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "JapanYou4Envelope",
+                                                    "WinRtValue":  72
+                                                },
+                          "NorthAmerica10x11":  {
+                                                    "Id":  "NorthAmerica10x11",
+                                                    "WidthUm":  254000,
+                                                    "HeightUm":  279400,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "NorthAmerica10x11",
+                                                    "WinRtValue":  90
+                                                },
+                          "NorthAmerica10x14":  {
+                                                    "Id":  "NorthAmerica10x14",
+                                                    "WidthUm":  254000,
+                                                    "HeightUm":  355600,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "NorthAmerica10x14",
+                                                    "WinRtValue":  92
+                                                },
+                          "NorthAmerica11x17":  {
+                                                    "Id":  "NorthAmerica11x17",
+                                                    "WidthUm":  279400,
+                                                    "HeightUm":  431800,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "NorthAmerica11x17",
+                                                    "WinRtValue":  93
+                                                },
+                          "NorthAmerica9x11":  {
+                                                   "Id":  "NorthAmerica9x11",
+                                                   "WidthUm":  228600,
+                                                   "HeightUm":  279400,
+                                                   "VariableLength":  false,
+                                                   "WinRtName":  "NorthAmerica9x11",
+                                                   "WinRtValue":  99
+                                               },
+                          "NorthAmericaArchitectureASheet":  {
+                                                                 "Id":  "NorthAmericaArchitectureASheet",
+                                                                 "WidthUm":  228600,
+                                                                 "HeightUm":  304800,
+                                                                 "VariableLength":  false,
+                                                                 "WinRtName":  "NorthAmericaArchitectureASheet",
+                                                                 "WinRtValue":  100
+                                                             },
+                          "NorthAmericaArchitectureBSheet":  {
+                                                                 "Id":  "NorthAmericaArchitectureBSheet",
+                                                                 "WidthUm":  304800,
+                                                                 "HeightUm":  457200,
+                                                                 "VariableLength":  false,
+                                                                 "WinRtName":  "NorthAmericaArchitectureBSheet",
+                                                                 "WinRtValue":  101
+                                                             },
+                          "NorthAmericaArchitectureCSheet":  {
+                                                                 "Id":  "NorthAmericaArchitectureCSheet",
+                                                                 "WidthUm":  457200,
+                                                                 "HeightUm":  609600,
+                                                                 "VariableLength":  false,
+                                                                 "WinRtName":  "NorthAmericaArchitectureCSheet",
+                                                                 "WinRtValue":  102
+                                                             },
+                          "NorthAmericaArchitectureDSheet":  {
+                                                                 "Id":  "NorthAmericaArchitectureDSheet",
+                                                                 "WidthUm":  609600,
+                                                                 "HeightUm":  914400,
+                                                                 "VariableLength":  false,
+                                                                 "WinRtName":  "NorthAmericaArchitectureDSheet",
+                                                                 "WinRtValue":  103
+                                                             },
+                          "NorthAmericaArchitectureESheet":  {
+                                                                 "Id":  "NorthAmericaArchitectureESheet",
+                                                                 "WidthUm":  914400,
+                                                                 "HeightUm":  1219200,
+                                                                 "VariableLength":  false,
+                                                                 "WinRtName":  "NorthAmericaArchitectureESheet",
+                                                                 "WinRtValue":  104
+                                                             },
+                          "NorthAmericaCSheet":  {
+                                                     "Id":  "NorthAmericaCSheet",
+                                                     "WidthUm":  431800,
+                                                     "HeightUm":  558800,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaCSheet",
+                                                     "WinRtValue":  105
+                                                 },
+                          "NorthAmericaDSheet":  {
+                                                     "Id":  "NorthAmericaDSheet",
+                                                     "WidthUm":  558800,
+                                                     "HeightUm":  863600,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaDSheet",
+                                                     "WinRtValue":  106
+                                                 },
+                          "NorthAmericaESheet":  {
+                                                     "Id":  "NorthAmericaESheet",
+                                                     "WidthUm":  863600,
+                                                     "HeightUm":  1117600,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaESheet",
+                                                     "WinRtValue":  107
+                                                 },
+                          "NorthAmericaExecutive":  {
+                                                        "Id":  "NorthAmericaExecutive",
+                                                        "WidthUm":  184150,
+                                                        "HeightUm":  266700,
+                                                        "VariableLength":  false,
+                                                        "WinRtName":  "NorthAmericaExecutive",
+                                                        "WinRtValue":  108
+                                                    },
+                          "NorthAmericaGermanLegalFanfold":  {
+                                                                 "Id":  "NorthAmericaGermanLegalFanfold",
+                                                                 "WidthUm":  215900,
+                                                                 "HeightUm":  330200,
+                                                                 "VariableLength":  false,
+                                                                 "WinRtName":  "NorthAmericaGermanLegalFanfold",
+                                                                 "WinRtValue":  109
+                                                             },
+                          "NorthAmericaGermanStandardFanfold":  {
+                                                                    "Id":  "NorthAmericaGermanStandardFanfold",
+                                                                    "WidthUm":  215900,
+                                                                    "HeightUm":  304800,
+                                                                    "VariableLength":  false,
+                                                                    "WinRtName":  "NorthAmericaGermanStandardFanfold",
+                                                                    "WinRtValue":  110
+                                                                },
+                          "NorthAmericaLegal":  {
+                                                    "Id":  "NorthAmericaLegal",
+                                                    "WidthUm":  215900,
+                                                    "HeightUm":  355600,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "NorthAmericaLegal",
+                                                    "WinRtValue":  111
+                                                },
+                          "NorthAmericaLegalExtra":  {
+                                                         "Id":  "NorthAmericaLegalExtra",
+                                                         "WidthUm":  241300,
+                                                         "HeightUm":  381000,
+                                                         "VariableLength":  false,
+                                                         "WinRtName":  "NorthAmericaLegalExtra",
+                                                         "WinRtValue":  112
+                                                     },
+                          "NorthAmericaLetter":  {
+                                                     "Id":  "NorthAmericaLetter",
+                                                     "WidthUm":  215900,
+                                                     "HeightUm":  279400,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaLetter",
+                                                     "WinRtValue":  113
+                                                 },
+                          "NorthAmericaLetterRotated":  {
+                                                            "Id":  "NorthAmericaLetterRotated",
+                                                            "WidthUm":  279400,
+                                                            "HeightUm":  215900,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "NorthAmericaLetterRotated",
+                                                            "WinRtValue":  116
+                                                        },
+                          "NorthAmericaLetterExtra":  {
+                                                          "Id":  "NorthAmericaLetterExtra",
+                                                          "WidthUm":  241300,
+                                                          "HeightUm":  304800,
+                                                          "VariableLength":  false,
+                                                          "WinRtName":  "NorthAmericaLetterExtra",
+                                                          "WinRtValue":  114
+                                                      },
+                          "NorthAmericaLetterPlus":  {
+                                                         "Id":  "NorthAmericaLetterPlus",
+                                                         "WidthUm":  215900,
+                                                         "HeightUm":  322326,
+                                                         "VariableLength":  false,
+                                                         "WinRtName":  "NorthAmericaLetterPlus",
+                                                         "WinRtValue":  115
+                                                     },
+                          "NorthAmericaMonarchEnvelope":  {
+                                                              "Id":  "NorthAmericaMonarchEnvelope",
+                                                              "WidthUm":  98425,
+                                                              "HeightUm":  177800,
+                                                              "VariableLength":  false,
+                                                              "WinRtName":  "NorthAmericaMonarchEnvelope",
+                                                              "WinRtValue":  117
+                                                          },
+                          "NorthAmericaNote":  {
+                                                   "Id":  "NorthAmericaNote",
+                                                   "WidthUm":  215900,
+                                                   "HeightUm":  279400,
+                                                   "VariableLength":  false,
+                                                   "WinRtName":  "NorthAmericaNote",
+                                                   "WinRtValue":  118
+                                               },
+                          "NorthAmericaNumber10Envelope":  {
+                                                               "Id":  "NorthAmericaNumber10Envelope",
+                                                               "WidthUm":  104775,
+                                                               "HeightUm":  241300,
+                                                               "VariableLength":  false,
+                                                               "WinRtName":  "NorthAmericaNumber10Envelope",
+                                                               "WinRtValue":  119
+                                                           },
+                          "NorthAmericaNumber10EnvelopeRotated":  {
+                                                                      "Id":  "NorthAmericaNumber10EnvelopeRotated",
+                                                                      "WidthUm":  241300,
+                                                                      "HeightUm":  104775,
+                                                                      "VariableLength":  false,
+                                                                      "WinRtName":  "NorthAmericaNumber10EnvelopeRotated",
+                                                                      "WinRtValue":  120
+                                                                  },
+                          "NorthAmericaNumber9Envelope":  {
+                                                              "Id":  "NorthAmericaNumber9Envelope",
+                                                              "WidthUm":  98425,
+                                                              "HeightUm":  225425,
+                                                              "VariableLength":  false,
+                                                              "WinRtName":  "NorthAmericaNumber9Envelope",
+                                                              "WinRtValue":  124
+                                                          },
+                          "NorthAmericaNumber11Envelope":  {
+                                                               "Id":  "NorthAmericaNumber11Envelope",
+                                                               "WidthUm":  114300,
+                                                               "HeightUm":  263525,
+                                                               "VariableLength":  false,
+                                                               "WinRtName":  "NorthAmericaNumber11Envelope",
+                                                               "WinRtValue":  121
+                                                           },
+                          "NorthAmericaNumber12Envelope":  {
+                                                               "Id":  "NorthAmericaNumber12Envelope",
+                                                               "WidthUm":  120650,
+                                                               "HeightUm":  279400,
+                                                               "VariableLength":  false,
+                                                               "WinRtName":  "NorthAmericaNumber12Envelope",
+                                                               "WinRtValue":  122
+                                                           },
+                          "NorthAmericaNumber14Envelope":  {
+                                                               "Id":  "NorthAmericaNumber14Envelope",
+                                                               "WidthUm":  127000,
+                                                               "HeightUm":  292100,
+                                                               "VariableLength":  false,
+                                                               "WinRtName":  "NorthAmericaNumber14Envelope",
+                                                               "WinRtValue":  123
+                                                           },
+                          "NorthAmericaPersonalEnvelope":  {
+                                                               "Id":  "NorthAmericaPersonalEnvelope",
+                                                               "WidthUm":  92075,
+                                                               "HeightUm":  165100,
+                                                               "VariableLength":  false,
+                                                               "WinRtName":  "NorthAmericaPersonalEnvelope",
+                                                               "WinRtValue":  125
+                                                           },
+                          "NorthAmericaQuarto":  {
+                                                     "Id":  "NorthAmericaQuarto",
+                                                     "WidthUm":  215000,
+                                                     "HeightUm":  275000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaQuarto",
+                                                     "WinRtValue":  126
+                                                 },
+                          "NorthAmericaStatement":  {
+                                                        "Id":  "NorthAmericaStatement",
+                                                        "WidthUm":  139700,
+                                                        "HeightUm":  215900,
+                                                        "VariableLength":  false,
+                                                        "WinRtName":  "NorthAmericaStatement",
+                                                        "WinRtValue":  127
+                                                    },
+                          "NorthAmericaSuperA":  {
+                                                     "Id":  "NorthAmericaSuperA",
+                                                     "WidthUm":  227000,
+                                                     "HeightUm":  356000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaSuperA",
+                                                     "WinRtValue":  128
+                                                 },
+                          "NorthAmericaSuperB":  {
+                                                     "Id":  "NorthAmericaSuperB",
+                                                     "WidthUm":  305000,
+                                                     "HeightUm":  487000,
+                                                     "VariableLength":  false,
+                                                     "WinRtName":  "NorthAmericaSuperB",
+                                                     "WinRtValue":  129
+                                                 },
+                          "NorthAmericaTabloid":  {
+                                                      "Id":  "NorthAmericaTabloid",
+                                                      "WidthUm":  279400,
+                                                      "HeightUm":  431800,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "NorthAmericaTabloid",
+                                                      "WinRtValue":  130
+                                                  },
+                          "NorthAmericaTabloidExtra":  {
+                                                           "Id":  "NorthAmericaTabloidExtra",
+                                                           "WidthUm":  296926,
+                                                           "HeightUm":  457200,
+                                                           "VariableLength":  false,
+                                                           "WinRtName":  "NorthAmericaTabloidExtra",
+                                                           "WinRtValue":  131
+                                                       },
+                          "OtherMetricA4Plus":  {
+                                                    "Id":  "OtherMetricA4Plus",
+                                                    "WidthUm":  210000,
+                                                    "HeightUm":  330000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "OtherMetricA4Plus",
+                                                    "WinRtValue":  133
+                                                },
+                          "OtherMetricA3Plus":  {
+                                                    "Id":  "OtherMetricA3Plus",
+                                                    "WidthUm":  329000,
+                                                    "HeightUm":  483000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "OtherMetricA3Plus",
+                                                    "WinRtValue":  132
+                                                },
+                          "OtherMetricFolio":  {
+                                                   "Id":  "OtherMetricFolio",
+                                                   "WidthUm":  215900,
+                                                   "HeightUm":  330200,
+                                                   "VariableLength":  false,
+                                                   "WinRtName":  "OtherMetricFolio",
+                                                   "WinRtValue":  134
+                                               },
+                          "OtherMetricInviteEnvelope":  {
+                                                            "Id":  "OtherMetricInviteEnvelope",
+                                                            "WidthUm":  220000,
+                                                            "HeightUm":  220000,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "OtherMetricInviteEnvelope",
+                                                            "WinRtValue":  135
+                                                        },
+                          "OtherMetricItalianEnvelope":  {
+                                                             "Id":  "OtherMetricItalianEnvelope",
+                                                             "WidthUm":  110000,
+                                                             "HeightUm":  230000,
+                                                             "VariableLength":  false,
+                                                             "WinRtName":  "OtherMetricItalianEnvelope",
+                                                             "WinRtValue":  136
+                                                         },
+                          "PRC1Envelope":  {
+                                               "Id":  "PRC1Envelope",
+                                               "WidthUm":  102000,
+                                               "HeightUm":  165000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc1Envelope",
+                                               "WinRtValue":  141
+                                           },
+                          "PRC1EnvelopeRotated":  {
+                                                      "Id":  "PRC1EnvelopeRotated",
+                                                      "WidthUm":  165000,
+                                                      "HeightUm":  102000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc1EnvelopeRotated",
+                                                      "WinRtValue":  142
+                                                  },
+                          "PRC10Envelope":  {
+                                                "Id":  "PRC10Envelope",
+                                                "WidthUm":  324000,
+                                                "HeightUm":  458000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "Prc10Envelope",
+                                                "WinRtValue":  137
+                                            },
+                          "PRC10EnvelopeRotated":  {
+                                                       "Id":  "PRC10EnvelopeRotated",
+                                                       "WidthUm":  458000,
+                                                       "HeightUm":  324000,
+                                                       "VariableLength":  false,
+                                                       "WinRtName":  "Prc10EnvelopeRotated",
+                                                       "WinRtValue":  138
+                                                   },
+                          "PRC16K":  {
+                                         "Id":  "PRC16K",
+                                         "WidthUm":  146000,
+                                         "HeightUm":  215000,
+                                         "VariableLength":  false,
+                                         "WinRtName":  "Prc16K",
+                                         "WinRtValue":  139
+                                     },
+                          "PRC16KRotated":  {
+                                                "Id":  "PRC16KRotated",
+                                                "WidthUm":  215000,
+                                                "HeightUm":  146000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "Prc16KRotated",
+                                                "WinRtValue":  140
+                                            },
+                          "PRC2Envelope":  {
+                                               "Id":  "PRC2Envelope",
+                                               "WidthUm":  102000,
+                                               "HeightUm":  176000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc2Envelope",
+                                               "WinRtValue":  143
+                                           },
+                          "PRC2EnvelopeRotated":  {
+                                                      "Id":  "PRC2EnvelopeRotated",
+                                                      "WidthUm":  176000,
+                                                      "HeightUm":  102000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc2EnvelopeRotated",
+                                                      "WinRtValue":  144
+                                                  },
+                          "PRC32K":  {
+                                         "Id":  "PRC32K",
+                                         "WidthUm":  97000,
+                                         "HeightUm":  151000,
+                                         "VariableLength":  false,
+                                         "WinRtName":  "Prc32K",
+                                         "WinRtValue":  145
+                                     },
+                          "PRC32KRotated":  {
+                                                "Id":  "PRC32KRotated",
+                                                "WidthUm":  151000,
+                                                "HeightUm":  97000,
+                                                "VariableLength":  false,
+                                                "WinRtName":  "Prc32KRotated",
+                                                "WinRtValue":  147
+                                            },
+                          "PRC32KBig":  {
+                                            "Id":  "PRC32KBig",
+                                            "WidthUm":  97000,
+                                            "HeightUm":  151000,
+                                            "VariableLength":  false,
+                                            "WinRtName":  "Prc32KBig",
+                                            "WinRtValue":  146
+                                        },
+                          "PRC3Envelope":  {
+                                               "Id":  "PRC3Envelope",
+                                               "WidthUm":  125000,
+                                               "HeightUm":  176000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc3Envelope",
+                                               "WinRtValue":  148
+                                           },
+                          "PRC3EnvelopeRotated":  {
+                                                      "Id":  "PRC3EnvelopeRotated",
+                                                      "WidthUm":  176000,
+                                                      "HeightUm":  125000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc3EnvelopeRotated",
+                                                      "WinRtValue":  149
+                                                  },
+                          "PRC4Envelope":  {
+                                               "Id":  "PRC4Envelope",
+                                               "WidthUm":  110000,
+                                               "HeightUm":  208000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc4Envelope",
+                                               "WinRtValue":  150
+                                           },
+                          "PRC4EnvelopeRotated":  {
+                                                      "Id":  "PRC4EnvelopeRotated",
+                                                      "WidthUm":  208000,
+                                                      "HeightUm":  110000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc4EnvelopeRotated",
+                                                      "WinRtValue":  151
+                                                  },
+                          "PRC5Envelope":  {
+                                               "Id":  "PRC5Envelope",
+                                               "WidthUm":  110000,
+                                               "HeightUm":  220000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc5Envelope",
+                                               "WinRtValue":  152
+                                           },
+                          "PRC5EnvelopeRotated":  {
+                                                      "Id":  "PRC5EnvelopeRotated",
+                                                      "WidthUm":  220000,
+                                                      "HeightUm":  110000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc5EnvelopeRotated",
+                                                      "WinRtValue":  153
+                                                  },
+                          "PRC6Envelope":  {
+                                               "Id":  "PRC6Envelope",
+                                               "WidthUm":  120000,
+                                               "HeightUm":  230000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc6Envelope",
+                                               "WinRtValue":  154
+                                           },
+                          "PRC6EnvelopeRotated":  {
+                                                      "Id":  "PRC6EnvelopeRotated",
+                                                      "WidthUm":  230000,
+                                                      "HeightUm":  120000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc6EnvelopeRotated",
+                                                      "WinRtValue":  155
+                                                  },
+                          "PRC7Envelope":  {
+                                               "Id":  "PRC7Envelope",
+                                               "WidthUm":  160000,
+                                               "HeightUm":  230000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc7Envelope",
+                                               "WinRtValue":  156
+                                           },
+                          "PRC7EnvelopeRotated":  {
+                                                      "Id":  "PRC7EnvelopeRotated",
+                                                      "WidthUm":  230000,
+                                                      "HeightUm":  160000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc7EnvelopeRotated",
+                                                      "WinRtValue":  157
+                                                  },
+                          "PRC8Envelope":  {
+                                               "Id":  "PRC8Envelope",
+                                               "WidthUm":  120000,
+                                               "HeightUm":  309000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc8Envelope",
+                                               "WinRtValue":  158
+                                           },
+                          "PRC8EnvelopeRotated":  {
+                                                      "Id":  "PRC8EnvelopeRotated",
+                                                      "WidthUm":  309000,
+                                                      "HeightUm":  120000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc8EnvelopeRotated",
+                                                      "WinRtValue":  159
+                                                  },
+                          "PRC9Envelope":  {
+                                               "Id":  "PRC9Envelope",
+                                               "WidthUm":  229000,
+                                               "HeightUm":  324000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Prc9Envelope",
+                                               "WinRtValue":  160
+                                           },
+                          "PRC9EnvelopeRotated":  {
+                                                      "Id":  "PRC9EnvelopeRotated",
+                                                      "WidthUm":  324000,
+                                                      "HeightUm":  229000,
+                                                      "VariableLength":  false,
+                                                      "WinRtName":  "Prc9EnvelopeRotated",
+                                                      "WinRtValue":  161
+                                                  },
+                          "Roll04Inch":  {
+                                             "Id":  "Roll04Inch",
+                                             "WidthUm":  101600,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll04Inch",
+                                             "WinRtValue":  162
+                                         },
+                          "Roll06Inch":  {
+                                             "Id":  "Roll06Inch",
+                                             "WidthUm":  152400,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll06Inch",
+                                             "WinRtValue":  163
+                                         },
+                          "Roll08Inch":  {
+                                             "Id":  "Roll08Inch",
+                                             "WidthUm":  203200,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll08Inch",
+                                             "WinRtValue":  164
+                                         },
+                          "Roll12Inch":  {
+                                             "Id":  "Roll12Inch",
+                                             "WidthUm":  304800,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll12Inch",
+                                             "WinRtValue":  165
+                                         },
+                          "Roll15Inch":  {
+                                             "Id":  "Roll15Inch",
+                                             "WidthUm":  381000,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll15Inch",
+                                             "WinRtValue":  166
+                                         },
+                          "Roll18Inch":  {
+                                             "Id":  "Roll18Inch",
+                                             "WidthUm":  457200,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll18Inch",
+                                             "WinRtValue":  167
+                                         },
+                          "Roll22Inch":  {
+                                             "Id":  "Roll22Inch",
+                                             "WidthUm":  558800,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll22Inch",
+                                             "WinRtValue":  168
+                                         },
+                          "Roll24Inch":  {
+                                             "Id":  "Roll24Inch",
+                                             "WidthUm":  609600,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll24Inch",
+                                             "WinRtValue":  169
+                                         },
+                          "Roll30Inch":  {
+                                             "Id":  "Roll30Inch",
+                                             "WidthUm":  762000,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll30Inch",
+                                             "WinRtValue":  170
+                                         },
+                          "Roll36Inch":  {
+                                             "Id":  "Roll36Inch",
+                                             "WidthUm":  914400,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll36Inch",
+                                             "WinRtValue":  171
+                                         },
+                          "Roll54Inch":  {
+                                             "Id":  "Roll54Inch",
+                                             "WidthUm":  1371600,
+                                             "HeightUm":  -1,
+                                             "VariableLength":  true,
+                                             "WinRtName":  "Roll54Inch",
+                                             "WinRtValue":  172
+                                         },
+                          "JapanDoubleHagakiPostcard":  {
+                                                            "Id":  "JapanDoubleHagakiPostcard",
+                                                            "WidthUm":  200000,
+                                                            "HeightUm":  148000,
+                                                            "VariableLength":  false,
+                                                            "WinRtName":  "JapanDoubleHagakiPostcard",
+                                                            "WinRtValue":  59
+                                                        },
+                          "JapanDoubleHagakiPostcardRotated":  {
+                                                                   "Id":  "JapanDoubleHagakiPostcardRotated",
+                                                                   "WidthUm":  148000,
+                                                                   "HeightUm":  200000,
+                                                                   "VariableLength":  false,
+                                                                   "WinRtName":  "JapanDoubleHagakiPostcardRotated",
+                                                                   "WinRtValue":  60
+                                                               },
+                          "JapanLPhoto":  {
+                                              "Id":  "JapanLPhoto",
+                                              "WidthUm":  89000,
+                                              "HeightUm":  127000,
+                                              "VariableLength":  false,
+                                              "WinRtName":  "JapanLPhoto",
+                                              "WinRtValue":  67
+                                          },
+                          "Japan2LPhoto":  {
+                                               "Id":  "Japan2LPhoto",
+                                               "WidthUm":  127000,
+                                               "HeightUm":  178000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "Japan2LPhoto",
+                                               "WinRtValue":  54
+                                           },
+                          "JapanYou1Envelope":  {
+                                                    "Id":  "JapanYou1Envelope",
+                                                    "WidthUm":  120000,
+                                                    "HeightUm":  176000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "JapanYou1Envelope",
+                                                    "WinRtValue":  69
+                                                },
+                          "JapanYou2Envelope":  {
+                                                    "Id":  "JapanYou2Envelope",
+                                                    "WidthUm":  114000,
+                                                    "HeightUm":  162000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "JapanYou2Envelope",
+                                                    "WinRtValue":  70
+                                                },
+                          "JapanYou3Envelope":  {
+                                                    "Id":  "JapanYou3Envelope",
+                                                    "WidthUm":  98000,
+                                                    "HeightUm":  148000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "JapanYou3Envelope",
+                                                    "WinRtValue":  71
+                                                },
+                          "JapanYou4EnvelopeRotated":  {
+                                                           "Id":  "JapanYou4EnvelopeRotated",
+                                                           "WidthUm":  235000,
+                                                           "HeightUm":  105000,
+                                                           "VariableLength":  false,
+                                                           "WinRtName":  "JapanYou4EnvelopeRotated",
+                                                           "WinRtValue":  73
+                                                       },
+                          "JapanYou6Envelope":  {
+                                                    "Id":  "JapanYou6Envelope",
+                                                    "WidthUm":  98000,
+                                                    "HeightUm":  190000,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "JapanYou6Envelope",
+                                                    "WinRtValue":  74
+                                                },
+                          "JapanYou6EnvelopeRotated":  {
+                                                           "Id":  "JapanYou6EnvelopeRotated",
+                                                           "WidthUm":  190000,
+                                                           "HeightUm":  98000,
+                                                           "VariableLength":  false,
+                                                           "WinRtName":  "JapanYou6EnvelopeRotated",
+                                                           "WinRtValue":  75
+                                                       },
+                          "NorthAmerica4x6":  {
+                                                  "Id":  "NorthAmerica4x6",
+                                                  "WidthUm":  101600,
+                                                  "HeightUm":  152400,
+                                                  "VariableLength":  false,
+                                                  "WinRtName":  "NorthAmerica4x6",
+                                                  "WinRtValue":  95
+                                              },
+                          "NorthAmerica4x8":  {
+                                                  "Id":  "NorthAmerica4x8",
+                                                  "WidthUm":  101600,
+                                                  "HeightUm":  203200,
+                                                  "VariableLength":  false,
+                                                  "WinRtName":  "NorthAmerica4x8",
+                                                  "WinRtValue":  96
+                                              },
+                          "NorthAmerica5x7":  {
+                                                  "Id":  "NorthAmerica5x7",
+                                                  "WidthUm":  127000,
+                                                  "HeightUm":  177800,
+                                                  "VariableLength":  false,
+                                                  "WinRtName":  "NorthAmerica5x7",
+                                                  "WinRtValue":  97
+                                              },
+                          "NorthAmerica8x10":  {
+                                                   "Id":  "NorthAmerica8x10",
+                                                   "WidthUm":  203200,
+                                                   "HeightUm":  254000,
+                                                   "VariableLength":  false,
+                                                   "WinRtName":  "NorthAmerica8x10",
+                                                   "WinRtValue":  98
+                                               },
+                          "NorthAmerica10x12":  {
+                                                    "Id":  "NorthAmerica10x12",
+                                                    "WidthUm":  254000,
+                                                    "HeightUm":  304800,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "NorthAmerica10x12",
+                                                    "WinRtValue":  91
+                                                },
+                          "NorthAmerica14x17":  {
+                                                    "Id":  "NorthAmerica14x17",
+                                                    "WidthUm":  355600,
+                                                    "HeightUm":  431800,
+                                                    "VariableLength":  false,
+                                                    "WinRtName":  "NorthAmerica14x17",
+                                                    "WinRtValue":  94
+                                                },
+                          "BusinessCard":  {
+                                               "Id":  "BusinessCard",
+                                               "WidthUm":  55000,
+                                               "HeightUm":  91000,
+                                               "VariableLength":  false,
+                                               "WinRtName":  "BusinessCard",
+                                               "WinRtValue":  3
+                                           },
+                          "CreditCard":  {
+                                             "Id":  "CreditCard",
+                                             "WidthUm":  54000,
+                                             "HeightUm":  86000,
+                                             "VariableLength":  false,
+                                             "WinRtName":  "CreditCard",
+                                             "WinRtValue":  4
+                                         }
+                      },
+    "StandardAliases":  {
+                            "A2":  [
+                                       "ISOA2"
+                                   ],
+                            "A3":  [
+                                       "ISOA3"
+                                   ],
+                            "A4":  [
+                                       "ISOA4"
+                                   ],
+                            "A5":  [
+                                       "ISOA5"
+                                   ],
+                            "A6":  [
+                                       "ISOA6"
+                                   ],
+                            "B5":  [
+                                       "JISB5"
+                                   ],
+                            "Letter":  [
+                                           "NorthAmericaLetter"
+                                       ],
+                            "Legal":  [
+                                          "NorthAmericaLegal"
+                                      ],
+                            "ENV10":  [
+                                          "NorthAmericaNumber10Envelope"
+                                      ],
+                            "ENVC6":  [
+                                          "ISOC6Envelope"
+                                      ],
+                            "Postcard":  [
+                                             "JapanHagakiPostcard"
+                                         ],
+                            "10X11":  [
+                                          "NorthAmerica10x11"
+                                      ],
+                            "10X14":  [
+                                          "NorthAmerica10x14"
+                                      ],
+                            "11X17":  [
+                                          "NorthAmerica11x17"
+                                      ],
+                            "9X11":  [
+                                         "NorthAmerica9x11"
+                                     ],
+                            "A_PLUS":  [
+                                           "NorthAmericaSuperA"
+                                       ],
+                            "A3_EXTRA":  [
+                                             "ISOA3Extra"
+                                         ],
+                            "A4_EXTRA":  [
+                                             "ISOA4Extra"
+                                         ],
+                            "A4_PLUS":  [
+                                            "OtherMetricA4Plus"
+                                        ],
+                            "A5_EXTRA":  [
+                                             "ISOA5Extra"
+                                         ],
+                            "B_PLUS":  [
+                                           "NorthAmericaSuperB"
+                                       ],
+                            "B4":  [
+                                       "JISB4"
+                                   ],
+                            "B5_EXTRA":  [
+                                             "ISOB5Extra"
+                                         ],
+                            "B6_JIS":  [
+                                           "JISB6"
+                                       ],
+                            "CSHEET":  [
+                                           "NorthAmericaCSheet"
+                                       ],
+                            "DBL_JAPANESE_POSTCARD":  [
+                                                          "JapanDoubleHagakiPostcard"
+                                                      ],
+                            "DSHEET":  [
+                                           "NorthAmericaDSheet"
+                                       ],
+                            "ENV_10":  [
+                                           "NorthAmericaNumber10Envelope"
+                                       ],
+                            "ENV_11":  [
+                                           "NorthAmericaNumber11Envelope"
+                                       ],
+                            "ENV_12":  [
+                                           "NorthAmericaNumber12Envelope"
+                                       ],
+                            "ENV_14":  [
+                                           "NorthAmericaNumber14Envelope"
+                                       ],
+                            "ENV_9":  [
+                                          "NorthAmericaNumber9Envelope"
+                                      ],
+                            "ENV_B4":  [
+                                           "ISOB4Envelope"
+                                       ],
+                            "ENV_B5":  [
+                                           "ISOB5Envelope"
+                                       ],
+                            "ENV_C3":  [
+                                           "ISOC3Envelope"
+                                       ],
+                            "ENV_C4":  [
+                                           "ISOC4Envelope"
+                                       ],
+                            "ENV_C5":  [
+                                           "ISOC5Envelope"
+                                       ],
+                            "ENV_C6":  [
+                                           "ISOC6Envelope"
+                                       ],
+                            "ENV_C65":  [
+                                            "ISOC6C5Envelope"
+                                        ],
+                            "ENV_DL":  [
+                                           "ISODLEnvelope"
+                                       ],
+                            "ENV_INVITE":  [
+                                               "OtherMetricInviteEnvelope"
+                                           ],
+                            "ENV_ITALY":  [
+                                              "OtherMetricItalianEnvelope"
+                                          ],
+                            "ENV_MONARCH":  [
+                                                "NorthAmericaMonarchEnvelope"
+                                            ],
+                            "ENV_PERSONAL":  [
+                                                 "NorthAmericaPersonalEnvelope"
+                                             ],
+                            "ESHEET":  [
+                                           "NorthAmericaESheet"
+                                       ],
+                            "EXECUTIVE":  [
+                                              "NorthAmericaExecutive"
+                                          ],
+                            "FANFOLD_LGL_GERMAN":  [
+                                                       "NorthAmericaGermanLegalFanfold"
+                                                   ],
+                            "FANFOLD_STD_GERMAN":  [
+                                                       "NorthAmericaGermanStandardFanfold"
+                                                   ],
+                            "FOLIO":  [
+                                          "OtherMetricFolio"
+                                      ],
+                            "ISO_B4":  [
+                                           "ISOB4"
+                                       ],
+                            "JAPANESE_POSTCARD":  [
+                                                      "JapanHagakiPostcard"
+                                                  ],
+                            "JENV_CHOU3":  [
+                                               "JapanChou3Envelope"
+                                           ],
+                            "JENV_CHOU4":  [
+                                               "JapanChou4Envelope"
+                                           ],
+                            "JENV_KAKU2":  [
+                                               "JapanKaku2Envelope"
+                                           ],
+                            "JENV_KAKU3":  [
+                                               "JapanKaku3Envelope"
+                                           ],
+                            "JENV_YOU4":  [
+                                              "JapanYou4Envelope"
+                                          ],
+                            "LEGAL_EXTRA":  [
+                                                "NorthAmericaLegalExtra"
+                                            ],
+                            "LETTER_EXTRA":  [
+                                                 "NorthAmericaLetterExtra"
+                                             ],
+                            "LETTER_PLUS":  [
+                                                "NorthAmericaLetterPlus"
+                                            ],
+                            "NOTE":  [
+                                         "NorthAmericaNote"
+                                     ],
+                            "P16K":  [
+                                         "PRC16K"
+                                     ],
+                            "P32K":  [
+                                         "PRC32K"
+                                     ],
+                            "P32KBIG":  [
+                                            "PRC32KBig"
+                                        ],
+                            "PENV_1":  [
+                                           "PRC1Envelope"
+                                       ],
+                            "PENV_10":  [
+                                            "PRC10Envelope"
+                                        ],
+                            "PENV_2":  [
+                                           "PRC2Envelope"
+                                       ],
+                            "PENV_3":  [
+                                           "PRC3Envelope"
+                                       ],
+                            "PENV_4":  [
+                                           "PRC4Envelope"
+                                       ],
+                            "PENV_5":  [
+                                           "PRC5Envelope"
+                                       ],
+                            "PENV_6":  [
+                                           "PRC6Envelope"
+                                       ],
+                            "PENV_7":  [
+                                           "PRC7Envelope"
+                                       ],
+                            "PENV_8":  [
+                                           "PRC8Envelope"
+                                       ],
+                            "PENV_9":  [
+                                           "PRC9Envelope"
+                                       ],
+                            "QUARTO":  [
+                                           "NorthAmericaQuarto"
+                                       ],
+                            "STATEMENT":  [
+                                              "NorthAmericaStatement"
+                                          ],
+                            "TABLOID":  [
+                                            "NorthAmericaTabloid"
+                                        ],
+                            "TABLOID_EXTRA":  [
+                                                  "NorthAmericaTabloidExtra"
+                                              ],
+                            "ISOC65Envelope":  [
+                                                   "ISOC6C5Envelope"
+                                               ],
+                            "A0":  [
+                                       "ISOA0"
+                                   ],
+                            "A1":  [
+                                       "ISOA1"
+                                   ],
+                            "A10":  [
+                                        "ISOA10"
+                                    ],
+                            "A3Rotated":  [
+                                              "ISOA3Rotated"
+                                          ],
+                            "A3Extra":  [
+                                            "ISOA3Extra"
+                                        ],
+                            "A4Rotated":  [
+                                              "ISOA4Rotated"
+                                          ],
+                            "A4Extra":  [
+                                            "ISOA4Extra"
+                                        ],
+                            "A5Rotated":  [
+                                              "ISOA5Rotated"
+                                          ],
+                            "A5Extra":  [
+                                            "ISOA5Extra"
+                                        ],
+                            "A6Rotated":  [
+                                              "ISOA6Rotated"
+                                          ],
+                            "A7":  [
+                                       "ISOA7"
+                                   ],
+                            "A8":  [
+                                       "ISOA8"
+                                   ],
+                            "A9":  [
+                                       "ISOA9"
+                                   ],
+                            "B0":  [
+                                       "JISB0"
+                                   ],
+                            "B1":  [
+                                       "JISB1"
+                                   ],
+                            "B10":  [
+                                        "JISB10"
+                                    ],
+                            "B2":  [
+                                       "JISB2"
+                                   ],
+                            "B3":  [
+                                       "JISB3"
+                                   ],
+                            "B4Rotated":  [
+                                              "JISB4Rotated"
+                                          ],
+                            "B5Rotated":  [
+                                              "JISB5Rotated"
+                                          ],
+                            "B6":  [
+                                       "JISB6"
+                                   ],
+                            "B6Rotated":  [
+                                              "JISB6Rotated"
+                                          ],
+                            "B7":  [
+                                       "JISB7"
+                                   ],
+                            "B8":  [
+                                       "JISB8"
+                                   ],
+                            "B9":  [
+                                       "JISB9"
+                                   ],
+                            "4x6":  [
+                                        "NorthAmerica4x6"
+                                    ],
+                            "4x8":  [
+                                        "NorthAmerica4x8"
+                                    ],
+                            "5x7":  [
+                                        "NorthAmerica5x7"
+                                    ],
+                            "8x10":  [
+                                         "NorthAmerica8x10"
+                                     ],
+                            "10x12":  [
+                                          "NorthAmerica10x12"
+                                      ],
+                            "14x17":  [
+                                          "NorthAmerica14x17"
+                                      ],
+                            "A3Plus":  [
+                                           "OtherMetricA3Plus"
+                                       ],
+                            "A3+":  [
+                                        "OtherMetricA3Plus"
+                                    ],
+                            "A4Plus":  [
+                                           "OtherMetricA4Plus"
+                                       ],
+                            "A4+":  [
+                                        "OtherMetricA4Plus"
+                                    ]
+                        },
+    "LegacyStandardPages":  {
+                                "A2":  {
+                                           "Id":  "ISOA2",
+                                           "WidthUm":  420000,
+                                           "HeightUm":  594000
+                                       },
+                                "A3":  {
+                                           "Id":  "ISOA3",
+                                           "WidthUm":  297000,
+                                           "HeightUm":  420000
+                                       },
+                                "A4":  {
+                                           "Id":  "ISOA4",
+                                           "WidthUm":  210000,
+                                           "HeightUm":  297000
+                                       },
+                                "A5":  {
+                                           "Id":  "ISOA5",
+                                           "WidthUm":  148000,
+                                           "HeightUm":  210000
+                                       },
+                                "A6":  {
+                                           "Id":  "ISOA6",
+                                           "WidthUm":  105000,
+                                           "HeightUm":  148000
+                                       },
+                                "B5":  {
+                                           "Id":  "JISB5",
+                                           "WidthUm":  182000,
+                                           "HeightUm":  257000
+                                       },
+                                "Letter":  {
+                                               "Id":  "NorthAmericaLetter",
+                                               "WidthUm":  215900,
+                                               "HeightUm":  279400
+                                           },
+                                "Legal":  {
+                                              "Id":  "NorthAmericaLegal",
+                                              "WidthUm":  215900,
+                                              "HeightUm":  355600
+                                          },
+                                "ENV10":  {
+                                              "Id":  "NorthAmericaNumber10Envelope",
+                                              "WidthUm":  104775,
+                                              "HeightUm":  241300
+                                          },
+                                "ENVC6":  {
+                                              "Id":  "ISOC6Envelope",
+                                              "WidthUm":  114000,
+                                              "HeightUm":  162000
+                                          },
+                                "Postcard":  {
+                                                 "Id":  "JapanHagakiPostcard",
+                                                 "WidthUm":  100000,
+                                                 "HeightUm":  148000
+                                             }
+                            },
+    "PaperTerms":  {
+                       "bg":  [
+                                  "Без полета",
+                                  "Плик",
+                                  "Пощенска картичка",
+                                  "широк формат"
+                              ],
+                       "cs":  [
+                                  "Bez okrajů",
+                                  "Obálka",
+                                  "Pohlednice",
+                                  "široký formát"
+                              ],
+                       "da":  [
+                                  "Uden kant",
+                                  "Konvolut",
+                                  "Postkort",
+                                  "bredt format"
+                              ],
+                       "de":  [
+                                  "Randlos",
+                                  "Umschlag",
+                                  "Postkarte",
+                                  "Breitformat"
+                              ],
+                       "el":  [
+                                  "Χωρίς περιθώρια",
+                                  "Φάκελος",
+                                  "Ταχυδρομική κάρτα",
+                                  "ευρεία μορφή"
+                              ],
+                       "es":  [
+                                  "Sin bordes",
+                                  "Sobre",
+                                  "Tarjeta postal",
+                                  "formato panorámico"
+                              ],
+                       "et":  [
+                                  "Ääristeta",
+                                  "Ümbrik",
+                                  "Postkaart",
+                                  "laiformaat"
+                              ],
+                       "fi":  [
+                                  "Reunaton",
+                                  "Kirjekuori",
+                                  "Postikortti",
+                                  "laaja koko"
+                              ],
+                       "fr":  [
+                                  "Sans bordure",
+                                  "Enveloppe",
+                                  "Carte postale",
+                                  "format large"
+                              ],
+                       "ga":  [
+                                  "Gan imeall",
+                                  "Clúdach",
+                                  "Cárta poist",
+                                  "formáid leathan"
+                              ],
+                       "hr":  [
+                                  "Bez obruba",
+                                  "Omotnica",
+                                  "Razglednica",
+                                  "široki format"
+                              ],
+                       "hu":  [
+                                  "Szegély nélküli",
+                                  "Boríték",
+                                  "Képeslap",
+                                  "széles formátum"
+                              ],
+                       "it":  [
+                                  "Senza bordi",
+                                  "Busta",
+                                  "Cartolina",
+                                  "formato largo"
+                              ],
+                       "lt":  [
+                                  "Be paraščių",
+                                  "Vokas",
+                                  "Atvirukas",
+                                  "platus formatas"
+                              ],
+                       "lv":  [
+                                  "Bez apmalēm",
+                                  "Aploksne",
+                                  "Pastkarte",
+                                  "plats formāts"
+                              ],
+                       "mt":  [
+                                  "Mingħajr borduri",
+                                  "Envelop",
+                                  "Kartolina",
+                                  "format wiesa\u0027"
+                              ],
+                       "nl":  [
+                                  "Randloos",
+                                  "Envelop",
+                                  "Briefkaart",
+                                  "breed formaat"
+                              ],
+                       "pl":  [
+                                  "Bez obramowania",
+                                  "Koperta",
+                                  "Pocztówka",
+                                  "format panoramiczny"
+                              ],
+                       "pt":  [
+                                  "Sem margens",
+                                  "Envelope",
+                                  "Postal",
+                                  "formato panorâmico"
+                              ],
+                       "ro":  [
+                                  "Fără margini",
+                                  "Plic",
+                                  "Carte poștală",
+                                  "format panoramic"
+                              ],
+                       "ru":  [
+                                  "Без полей",
+                                  "Конверт",
+                                  "Открытка",
+                                  "широкий формат"
+                              ],
+                       "sk":  [
+                                  "Bez okrajov",
+                                  "Obálka",
+                                  "Pohľadnica",
+                                  "široký formát"
+                              ],
+                       "sl":  [
+                                  "Brez robov",
+                                  "Ovojnica",
+                                  "Razglednica",
+                                  "široki format"
+                              ],
+                       "sv":  [
+                                  "Kantfri",
+                                  "Kuvert",
+                                  "Vykort",
+                                  "brett format"
+                              ],
+                       "uk":  [
+                                  "Без полів",
+                                  "Конверт",
+                                  "Листівка",
+                                  "широкий формат"
+                              ]
+                   },
+    "RollTerms":  {
+                      "bg":  [
+                                 "инча",
+                                 "ролка"
+                             ],
+                      "cs":  [
+                                 "palců",
+                                 "role"
+                             ],
+                      "da":  [
+                                 "tommer",
+                                 "rulle"
+                             ],
+                      "de":  [
+                                 "Zoll",
+                                 "Rolle"
+                             ],
+                      "el":  [
+                                 "ίντσες",
+                                 "ρολό"
+                             ],
+                      "en":  [
+                                 "in",
+                                 "roll"
+                             ],
+                      "es":  [
+                                 "pulgadas",
+                                 "rollo"
+                             ],
+                      "et":  [
+                                 "tolli",
+                                 "rull"
+                             ],
+                      "fi":  [
+                                 "tuumaa",
+                                 "rulla"
+                             ],
+                      "fr":  [
+                                 "pouces",
+                                 "rouleau"
+                             ],
+                      "ga":  [
+                                 "orlach",
+                                 "rolla"
+                             ],
+                      "hr":  [
+                                 "inča",
+                                 "rola"
+                             ],
+                      "hu":  [
+                                 "hüvelyk",
+                                 "tekercs"
+                             ],
+                      "it":  [
+                                 "pollici",
+                                 "rotolo"
+                             ],
+                      "lt":  [
+                                 "colių",
+                                 "ritinys"
+                             ],
+                      "lv":  [
+                                 "collas",
+                                 "rullis"
+                             ],
+                      "mt":  [
+                                 "pulzier",
+                                 "romblu"
+                             ],
+                      "nl":  [
+                                 "inch",
+                                 "rol"
+                             ],
+                      "pl":  [
+                                 "cali",
+                                 "rolka"
+                             ],
+                      "pt":  [
+                                 "polegadas",
+                                 "rolo"
+                             ],
+                      "ro":  [
+                                 "inci",
+                                 "rolă"
+                             ],
+                      "ru":  [
+                                 "дюймов",
+                                 "рулон"
+                             ],
+                      "sk":  [
+                                 "palcov",
+                                 "rolka"
+                             ],
+                      "sl":  [
+                                 "palcev",
+                                 "rola"
+                             ],
+                      "sv":  [
+                                 "tum",
+                                 "rulle"
+                             ],
+                      "uk":  [
+                                 "дюймів",
+                                 "рулон"
+                             ]
+                  },
+    "Locales":  [
+                    "bg_BG",
+                    "cs_CZ",
+                    "da_DK",
+                    "de_DE",
+                    "el_GR",
+                    "en_GB",
+                    "en_US",
+                    "es_ES",
+                    "et_EE",
+                    "fi_FI",
+                    "fr_FR",
+                    "ga_IE",
+                    "hr_HR",
+                    "hu_HU",
+                    "it_IT",
+                    "lt_LT",
+                    "lv_LV",
+                    "mt_MT",
+                    "nl_NL",
+                    "pl_PL",
+                    "pt_PT",
+                    "ro_RO",
+                    "ru_RU",
+                    "sk_SK",
+                    "sl_SI",
+                    "sv_SE",
+                    "uk_UA"
+                ]
+}

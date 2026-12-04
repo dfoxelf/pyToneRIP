@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="..\Version.props" />
+  <PropertyGroup>
+    <PackageBuildVersion Condition="'$(PackageBuildVersion)' == ''">$(RipVersion)</PackageBuildVersion>
+  </PropertyGroup>
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
@@ -13,32 +17,32 @@
     <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
     <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>
     <TargetPlatformMinVersion>10.0.26100.0</TargetPlatformMinVersion>
-    <RuntimeIdentifier>win10-x64-aot</RuntimeIdentifier>
-    <RuntimeIdentifiers>win10-x64;win10-x64-aot</RuntimeIdentifiers>
+    <RuntimeIdentifier>win10-$(Platform.ToLowerInvariant())-aot</RuntimeIdentifier>
+    <RuntimeIdentifiers>win10-x64;win10-x64-aot;win10-arm64;win10-arm64-aot</RuntimeIdentifiers>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <MinimumVisualStudioVersion>17.0</MinimumVisualStudioVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{BC8A1FFA-BEE3-4634-8014-F334798102B3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
     <AppxBundle>Never</AppxBundle>
-    <AppxBundlePlatforms>x64</AppxBundlePlatforms>
+    <AppxBundlePlatforms>$(Platform)</AppxBundlePlatforms>
     <AppxExcludeArmFrameworkSdkPackagesFromLayout>true</AppxExcludeArmFrameworkSdkPackagesFromLayout>
     <AppxExcludeX86FrameworkSdkPackagesFromLayout>true</AppxExcludeX86FrameworkSdkPackagesFromLayout>
     <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
-    <OutputPath>bin\x64\Debug\</OutputPath>
-    <IntermediateOutputPath>obj\x64\Debug\</IntermediateOutputPath>
-    <PlatformTarget>x64</PlatformTarget>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64' or '$(Configuration)|$(Platform)' == 'Debug|ARM64'">
+    <OutputPath>bin\$(Platform)\Debug\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\Debug\</IntermediateOutputPath>
+    <PlatformTarget>$(Platform)</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-    <OutputPath>bin\x64\Release\</OutputPath>
-    <IntermediateOutputPath>obj\x64\Release\</IntermediateOutputPath>
-    <PlatformTarget>x64</PlatformTarget>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64' or '$(Configuration)|$(Platform)' == 'Release|ARM64'">
+    <OutputPath>bin\$(Platform)\Release\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\Release\</IntermediateOutputPath>
+    <PlatformTarget>$(Platform)</PlatformTarget>
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
@@ -52,12 +56,27 @@
     <Compile Include="ExtendedSplash.xaml.cs"><DependentUpon>ExtendedSplash.xaml</DependentUpon></Compile>
     <Compile Include="Models\CapabilityModels.cs" />
     <Compile Include="Models\ConfigurationModels.cs" />
+    <Compile Include="Models\ScreenPresetModels.cs" />
+    <Compile Include="Models\ScreenPresetThumbnail.cs" />
+    <Compile Include="Services\ScreenPresetStore.cs" />
+    <Compile Include="Services\ScreenEditorStrings.cs" />
+    <Compile Include="Services\ScreenEditorSimd.cs" />
+    <Compile Include="Services\ScreenEditorTileCache.cs" />
+    <Compile Include="Services\ScreenEditorGpuRenderer.cs" />
+    <Compile Include="ScreenEditorPage.cs"><DependentUpon>ScreenEditorPage.xaml</DependentUpon></Compile>
+    <Compile Include="ScreenEditorPage.State.cs"><DependentUpon>ScreenEditorPage.xaml</DependentUpon></Compile>
+    <Compile Include="ScreenEditorPage.Thumbnail.cs"><DependentUpon>ScreenEditorPage.xaml</DependentUpon></Compile>
+    <Compile Include="ScreenEditorPage.Playback.cs" />
+    <Compile Include="ScreenEditorPage.Rendering.cs"><DependentUpon>ScreenEditorPage.xaml</DependentUpon></Compile>
+    <Compile Include="MainPage.ScreenEditor.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Models\MaintenanceModels.cs" />
     <Compile Include="Models\PrinterInstanceModels.cs" />
     <Compile Include="Models\UsbPrinterModels.cs" />
     <Compile Include="Models\PrinterInformation.cs" />
     <Compile Include="Models\RipRuntimeContract.cs" />
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
+    <Compile Include="PropertiesPage.Screening.cs" />
+    <Compile Include="..\pyToneRIP.RipCore\LatticeScreenConstraints.cs"><Link>Services\LatticeScreenConstraints.cs</Link></Compile>
     <Compile Include="PropertiesPage.xaml.cs"><DependentUpon>PropertiesPage.xaml</DependentUpon></Compile>
     <Compile Include="JobPreviewPage.cs" />
     <Compile Include="Services\PreviewWorkflowStore.cs" />
@@ -101,6 +120,7 @@
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
     <Page Include="ExtendedSplash.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="PropertiesPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="ScreenEditorPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="MainPage.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
   </ItemGroup>
   <ItemGroup>
@@ -123,18 +143,11 @@
     <Content Include="Assets\Square44x44Logo.png" />
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="..\Collect-SupportReport.ps1"><Link>Collect-SupportReport.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
-    <!-- QueueHelper is built into this invocation's OutDir by the ProjectReference.
-         Do not package the stale helper under the source project's bin folder. -->
-    <Content Include="$(OutDir)pyToneRIP.QueueHelper.exe">
-      <Link>pyToneRIP.QueueHelper.exe</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\runtime\dist\pyToneRIP.Runtime\**\*">
-      <Link>Runtime\%(RecursiveDir)%(Filename)%(Extension)</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <Content Include="$(ManagedBackendRoot)\pyToneRIP.RipCore.dll"><Link>pyToneRIP.RipCore.dll</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="$(ManagedBackendRoot)\pyToneRIP.RipWindows.dll"><Link>pyToneRIP.RipWindows.dll</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="pyToneRIP.RipCore"><HintPath>$(ManagedBackendRoot)\pyToneRIP.RipCore.dll</HintPath><Private>false</Private></Reference>
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.14" />
     <PackageReference Include="Win2D.uwp" Version="1.28.3" />
     <SDKReference Include="WindowsDesktop, Version=10.0.26100.0" />
@@ -152,10 +165,6 @@
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
-    <PythonExecutable Condition="'$(PythonExecutable)' == ''">$(MSBuildThisFileDirectory)..\..\.venv\Scripts\python.exe</PythonExecutable>
-    <CapabilityExport>$(MSBuildThisFileDirectory)Assets\capabilities.generated.json</CapabilityExport>
-    <PdcAggregateExport>$(IntermediateOutputPath)all-models.pdc.xml</PdcAggregateExport>
-    <PdcModelExport>$(MSBuildThisFileDirectory)Assets\PdcModels</PdcModelExport>
     <PackageManifestSource>$(MSBuildThisFileDirectory)Package.appxmanifest</PackageManifestSource>
     <VersionedPackageManifest>$(IntermediateOutputPath)Package.versioned.appxmanifest</VersionedPackageManifest>
   </PropertyGroup>
@@ -168,24 +177,38 @@
       <AppxManifest Include="$(VersionedPackageManifest)" />
     </ItemGroup>
   </Target>
-  <Target Name="ExportPythonCapabilities" BeforeTargets="PrepareForBuild" Condition="Exists('$(PythonExecutable)') and '$(GeneratedAssetsRoot)' == ''">
-    <Exec WorkingDirectory="$(MSBuildThisFileDirectory)..\.." Command="&quot;$(PythonExecutable)&quot; -m xp750_rip psa-export-capabilities --output &quot;$(CapabilityExport)&quot;" />
-    <Exec WorkingDirectory="$(MSBuildThisFileDirectory)..\.." Command="&quot;$(PythonExecutable)&quot; -m xp750_rip psa-export-pdc --output &quot;$(PdcAggregateExport)&quot; --model-output-dir &quot;$(PdcModelExport)&quot;" />
+  <PropertyGroup>
+    <EditorShaderOutput>$(IntermediateOutputPath)EditorShaders\ScreenEditorTiles.bin</EditorShaderOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Shaders\ScreenEditorTiles.hlsl" />
+    <Content Include="$(EditorShaderOutput)"><Link>Assets\ScreenEditorTiles.bin</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+  <Target Name="CompileEditorTileShader" BeforeTargets="PrepareForBuild"
+          Inputs="$(MSBuildProjectDirectory)\Shaders\ScreenEditorTiles.hlsl" Outputs="$(EditorShaderOutput)">
+    <PropertyGroup>
+      <EditorShaderCompiler>$(WindowsSdkVerBinPath)x64\fxc.exe</EditorShaderCompiler>
+      <EditorShaderCompiler Condition="!Exists('$(EditorShaderCompiler)')">$(MSBuildProgramFiles32)\Windows Kits\10\bin\$(TargetPlatformVersion)\x64\fxc.exe</EditorShaderCompiler>
+      <EditorShaderInclude>$(MSBuildProgramFiles32)\Windows Kits\10\Include\$(TargetPlatformVersion)\um</EditorShaderInclude>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(EditorShaderCompiler)')" Text="The Windows SDK HLSL compiler fxc.exe is required to build the editor shader." />
+    <MakeDir Directories="$(IntermediateOutputPath)EditorShaders" />
+    <Exec Command="&quot;$(EditorShaderCompiler)&quot; &quot;$(MSBuildProjectDirectory)\Shaders\ScreenEditorTiles.hlsl&quot; /nologo /T lib_4_0 /D D2D_FUNCTION /D D2D_ENTRY=main /Fl &quot;$(IntermediateOutputPath)EditorShaders\ScreenEditorTiles.fxlib&quot; /I &quot;$(EditorShaderInclude)&quot;" />
+    <Exec Command="&quot;$(EditorShaderCompiler)&quot; &quot;$(MSBuildProjectDirectory)\Shaders\ScreenEditorTiles.hlsl&quot; /nologo /T ps_4_0 /D D2D_FULL_SHADER /D D2D_ENTRY=main /E main /setprivate &quot;$(IntermediateOutputPath)EditorShaders\ScreenEditorTiles.fxlib&quot; /Fo &quot;$(EditorShaderOutput)&quot; /I &quot;$(EditorShaderInclude)&quot;" />
+    <ItemGroup><FileWrites Include="$(EditorShaderOutput);$(IntermediateOutputPath)EditorShaders\ScreenEditorTiles.fxlib" /></ItemGroup>
   </Target>
-  <!-- The frozen Python distribution and generated printer catalog are package
-       payload, not MRT/XAML resources. Keeping those files in resources.pri
-       makes the first XAML InitializeComponent block for several seconds and
-       also makes dots in CPython extension names look like PRI qualifiers.
-
-       Preserve the complete items (and their package metadata), remove them
-       only while the AppX targets create the PRI input lists, then restore them
-       before the MSIX payload is assembled. -->
+  <Target Name="ValidateManagedBuildInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(GeneratedAssetsRoot)' == '' or '$(ManagedBackendRoot)' == ''" Text="Use windows_psa/Build-ModelPackageSet.ps1 to generate the managed backend and model assets before packaging." />
+    <Error Condition="!Exists('$(ManagedBackendRoot)\pyToneRIP.RipCore.dll') or !Exists('$(ManagedBackendRoot)\pyToneRIP.RipWindows.dll')" Text="The managed backend libraries are missing." />
+  </Target>
+  <!-- Generated printer data and desktop assemblies are package payload, not MRT/XAML resources.
+       Exclude it only while creating PRI input, then restore the items for MSIX. -->
   <Target Name="ExcludeTechnicalPayloadFromPri"
           BeforeTargets="_GenerateProjectPriConfigurationFiles"
           Condition="'$(AppxPackage)' == 'true'">
     <ItemGroup>
       <_TechnicalPackagePayload Include="@(PackagingOutputs)"
-          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(PackagingOutputs.TargetPath)', '^(Runtime[\\/]|Assets[\\/](CapabilityModels|PdcModels|PdrModels)[\\/]|Assets[\\/]capabilities\.(common|generated|index)\.json$|Assets[\\/]catalog-signing\.cer$)'))" />
+          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(PackagingOutputs.TargetPath)', '^(Assets[\\/](CapabilityModels|PdcModels|PdrModels)[\\/]|Assets[\\/]capabilities\.(common|generated|index)\.json$|Assets[\\/]catalog-signing\.cer$|pyToneRIP\.Rip(Core|Windows)\.dll$)'))" />
       <PackagingOutputs Remove="@(_TechnicalPackagePayload)" />
     </ItemGroup>
   </Target>
@@ -196,14 +219,40 @@
       <PackagingOutputs Include="@(_TechnicalPackagePayload)" />
     </ItemGroup>
   </Target>
+  <!-- ARM64 UWP uses .NET Native. The separate desktop host still loads the
+       managed DLLs, so package their original builds after UWP compilation. -->
+  <Target Name="IncludeDesktopRuntimeInPackage"
+          BeforeTargets="_GenerateAppxPackageFile"
+          Condition="'$(AppxPackage)' == 'true'">
+    <Error Condition="!Exists('$(OutDir)pyToneRIP.QueueHelper.exe')"
+           Text="QueueHelper is missing from the current build output." />
+    <ItemGroup>
+      <_ExistingDesktopRuntimePayload Include="@(AppxPackagePayload)"
+          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(AppxPackagePayload.TargetPath)', '^pyToneRIP\.(QueueHelper\.exe|Rip(Core|Windows)\.dll)$'))" />
+      <AppxPackagePayload Remove="@(_ExistingDesktopRuntimePayload)" />
+      <AppxPackagePayload Include="$(OutDir)pyToneRIP.QueueHelper.exe">
+        <TargetPath>pyToneRIP.QueueHelper.exe</TargetPath>
+        <ProjectName>$(ProjectName)</ProjectName>
+        <OutputGroup>ContentFilesProjectOutputGroup</OutputGroup>
+        <Architecture>$(Platform)</Architecture>
+      </AppxPackagePayload>
+      <AppxPackagePayload Include="$(ManagedBackendRoot)\pyToneRIP.RipCore.dll">
+        <TargetPath>pyToneRIP.RipCore.dll</TargetPath>
+      </AppxPackagePayload>
+      <AppxPackagePayload Include="$(ManagedBackendRoot)\pyToneRIP.RipWindows.dll">
+        <TargetPath>pyToneRIP.RipWindows.dll</TargetPath>
+      </AppxPackagePayload>
+    </ItemGroup>
+    <Message Importance="High" Text="Including QueueHelper and its managed libraries in the $(Platform) MSIX." />
+  </Target>
   <!-- The AppX ARM exclusion property covers arm only. Visual Studio can also
-       discover ARM64 framework packages and copy them into an x64 test layout. -->
-  <Target Name="RestrictTestLayoutFrameworkPackagesToX64"
+       discover framework packages for the other processor architecture. -->
+  <Target Name="RestrictTestLayoutFrameworkPackagesToTarget"
           BeforeTargets="_CreateTestLayout"
-          Condition="'$(Platform)' == 'x64'">
+          Condition="'$(Platform)' == 'x64' or '$(Platform)' == 'ARM64'">
     <ItemGroup>
       <FrameworkSdkPackage Remove="@(FrameworkSdkPackage)"
-          Condition="'%(FrameworkSdkPackage.Architecture)' != 'x64' and '%(FrameworkSdkPackage.Architecture)' != 'neutral'" />
+          Condition="'%(FrameworkSdkPackage.Architecture)' != '$(Platform)' and '%(FrameworkSdkPackage.Architecture)' != 'neutral'" />
     </ItemGroup>
   </Target>
   <PropertyGroup>
@@ -211,4 +260,10 @@
     <WindowsXamlTargetsVersion Condition="'$(WindowsXamlTargetsVersion)' == '' and Exists('$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v17.0\Microsoft.Windows.UI.Xaml.CSharp.targets')">17.0</WindowsXamlTargetsVersion>
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(WindowsXamlTargetsVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+  <ItemGroup>
+    <Content Include="..\..\LICENSE">
+      <Link>Licenses\LICENSE.txt</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 </Project>

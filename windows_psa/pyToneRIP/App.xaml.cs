@@ -131,6 +131,7 @@ namespace pyToneRIP
                 await Task.Yield();
                 if (!mainPage.HasInstalledPrinters)
                     await mainPage.OpenInitialAddPrinterIfNeededAsync();
+                await mainPage.OfferTaskbarPinIfRequestedAsync();
                 WriteStartupStage("App.OnLaunched startup complete");
             }
             catch (Exception error)
@@ -161,6 +162,18 @@ namespace pyToneRIP
             var language = arguments.Substring(
                 InstallerLanguageArgument.Length,
                 requestIdOffset - InstallerLanguageArgument.Length);
+            // Keep the request ID last, so error receipts remain compatible.
+            const string offerArgument = " --offer-taskbar-pin=";
+            bool? offerTaskbarPin = null;
+            var offerOffset = language.IndexOf(offerArgument, StringComparison.Ordinal);
+            if (offerOffset >= 0)
+            {
+                if (!bool.TryParse(language.Substring(offerOffset + offerArgument.Length),
+                    out var offer))
+                    throw new ArgumentException("Installer taskbar offer is invalid.");
+                offerTaskbarPin = offer;
+                language = language.Substring(0, offerOffset);
+            }
             var requestIdText = arguments.Substring(
                 requestIdOffset + requestIdArgument.Length);
             if (!Guid.TryParseExact(requestIdText, "N", out var requestId))
@@ -191,6 +204,9 @@ namespace pyToneRIP
 
             ApplicationLanguages.PrimaryLanguageOverride = language;
             Shared.SharedApplicationStorage.LanguageOverride = language;
+            if (offerTaskbarPin.HasValue)
+                ApplicationData.Current.LocalSettings.Values[MainPage.TaskbarOfferSetting] =
+                    offerTaskbarPin.Value;
             // The setter persists the override for this package. An immediate
             // getter result is useful for diagnostics, but rejecting the
             // request here caused false setup failures even after the app

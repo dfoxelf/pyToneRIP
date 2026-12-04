@@ -1,6 +1,7 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][string]$ModuleSetRoot
+    [Parameter(Mandatory = $true)][string]$ModuleSetRoot,
+    [ValidateSet('x64','arm64')][string]$ExpectedArchitecture
 )
 
 Set-StrictMode -Version Latest
@@ -69,14 +70,6 @@ Assert-Hash $managerPath ([string]$catalog.core.package_sha256)
 if ([string]$readyMarker.manager_sha256 -ne [string]$catalog.core.package_sha256) {
     throw 'Readiness marker does not match the Manager MSIX.'
 }
-foreach ($dependency in @($catalog.core.dependencies)) {
-    $dependencyPath = Resolve-SetFile ([string]$dependency.package_file)
-    if ($dependencyPath -notmatch '(?i)[\\/]Dependencies[\\/]x64[\\/]') {
-        throw 'Manager has a non-x64 dependency path.'
-    }
-    Assert-Hash $dependencyPath ([string]$dependency.package_sha256)
-}
-
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::OpenRead($managerPath)
 try {
@@ -85,6 +78,10 @@ try {
     $reader = [System.IO.StreamReader]::new($manifestEntry.Open())
     try { $manifestText = $reader.ReadToEnd() } finally { $reader.Dispose() }
     [xml]$manifest = $manifestText
+    $targetArch = [string]$manifest.Package.Identity.ProcessorArchitecture
+    if ($targetArch -notin @('x64','arm64') -or ($ExpectedArchitecture -and $targetArch -ine $ExpectedArchitecture)) {
+        throw "Unexpected Manager architecture: $targetArch (expected: $ExpectedArchitecture)."
+    }
     if ([string]$manifest.Package.Identity.Name -ne
         [string]$catalog.core.package_identity) {
         throw 'Manager package identity mismatch.'
@@ -103,10 +100,7 @@ try {
         $manifestText -notmatch 'windows.printSupportSettingsUI') {
         throw 'Manager has no Print Support extension/settings registration.'
     }
-    if (-not $archive.GetEntry('Runtime/pyToneRIP.Runtime.exe') -or
-        -not $archive.GetEntry('pyToneRIP.QueueHelper.exe')) {
-        throw 'Manager package role boundary is invalid.'
-    }
+    & (Join-Path $PSScriptRoot 'Assert-ManagedPackagePayload.ps1') -Archive $archive -Version ([string]$catalog.package_version) -Architecture $targetArch
 
     $ids = [System.Collections.Generic.HashSet[string]]::new(
         [System.StringComparer]::OrdinalIgnoreCase)
@@ -142,13 +136,21 @@ try {
     }
 } finally { $archive.Dispose() }
 
+foreach ($dependency in @($catalog.core.dependencies)) {
+    $dependencyPath = Resolve-SetFile ([string]$dependency.package_file)
+    if ((Split-Path (Split-Path $dependencyPath -Parent) -Leaf) -ine $targetArch) {
+        throw "Manager dependency does not match package architecture $targetArch."
+    }
+    Assert-Hash $dependencyPath ([string]$dependency.package_sha256)
+}
+
 $unexpectedPackages = @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.msix' |
     Where-Object { $_.FullName -ne $managerPath })
 if ($unexpectedPackages.Count -ne 0) {
     throw "Unexpected model MSIX packages: $($unexpectedPackages.FullName -join ', ')"
 }
 $unexpectedDependencies = @(Get-ChildItem -LiteralPath $root -Recurse -Directory |
-    Where-Object { $_.Parent.Name -eq 'Dependencies' -and $_.Name -ne 'x64' })
+    Where-Object { $_.Parent.Name -eq 'Dependencies' -and $_.Name -ine $targetArch })
 if ($unexpectedDependencies.Count -ne 0) {
     throw "Unexpected dependency architectures: $($unexpectedDependencies.FullName -join ', ')"
 }

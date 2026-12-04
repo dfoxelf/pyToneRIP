@@ -14,10 +14,10 @@ namespace pyToneRIP.QueueHelper
     internal sealed class PrintQueueCancellationMonitor
     {
         private const uint JobStatusPrinting = 0x00000010;
+        private const uint JobStatusPrinted = 0x00000080;
         private const uint JobStatusDeleting = 0x00000004;
         private const uint JobStatusDeleted = 0x00000100;
         private const uint JobStatusComplete = 0x00001000;
-        private const uint JobStatusPrinted = 0x00000080;
         private const uint JobControlDelete = 5;
         private const int ErrorInsufficientBuffer = 122;
         private readonly string queueName;
@@ -140,12 +140,8 @@ namespace pyToneRIP.QueueHelper
             try
             {
                 if (!SetJobW(printer, current.Id, 0, IntPtr.Zero, JobControlDelete))
-                {
-                    var error = Marshal.GetLastWin32Error();
-                    if ((error == 2 || error == 87 || error == 259)
-                        && !ReadJobs(queueName).Exists(job => job.Id == current.Id)) return current.Id;
-                    throw new Win32Exception(error, "Windows could not cancel the current print job.");
-                }
+                    throw new Win32Exception(Marshal.GetLastWin32Error(),
+                        "Windows could not cancel the current print job.");
                 return current.Id;
             }
             finally { ClosePrinter(printer); }
@@ -155,22 +151,15 @@ namespace pyToneRIP.QueueHelper
 
         internal static bool HasMatchingJob(string queueName, uint id, string document) =>
             ReadJobs(queueName).Exists(job => job.Id == id && job.Document == document
-                && IsPendingJob(job.Status));
-
-        private static bool IsPendingJob(uint status) =>
-            (status & (JobStatusDeleting | JobStatusDeleted | JobStatusComplete | JobStatusPrinted)) == 0;
+                && (job.Status & (JobStatusDeleting | JobStatusDeleted | JobStatusComplete | JobStatusPrinted)) == 0);
 
         private static QueueJob FindCurrentJob(string queueName)
         {
-            return SelectCurrentJob(ReadJobs(queueName));
-        }
-
-        private static QueueJob SelectCurrentJob(IEnumerable<QueueJob> jobs)
-        {
+            var jobs = ReadJobs(queueName);
             QueueJob current = null;
             foreach (var job in jobs)
             {
-                if (!IsPendingJob(job.Status))
+                if ((job.Status & (JobStatusDeleting | JobStatusDeleted | JobStatusComplete)) != 0)
                     continue;
                 if (current == null ||
                     ((job.Status & JobStatusPrinting) != 0 &&
@@ -212,8 +201,8 @@ namespace pyToneRIP.QueueHelper
                         jobs.Add(new QueueJob
                         {
                             Id = raw.JobId,
-                            Status = raw.Status,
                             Document = Marshal.PtrToStringUni(raw.Document),
+                            Status = raw.Status,
                             Position = raw.Position,
                             Size = raw.Size,
                             SubmittedUtc = raw.Submitted.ToUtc()

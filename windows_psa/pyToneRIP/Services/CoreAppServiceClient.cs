@@ -140,7 +140,7 @@ namespace pyToneRIP.Tasks.Services
 
                 if (File.Exists(Path.Combine(jobFolder.Path, "cancel.requested")))
                     throw new OperationCanceledException(
-                        "Windows print job cancellation requested; the printer may still be stopping.");
+                        "Windows print job was canceled while waiting for its printer.");
 
                 // If no runtime process is visible shortly after the AppService
                 // failure, this was not the recoverable 90-second disconnect.
@@ -151,7 +151,7 @@ namespace pyToneRIP.Tasks.Services
                 if (activeDeadline.HasValue
                     && DateTimeOffset.UtcNow >= activeDeadline.Value)
                     throw new TimeoutException(
-                        "Packaged Python RIP did not finish after its own active timeout.");
+                        "Managed RIP did not finish after its own active timeout.");
                 await Task.Delay(200);
             }
         }

@@ -350,7 +350,6 @@
   <data name="PreviewWindow.ProfileMismatch" xml:space="preserve"><value>L’ICC non corrisponde alle condizioni di stampa salvate.</value></data>
   <data name="PreviewWindow.PhysicalUnavailable" xml:space="preserve"><value>Stato fisico della stampante non disponibile.</value></data>
   <data name="PreviewWindow.PhysicalUnconfirmed" xml:space="preserve"><value>Lo stato del dispositivo non conferma il completamento del lavoro né l’uscita del foglio.</value></data>
-  <data name="PreviewWindow.PhysicalCancelUnconfirmed" xml:space="preserve"><value>La stampante non ha confermato l’annullamento. Riprova oppure annulla il lavoro dal pannello di controllo della stampante.</value></data>
   <data name="PreviewWindow.DeviceOther" xml:space="preserve"><value>Stampante: altro stato</value></data>
   <data name="PreviewWindow.DeviceUnknown" xml:space="preserve"><value>Stampante: sconosciuto</value></data>
   <data name="PreviewWindow.DeviceIdle" xml:space="preserve"><value>Stampante: inattiva</value></data>
@@ -372,6 +371,217 @@
   <data name="PreviewWindow.PrintStartHelp" xml:space="preserve"><value>La freccia indica il bordo del foglio che viene stampato per primo.</value></data>
   <data name="PreviewWindow.PhotoCrop" xml:space="preserve"><value>Trascinare le maniglie bianche al centro dei lati per ritagliare; trascinare verso l’esterno per ripristinare. Le maniglie agli angoli cambiano le dimensioni.</value></data>
   <data name="PreviewWindow.PhotoFill" xml:space="preserve"><value>Riempi pagina</value></data>
+  <data name="Taskbar.Pin" xml:space="preserve"><value>Aggiungi pyToneRIP alla barra delle applicazioni</value></data>
+  <data name="Taskbar.Dismiss" xml:space="preserve"><value>Non ora</value></data>
+  <data name="Taskbar.Manual" xml:space="preserve"><value>Per aggiungerlo manualmente, fai clic destro su pyToneRIP nella barra delle applicazioni e scegli «Aggiungi alla barra delle applicazioni».</value></data>
+  <data name="Rosette.Title" xml:space="preserve"><value>Rosetta di retino</value></data>
+  <data name="Rosette.Frequency" xml:space="preserve"><value>Lineatura: {0:0.#} LPI</value></data>
+  <data name="Rosette.Angle" xml:space="preserve"><value>Angolo base del retino: {0:0.##}°</value></data>
+  <data name="DitherHelp.Rosette" xml:space="preserve"><value>Retino AM rotondo con livelli di goccia variabili. La sovrapposizione dei retini dei canali forma una rosetta. Il limite di lineatura dipende dai DPI.</value></data>
+  <data name="Rosette.HybridTitle" xml:space="preserve"><value>Retino ibrido</value></data>
+  <data name="DitherHelp.HybridRosette" xml:space="preserve"><value>Retino AM/FM ibrido a goccia variabile: punti AM rotondi nei mezzitoni; numero variabile di punti e spazi minimi nelle luci e nelle ombre. La dimensione iniziale dipende dai DPI.</value></data>
+  <data name="DitherHelp.UniformRosette" xml:space="preserve"><value>Retini coordinati sperimentali per i canali QUAD. La lineatura indica la frequenza obiettivo massima; frequenze e angoli effettivi variano per canale.</value></data>
+  <data name="Rosette.CoordinatedAngle" xml:space="preserve"><value>Angolo: {0:0.#}°</value></data>
+  <data name="Rosette.UniformTitle" xml:space="preserve"><value>Uniform-rosette — sperimentale</value></data>
+  <data name="Rosette.CvcTitle" xml:space="preserve"><value>CV&amp;C (2020)</value></data>
+  <data name="DitherHelp.ClusteredVac" xml:space="preserve"><value>Periodic clustered Void and Cluster screening (2020). A complete threshold ordering balances growth between fixed dot cells. Adapted to QUAD-driven monochrome channels and variable drops; Gaussian visual filter.</value></data>
+  <data name="Screening.LatticeCutoff" xml:space="preserve"><value>Minimum beat frequency, LPI</value></data>
+  <data name="Screening.Value.parallelogram" xml:space="preserve"><value>Parallelogram</value></data>
+  <data name="Screening.Value.euclidean_round" xml:space="preserve"><value>Euclidean round</value></data>
+  <data name="Screening.AngleHelpSet" xml:space="preserve"><value>This is the base angle of the whole screen set, not an individual K adjustment. At 45 degrees the selected Angle Set keeps its base orientation: K is 45 degrees in the original set, 37.5 in Set 1 and 52.5 in Set 2. Increasing the base value from 45 to 50 adds 5 degrees to automatically assigned angles. Explicit channel angles currently override automatic assignment and are absolute. Precision designers may adjust the final angles within their constraints; actual angles are recorded in the print log.</value></data>
+  <data name="Screening.AngleAutoValue" xml:space="preserve"><value>Auto: {0}°</value></data>
+  <data name="Screening.Value.auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Screening.Angle" xml:space="preserve"><value>Angle, °</value></data>
+  <data name="Screening.IntegerLevels" xml:space="preserve"><value>Enter an integer value.</value></data>
+  <data name="Screening.PhaseHelp" xml:space="preserve"><value>U and V follow the two axes of this channel screen. 100% is one complete period. Custom phases can change the selected rosette center.</value></data>
+  <data name="Screening.Value.diamond_6" xml:space="preserve"><value>Rotated square — Table V (up to 6)</value></data>
+  <data name="Screening.LatticeRegular" xml:space="preserve"><value>Require integer screen periods</value></data>
+  <data name="Screening.PrecisionHelp" xml:space="preserve"><value>Stricter tolerances and more positions can increase preparation time and memory. Actual frequencies and angles are recorded in the print log. Screen positions are not measured gray levels.</value></data>
+  <data name="Screening.AngleSetValue" xml:space="preserve"><value>Set: {0}°</value></data>
+  <data name="Screening.LatticeRegularHelp" xml:space="preserve"><value>If unchecked, fractional cells may be sampled within an exact integer common period. No subpixel positioning is assumed. The spectral bound remains checked; regularity and actual frequency vectors are logged. More channels can require higher DPI or maximum LPI. The square-7 preset needs an interscreen ratio of at least 1.803, diamond-6 at least 1.582.</value></data>
+  <data name="Screening.Value.simple_round" xml:space="preserve"><value>Simple round</value></data>
+  <data name="Rosette.Lattice2016Title" xml:space="preserve"><value>Lattice-Based / IEEE 2016</value></data>
+  <data name="DitherHelp.BalancedRosette" xml:space="preserve"><value>Our designer adds automatic phase selection for additional channels. It balances nominal ink overlap over the complete QUAD input ramp. Optical behavior still depends on the actual inks and paper.</value></data>
+  <data name="Screening.LatticeAngleDeviation" xml:space="preserve"><value>Maximum cell-angle deviation from 90°, degrees</value></data>
+  <data name="Screening.MinimumDot" xml:space="preserve"><value>Minimum hybrid dot diameter, coarse-axis pixels (0 = automatic)</value></data>
+  <data name="Screening.Algorithm.AdaptivePrecision" xml:space="preserve"><value>AM — adaptive round growth (experimental)</value></data>
+  <data name="Screening.Center" xml:space="preserve"><value>Rosette center</value></data>
+  <data name="Screening.Algorithm.RationalSupercell" xml:space="preserve"><value>AM — rational supercell (experimental)</value></data>
+  <data name="Screening.Value.fixed_max" xml:space="preserve"><value>Largest configured drop</value></data>
+  <data name="Screening.Value.octagon_6" xml:space="preserve"><value>Octagon — Table II A (up to 6)</value></data>
+  <data name="Screening.Algorithm.PrecisionRosette" xml:space="preserve"><value>AM — closed rosette (experimental)</value></data>
+  <data name="Screening.Value.square_7" xml:space="preserve"><value>Square — Table IV (up to 7)</value></data>
+  <data name="DitherHelp.AdaptivePrecision" xml:space="preserve"><value>Our designer balances growth between unequal pixel cells and coordinates where equal-coverage dots grow next. Channel geometry is matched; preparation takes longer than direct spot sampling.</value></data>
+  <data name="Screening.LatticeSet" xml:space="preserve"><value>Screen set</value></data>
+  <data name="Screening.Value.variable" xml:space="preserve"><value>Variable drops</value></data>
+  <data name="Rosette.LatticeTitle" xml:space="preserve"><value>Lattice-Based — experimental</value></data>
+  <data name="Screening.Value.set_1" xml:space="preserve"><value>C 7.5° / M 67.5° / Y 22.5° / K 37.5°</value></data>
+  <data name="Screening.Value.rectangular" xml:space="preserve"><value>Rectangular (2:1)</value></data>
+  <data name="Screening.Value.clear_centered" xml:space="preserve"><value>Clear center</value></data>
+  <data name="Screening.ToneLevels" xml:space="preserve"><value>Minimum screen positions</value></data>
+  <data name="DitherHelp.LatticeRosette" xml:space="preserve"><value>Experimental coordinated screens for QUAD channels. Ruling sets the upper target frequency; actual frequencies and angles differ by channel.</value></data>
+  <data name="Screening.MinimumDotTooLarge" xml:space="preserve"><value>The minimum hybrid dot occupies at least half a screen cell. Reduce its diameter or the ruling.</value></data>
+  <data name="Screening.AddressableDpi" xml:space="preserve"><value>Addressable raster: {0} × {1} DPI</value></data>
+  <data name="Screening.AngleTargetValue" xml:space="preserve"><value>Target: {0}°</value></data>
+  <data name="Screening.Value.set_2" xml:space="preserve"><value>C 22.5° / M 82.5° / Y 7.5° / K 52.5°</value></data>
+  <data name="Screening.PrimaryHelp" xml:space="preserve"><value>Select exactly three primary channels, or leave all unchecked for automatic selection. They receive the primary angle triplet; additional channels use the remaining angular gaps.</value></data>
+  <data name="Screening.LatticeInter" xml:space="preserve"><value>Maximum frequency ratio between screens</value></data>
+  <data name="Screening.PhaseU" xml:space="preserve"><value>Phase U, %</value></data>
+  <data name="Screening.Value.custom" xml:space="preserve"><value>Per-channel values</value></data>
+  <data name="Screening.Reset" xml:space="preserve"><value>Reset advanced parameters</value></data>
+  <data name="Screening.Value.dot_centered" xml:space="preserve"><value>Filled center</value></data>
+  <data name="Screening.AngleJointHelp" xml:space="preserve"><value>Joint screen design determines the final channel angle. If an Angle Set value is shown, it is the initial set orientation, not a computed final angle: the active QUAD channels and primary triplet can change assignment. Actual angles are recorded in the print log. In editable fields an entered number is an absolute manual target; clearing it restores automatic assignment.</value></data>
+  <data name="Screening.Ink" xml:space="preserve"><value>Ink</value></data>
+  <data name="DitherHelp.PrecisionRosette" xml:space="preserve"><value>Our designer jointly closes the primary three screens in the frequency domain. Additional channels are matched within the selected tolerances. This does not guarantee invisible moiré for every ink combination.</value></data>
+  <data name="Screening.Algorithm.BalancedRosette" xml:space="preserve"><value>AM — coordinated overlap (experimental)</value></data>
+  <data name="Screening.PhaseV" xml:space="preserve"><value>Phase V, %</value></data>
+  <data name="Screening.AngleSet" xml:space="preserve"><value>Angle set</value></data>
+  <data name="Screening.LatticeMaximum" xml:space="preserve"><value>Maximum screen ruling: {0:0.#} LPI</value></data>
+  <data name="Screening.AngleTargetHelp" xml:space="preserve"><value>The light text shows the requested automatic angle from Angle Set and the base-angle slider. The final angle may differ within the configured tolerances. Leave the field empty for automatic assignment; an entered number is an absolute manual target. Actual angles are recorded in the print log.</value></data>
+  <data name="Screening.DropMode" xml:space="preserve"><value>Drop selection</value></data>
+  <data name="Screening.FrequencyAccuracy" xml:space="preserve"><value>Frequency matching tolerance, LPI</value></data>
+  <data name="Screening.Value.square" xml:space="preserve"><value>Square / rotated square</value></data>
+  <data name="Screening.LatticeBasis" xml:space="preserve"><value>Basis family</value></data>
+  <data name="DitherHelp.Lattice2016" xml:space="preserve"><value>Full lattice geometry framework: published Octagon, square and rotated-square sets, or automatic N-channel design. Round dots; explicit spectral cutoff, symmetry and integer-period checks. The mathematical bound concerns periodic screens, not image-pattern or mechanical defects.</value></data>
+  <data name="Screening.LatticeCustomBasis" xml:space="preserve"><value>Integer spatial-basis matrix K, positive determinant</value></data>
+  <data name="Screening.AngleHelpCoordinated" xml:space="preserve"><value>Requested rotation of the common basis for the whole screen set. Each channel receives its own jointly designed angle, so this value is not the K angle. The integer raster grid can require a different actual rotation. Actual per-channel angles are recorded in the print log.</value></data>
+  <data name="Screening.LatticeIntra" xml:space="preserve"><value>Maximum frequency ratio within a screen</value></data>
+  <data name="Screening.DotShape" xml:space="preserve"><value>Round dot shape</value></data>
+  <data name="Screening.PhaseSteps" xml:space="preserve"><value>Automatic phase grid, steps per axis</value></data>
+  <data name="Screening.Value.custom_basis" xml:space="preserve"><value>Custom integer basis</value></data>
+  <data name="Screening.LatticeMinimum" xml:space="preserve"><value>Minimum screen LPI (0 = half maximum)</value></data>
+  <data name="Screening.Channels" xml:space="preserve"><value>Channel screens</value></data>
+  <data name="Screening.AngleHelpCvc" xml:space="preserve"><value>Requested angle of the shared CV&amp;C screen. This rotates the screen used by all channels; it is not an independent K adjustment. The finite raster grid determines the final available angle, which is recorded in the print log.</value></data>
+  <data name="Screening.Value.legacy" xml:space="preserve"><value>C 15° / M 75° / Y 0° / K 45°</value></data>
+  <data name="DitherHelp.RationalSupercell" xml:space="preserve"><value>Our rational square-screen designer with matched frequency offsets and explicit tolerances. Uses round dots and preserves QUAD ink amounts.</value></data>
+  <data name="Screening.FrequencyDeviation" xml:space="preserve"><value>Ruling deviation, percent</value></data>
+  <data name="Screening.AngleAccuracy" xml:space="preserve"><value>Angle tolerance, degrees</value></data>
+  <data name="Screening.AngleAutoHelp" xml:space="preserve"><value>The light text shows the current automatic angle from Angle Set and the base-angle slider. Leave the field empty to keep automatic tracking. Enter a number to override this channel with an absolute angle; clear it to restore automatic tracking. Displayed hints are not saved as manual values.</value></data>
+  <data name="Screening.Range" xml:space="preserve"><value>Enter a number from {0} to {1}.</value></data>
+  <data name="Screening.LatticeHelp" xml:space="preserve"><value>IEEE 2016 lattice design: bounds all orders of interscreen beating in the periodic model. The cutoff, ruling range, symmetry and pixel periods must be compatible. Actual values are recorded in the print log.</value></data>
+  <data name="Screening.AngleJointValue" xml:space="preserve"><value>Joint design</value></data>
+  <data name="Screening.AutoChannelHelp" xml:space="preserve"><value>Leave ruling and angle empty for automatic selection. Mother-lattice modes coordinate these values automatically and allow phase changes only.</value></data>
+  <data name="Screening.AngleHelpLattice2016" xml:space="preserve"><value>Requested rotation of the common lattice, not an individual K angle. In Automatic design this is the desired basis rotation. For the published Octagon, Square and Rotated Square sets, 45 degrees preserves the orientation in the paper; an offset from 45 rotates the requested set. The final lattice must also satisfy the pixel-grid, frequency and symmetry constraints, so actual angles can differ and are recorded in the print log.</value></data>
+  <data name="Screening.Value.design" xml:space="preserve"><value>Automatic N-channel design</value></data>
+  <data name="Screening.LatticeSingular" xml:space="preserve"><value>The spatial-basis matrix must have a positive determinant.</value></data>
+  <data name="Screening.LatticeUpperBoundError" xml:space="preserve"><value>{0}: a cutoff of {1:0.##} LPI requires a maximum ruling of at least {2:0.###} LPI; currently {3:0.##} LPI. The pixel grid may require a higher value. Increase maximum LPI or lower the cutoff.</value></data>
+  <data name="ScreenEditor.AdvancedButton" xml:space="preserve"><value>Impostazioni avanzate</value></data>
+  <data name="ScreenEditor.Advanced.AngleAccuracy" xml:space="preserve"><value>Tolleranza angolare, °</value></data>
+  <data name="ScreenEditor.Advanced.AngleSet" xml:space="preserve"><value>Serie di angoli</value></data>
+  <data name="ScreenEditor.Advanced.BasisMatrix" xml:space="preserve"><value>Matrice intera della base</value></data>
+  <data name="ScreenEditor.Advanced.Center" xml:space="preserve"><value>Centro della rosetta</value></data>
+  <data name="ScreenEditor.Advanced.DotShape" xml:space="preserve"><value>Forma del punto</value></data>
+  <data name="ScreenEditor.Advanced.DropMode" xml:space="preserve"><value>Selezione gocce</value></data>
+  <data name="ScreenEditor.Advanced.FrequencyAccuracy" xml:space="preserve"><value>Tolleranza di frequenza, LPI</value></data>
+  <data name="ScreenEditor.Advanced.FrequencyDeviation" xml:space="preserve"><value>Scostamento della lineatura, %</value></data>
+  <data name="ScreenEditor.Advanced.LatticeAngleDeviation" xml:space="preserve"><value>Scostamento da 90°, °</value></data>
+  <data name="ScreenEditor.Advanced.LatticeBasis" xml:space="preserve"><value>Base</value></data>
+  <data name="ScreenEditor.Advanced.LatticeCutoff" xml:space="preserve"><value>Soglia dei battimenti, LPI</value></data>
+  <data name="ScreenEditor.Advanced.LatticeInterscreen" xml:space="preserve"><value>Rapporto di frequenza tra retini</value></data>
+  <data name="ScreenEditor.Advanced.LatticeIntrascreen" xml:space="preserve"><value>Rapporto di frequenza nel retino</value></data>
+  <data name="ScreenEditor.Advanced.LatticeMinimumLpi" xml:space="preserve"><value>Lineatura minima, LPI</value></data>
+  <data name="ScreenEditor.Advanced.LatticeRequireRegular" xml:space="preserve"><value>Richiedi retini regolari</value></data>
+  <data name="ScreenEditor.Advanced.LatticeSet" xml:space="preserve"><value>Gruppo di retini</value></data>
+  <data name="ScreenEditor.Advanced.MinimumDotPixels" xml:space="preserve"><value>Diametro minimo, px</value></data>
+  <data name="ScreenEditor.Advanced.PhaseSteps" xml:space="preserve"><value>Passi della griglia di fase</value></data>
+  <data name="ScreenEditor.Advanced.ToneLevels" xml:space="preserve"><value>Posizioni di soglia</value></data>
+  <data name="ScreenEditor.Advanced.auto" xml:space="preserve"><value>Automatico</value></data>
+  <data name="ScreenEditor.Advanced.clear_centered" xml:space="preserve"><value>Centro vuoto</value></data>
+  <data name="ScreenEditor.Advanced.custom" xml:space="preserve"><value>Angoli dei canali personalizzati</value></data>
+  <data name="ScreenEditor.Advanced.custom_basis" xml:space="preserve"><value>Base personalizzata</value></data>
+  <data name="ScreenEditor.Advanced.design" xml:space="preserve"><value>Calcolo automatico</value></data>
+  <data name="ScreenEditor.Advanced.diamond_6" xml:space="preserve"><value>Rombo (fino a 6)</value></data>
+  <data name="ScreenEditor.Advanced.dot_centered" xml:space="preserve"><value>Centro pieno</value></data>
+  <data name="ScreenEditor.Advanced.euclidean_round" xml:space="preserve"><value>Tondo euclideo</value></data>
+  <data name="ScreenEditor.Advanced.fixed_max" xml:space="preserve"><value>Goccia massima</value></data>
+  <data name="ScreenEditor.Advanced.legacy" xml:space="preserve"><value>C 15° / M 75° / Y 0° / K 45°</value></data>
+  <data name="ScreenEditor.Advanced.octagon_6" xml:space="preserve"><value>Ottagono (fino a 6)</value></data>
+  <data name="ScreenEditor.Advanced.parallelogram" xml:space="preserve"><value>Parallelogramma</value></data>
+  <data name="ScreenEditor.Advanced.rectangular" xml:space="preserve"><value>Base rettangolare</value></data>
+  <data name="ScreenEditor.Advanced.set_1" xml:space="preserve"><value>C 7.5° / M 67.5° / Y 22.5° / K 37.5°</value></data>
+  <data name="ScreenEditor.Advanced.set_2" xml:space="preserve"><value>C 22.5° / M 82.5° / Y 7.5° / K 52.5°</value></data>
+  <data name="ScreenEditor.Advanced.simple_round" xml:space="preserve"><value>Tondo semplice</value></data>
+  <data name="ScreenEditor.Advanced.square" xml:space="preserve"><value>Base quadrata</value></data>
+  <data name="ScreenEditor.Advanced.square_7" xml:space="preserve"><value>Quadrato (fino a 7)</value></data>
+  <data name="ScreenEditor.Advanced.variable" xml:space="preserve"><value>Gocce variabili</value></data>
+  <data name="ScreenEditor.AlgorithmLabel" xml:space="preserve"><value>Algoritmo</value></data>
+  <data name="ScreenEditor.Algorithm.Adaptive" xml:space="preserve"><value>AM · punti adattivi</value></data>
+  <data name="ScreenEditor.Algorithm.Balanced" xml:space="preserve"><value>AM · sovrapposizione bilanciata</value></data>
+  <data name="ScreenEditor.Algorithm.Classic" xml:space="preserve"><value>AM · rosetta classica</value></data>
+  <data name="ScreenEditor.Algorithm.Hybrid" xml:space="preserve"><value>AM/FM · ibrido</value></data>
+  <data name="ScreenEditor.Algorithm.Lattice" xml:space="preserve"><value>Retini basati su reticoli</value></data>
+  <data name="ScreenEditor.Algorithm.Precision" xml:space="preserve"><value>AM · rosetta chiusa</value></data>
+  <data name="ScreenEditor.Algorithm.Rational" xml:space="preserve"><value>AM · supercella razionale</value></data>
+  <data name="ScreenEditor.Algorithm.Uniform" xml:space="preserve"><value>Rosetta uniforme</value></data>
+  <data name="ScreenEditor.Applied" xml:space="preserve"><value>Preimpostazione del retino applicata: {0}</value></data>
+  <data name="ScreenEditor.Apply" xml:space="preserve"><value>Applica alla stampante</value></data>
+  <data name="ScreenEditor.AutoLpiHelp" xml:space="preserve"><value>Lasciare vuoto per usare la lineatura comune.</value></data>
+  <data name="ScreenEditor.CannotOpen" xml:space="preserve"><value>Windows non ha potuto aprire l’editor dei retini.</value></data>
+  <data name="ScreenEditor.ChannelSummary" xml:space="preserve"><value>{0}: {1:0.###} LPI / {2:0.###}°</value></data>
+  <data name="ScreenEditor.Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="ScreenEditor.Copy" xml:space="preserve"><value> — copia</value></data>
+  <data name="ScreenEditor.CurrentSettings" xml:space="preserve"><value>Impostazioni attuali</value></data>
+  <data name="ScreenEditor.DemandHelp" xml:space="preserve"><value>Copertura del canale senza QUAD.</value></data>
+  <data name="ScreenEditor.DotView" xml:space="preserve"><value>Visualizzazione punti</value></data>
+  <data name="ScreenEditor.Duplicate" xml:space="preserve"><value>Crea copia</value></data>
+  <data name="ScreenEditor.Error" xml:space="preserve"><value>Operazione non riuscita. Controllare impostazioni o file. Dettagli nel registro del gestore.</value></data>
+  <data name="ScreenEditor.ExactPixels" xml:space="preserve"><value>Pixel RIP esatti</value></data>
+  <data name="ScreenEditor.ExportJson" xml:space="preserve"><value>Esporta JSON</value></data>
+  <data name="ScreenEditor.Field" xml:space="preserve"><value>Campitura</value></data>
+  <data name="ScreenEditor.Gradient" xml:space="preserve"><value>Gradiente</value></data>
+  <data name="ScreenEditor.InvalidPreset" xml:space="preserve"><value>La preimpostazione non è compatibile con questa stampante o modalità.</value></data>
+  <data name="ScreenEditor.InvalidValue" xml:space="preserve"><value>Valore non valido: {0}.</value></data>
+  <data name="ScreenEditor.LoadPhoto" xml:space="preserve"><value>Carica foto</value></data>
+  <data name="ScreenEditor.LoadQuad" xml:space="preserve"><value>Carica QUAD</value></data>
+  <data name="ScreenEditor.LoadingPhoto" xml:space="preserve"><value>Caricamento della foto…</value></data>
+  <data name="ScreenEditor.Macro" xml:space="preserve"><value>Macrostruttura</value></data>
+  <data name="ScreenEditor.ManagerHelp" xml:space="preserve"><value>Creare e verificare preimpostazioni dei retini per la stampante selezionata.</value></data>
+  <data name="ScreenEditor.Micro" xml:space="preserve"><value>Microstruttura</value></data>
+  <data name="ScreenEditor.MissingMetadata" xml:space="preserve"><value>Rigenerare le risorse dei modelli: mancano i dati delle gocce.</value></data>
+  <data name="ScreenEditor.MonoHelp" xml:space="preserve"><value>Visualizzazione grigia con intensità relativa per canale. QUAD non contiene concentrazioni degli inchiostri. Non è una prova colore basata su misure.</value></data>
+  <data name="ScreenEditor.Monochrome" xml:space="preserve"><value>Visualizzazione monocromatica</value></data>
+  <data name="ScreenEditor.NewScreen" xml:space="preserve"><value>Nuovo retino</value></data>
+  <data name="ScreenEditor.NoLattice" xml:space="preserve"><value>Nessun gruppo di retini soddisfa i vincoli. Modificare LPI, soglia dei battimenti o simmetria. Dettagli nel registro del gestore.</value></data>
+  <data name="ScreenEditor.OpenJson" xml:space="preserve"><value>Apri JSON</value></data>
+  <data name="ScreenEditor.Phase" xml:space="preserve"><value>Fase {0} (0–1)</value></data>
+  <data name="ScreenEditor.Photo" xml:space="preserve"><value>Foto</value></data>
+  <data name="ScreenEditor.PhotoWidth" xml:space="preserve"><value>Larghezza foto, mm</value></data>
+  <data name="ScreenEditor.PositiveSize" xml:space="preserve"><value>Le dimensioni fisiche devono essere positive.</value></data>
+  <data name="ScreenEditor.Preparing" xml:space="preserve"><value>Preparazione dei retini con queste impostazioni…</value></data>
+  <data name="ScreenEditor.PresetName" xml:space="preserve"><value>Nome della preimpostazione</value></data>
+  <data name="ScreenEditor.Primary" xml:space="preserve"><value>Primario</value></data>
+  <data name="ScreenEditor.PrimaryHelp" xml:space="preserve"><value>Selezionare tre canali primari o nessuno per la selezione automatica. Determinano la terna principale degli angoli.</value></data>
+  <data name="ScreenEditor.PrintMode" xml:space="preserve"><value>Modalità di stampa</value></data>
+  <data name="ScreenEditor.PrinterChanged" xml:space="preserve"><value>Modalità o canali modificati. Preimpostazione salvata ma non applicata.</value></data>
+  <data name="ScreenEditor.PrinterRemoved" xml:space="preserve"><value>Stampante rimossa. Preimpostazione salvata ma non applicata.</value></data>
+  <data name="ScreenEditor.RasterSummary" xml:space="preserve"><value>{0:0.##} × {1:0.##} mm · {2} × {3} DPI · {4} bit</value></data>
+  <data name="ScreenEditor.Region" xml:space="preserve"><value>Area, mm</value></data>
+  <data name="ScreenEditor.Rotation" xml:space="preserve"><value>Rotazione del gruppo: {0}°</value></data>
+  <data name="ScreenEditor.SaveFirst" xml:space="preserve"><value>Salvare prima le impostazioni della stampante.</value></data>
+  <data name="ScreenEditor.SavePreset" xml:space="preserve"><value>Salva preimpostazione</value></data>
+  <data name="ScreenEditor.Saved" xml:space="preserve"><value>Preimpostazione salvata: {0}</value></data>
+  <data name="ScreenEditor.SavedPresets" xml:space="preserve"><value>Preimpostazioni salvate</value></data>
+  <data name="ScreenEditor.Set" xml:space="preserve"><value>Gruppo</value></data>
+  <data name="ScreenEditor.SmoothDrops" xml:space="preserve"><value>Gocce smussate</value></data>
+  <data name="ScreenEditor.Statistics" xml:space="preserve"><value>Preparazione: {0} ms · area: {1} ms · nuovi riquadri: {2} · in cache: {3}</value></data>
+  <data name="ScreenEditor.Strength" xml:space="preserve"><value>Intensità relativa dell’inchiostro: {0}%</value></data>
+  <data name="ScreenEditor.StrengthHelp" xml:space="preserve"><value>Solo visualizzazione, 0–100%. Valori inferiori indicano inchiostri più chiari; 100% è il riferimento più scuro. La stampa non cambia.</value></data>
+  <data name="ScreenEditor.Title" xml:space="preserve"><value>Editor dei retini</value></data>
+  <data name="ScreenEditor.Updating" xml:space="preserve"><value>Aggiornamento dell’area visibile…</value></data>
+  <data name="ScreenEditor.ViewHelp" xml:space="preserve"><value>Rotella: zoom. Trascinamento: spostamento. Le gocce smussate illustrano la forma; i pixel RIP mostrano la griglia esatta. I colori sovrapposti sono approssimativi.</value></data>
+  <data name="ScreenEditor.Wait" xml:space="preserve"><value>Attendere la preparazione dei retini.</value></data>
+  <data name="ScreenEditor.WheelHelp" xml:space="preserve"><value>Trascinare una freccia o l’anello esterno. Rotazione: 0–360°. Il periodo di 90° viene normalizzato al salvataggio.</value></data>
+  <data name="ScreenEditor.Tone" xml:space="preserve"><value>Tono in ingresso / copertura: {0}%</value></data>
+  <data name="ScreenEditor.PresetPrompt" xml:space="preserve"><value>Seleziona una preimpostazione salvata</value></data>
+  <data name="ScreenEditor.PresetRequired" xml:space="preserve"><value>Crea o seleziona una preimpostazione compatibile nell’editor dei retini.</value></data>
+  <data name="ScreenEditor.PlayRotation" xml:space="preserve"><value>Avvia rotazione fluida del retino</value></data>
+  <data name="ScreenEditor.PauseRotation" xml:space="preserve"><value>Metti in pausa e mantieni il retino calcolato</value></data>
+  <data name="ScreenEditor.PhotoIntensity" xml:space="preserve"><value>Intensit? del canale: {0}%</value></data>
+  <data name="ScreenEditor.PhotoDemandHelp" xml:space="preserve"><value>Intensit? del canale della foto dopo le curve QUAD, se attive. 100% mantiene il valore originale; 0% disattiva il canale.</value></data>
+  <data name="ScreenEditor.ApplyHelp" xml:space="preserve"><value>Salva il preset corrente, lo assegna alla stampante insieme all&apos;algoritmo di retinatura selezionato e chiude l&apos;editor. Non avvia la stampa.</value></data>
+  <data name="ScreenEditor.InputSource" xml:space="preserve"><value>Origine immagine</value></data>
+  <data name="DitherHelp.DotAwareED" xml:space="preserve"><value>Coordina tutti i canali sulla base di Coupled ED. Preferisce gli spazi tra i punti degli altri canali, considera le dimensioni delle gocce e consente sovrapposizioni nei toni densi. La densità ottica degli inchiostri non è modellata separatamente.</value></data>
+  <data name="DitherHelp.DotAwareQuadRangeED" xml:space="preserve"><value>Dot-aware ED stima il ruolo relativo degli inchiostri dagli intervalli principali delle curve QUAD effettive. Le code deboli pesano meno. Influisce sulla priorità di posizionamento, non sulle quantità di inchiostro; non è una luminosità Lab misurata.</value></data>
   <data name="PrinterInfo.Read.Content" xml:space="preserve"><value>Leggi informazioni stampante</value></data>
   <data name="PrinterInfo.Help.Text" xml:space="preserve"><value>Legge le informazioni fornite dalla stampante selezionata tramite USB o rete.</value></data>
   <data name="PrinterInfo.Title.Text" xml:space="preserve"><value>Informazioni stampante</value></data>
@@ -403,8 +613,6 @@
   <data name="PrinterInfo.Unsupported" xml:space="preserve"><value>Non supportato o nessuna risposta</value></data>
   <data name="PrinterInfo.Source" xml:space="preserve"><value>Origine</value></data>
   <data name="MainPage.CancelJob.Content"><value>Annulla il processo di stampa corrente</value></data>
-  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>La stampante selezionata non ha lavori di stampa attivi.</value></data>
-  <data name="MainPage.CancelJobFailed" xml:space="preserve"><value>Impossibile annullare il lavoro. Controlla la connessione della stampante e riprova.</value></data>
   <data name="Network.Search"><value>Cerca stampanti</value></data>
   <data name="Network.Device"><value>Seleziona una stampante rilevata</value></data>
   <data name="Network.DeviceHint"><value>L’elenco mostra il modello e l’indirizzo IP di ogni stampante.</value></data>

@@ -1,0 +1,44 @@
+name: UWP PSA MSIX
+
+on:
+  push:
+    branches: [uwp-psa]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Inno Setup (${{ matrix.architecture }})
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [x64, ARM64]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and verify MSIX and Inno Setup
+        shell: powershell
+        env:
+          PSA_ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          $base = [version](& .\windows_psa\Get-BuildVersion.ps1)
+          $revision = [int]$env:GITHUB_RUN_NUMBER
+          $version = & .\windows_psa\Get-BuildVersion.ps1 -Version "$($base.Major).$($base.Minor).$($base.Build).$revision"
+          Write-Host "Building pyToneRIP $version for $env:PSA_ARCHITECTURE"
+          $output = Join-Path $env:RUNNER_TEMP 'uwp-psa-output'
+          $signing = Join-Path $env:RUNNER_TEMP 'uwp-psa-test-signing'
+          & .\windows_psa\Build-ModelPackageSet.ps1 -Version $version -Architecture $env:PSA_ARCHITECTURE -OutputRoot $output -SigningRoot $signing
+          $installers = Join-Path $env:RUNNER_TEMP 'uwp-psa-installers'
+          & .\windows_psa\Build-InnoSetup.ps1 -Version $version -Architecture $env:PSA_ARCHITECTURE -ModuleSetRoot $output -OutputDirectory $installers
+          $setup = @(Get-ChildItem -LiteralPath $installers -File -Filter '*.exe')
+          if ($setup.Count -ne 1) { throw 'Expected one Inno Setup executable.' }
+          $hash = (Get-FileHash -LiteralPath $setup[0].FullName -Algorithm SHA256).Hash
+          "$hash  $($setup[0].Name)" | Set-Content -LiteralPath ($setup[0].FullName + '.sha256') -Encoding Ascii
+          "PSA_ARTIFACT=pyToneRIP-UWP-PSA-Setup-$version-$env:PSA_ARCHITECTURE" >> $env:GITHUB_ENV
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.PSA_ARTIFACT }}
+          path: ${{ runner.temp }}/uwp-psa-installers
+          if-no-files-found: error

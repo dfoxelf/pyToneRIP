@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>pyToneRIP.RipWindows</RootNamespace>
+    <AssemblyName>pyToneRIP.RipWindows</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\pyToneRIP.RipCore\pyToneRIP.RipCore.csproj" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Web.Extensions" />
+    <EmbeddedResource Include="Catalog\*.json" />
+  </ItemGroup>
+</Project>

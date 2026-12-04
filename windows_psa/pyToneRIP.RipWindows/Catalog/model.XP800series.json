@@ -1,0 +1,5895 @@
+{
+  "Schema": "pytone-rip.managed-printer",
+  "Version": 1,
+  "DisplayName": "Epson XP-800 Series",
+  "Protocol": {
+    "Id": "XP800series",
+    "CatalogPackageId": "pf--Epson_XP800series",
+    "Profile": {
+      "Id": "gutenprint-model-91",
+      "UnitsPayload": [
+        1,
+        1,
+        1,
+        128,
+        22
+      ],
+      "HeadResolutionPayload": [
+        64,
+        11,
+        16,
+        4
+      ],
+      "ModeDerivedUnits": true,
+      "DefaultPrintMethod": null,
+      "RemoteExtras": []
+    },
+    "BaseSeparationDpi": 360,
+    "UnitScale": 5760,
+    "CommandLevel": 21,
+    "LeadingFeedOffsetMils": -1000,
+    "CommandSet": "2000",
+    "RasterOriginAtPageEdge": false,
+    "PageMargins": [
+      {
+        "Interleave": "soft",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 11.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 11.0
+      },
+      {
+        "Interleave": "soft",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      }
+    ],
+    "RawHeadOffsets": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "BackendFamily": "epson_escp2_gutenprint_model_91",
+    "DeviceSettings": [
+      {
+        "Id": "Platen_Gap",
+        "DisplayName": "Platen gap",
+        "DefaultChoice": "Default",
+        "Choices": [
+          {
+            "Id": "Default",
+            "DisplayName": "Default",
+            "RemoteCommand": "US",
+            "Payload": [
+              0,
+              1,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Large",
+            "DisplayName": "Large",
+            "RemoteCommand": "US",
+            "Payload": [
+              0,
+              1,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      }
+    ],
+    "InkConfigurations": [],
+    "DefaultInkConfiguration": null
+  },
+  "PhysicalPaths": [
+    {
+      "Id": "P0",
+      "FactoryRole": "pigment_matte_black",
+      "ShortName": "BK",
+      "DisplayName": "BK — Pigment Matte Black",
+      "DefaultLogicalInk": "K",
+      "Selectors": [
+        0
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 0,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P1",
+      "FactoryRole": "photo_black",
+      "ShortName": "PBK",
+      "DisplayName": "PBK — Photo Black",
+      "DefaultLogicalInk": "LK",
+      "Selectors": [
+        64
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 1,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P2",
+      "FactoryRole": "magenta",
+      "ShortName": "M",
+      "DisplayName": "M — Magenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        1
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 2,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P3",
+      "FactoryRole": "cyan",
+      "ShortName": "C",
+      "DisplayName": "C — Cyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        2
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 3,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P4",
+      "FactoryRole": "yellow",
+      "ShortName": "Y",
+      "DisplayName": "Y — Yellow",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        4
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 4,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    }
+  ],
+  "Modes": [
+    {
+      "Id": "360x180sw",
+      "DisplayName": "360 x 180 DPI Draft",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        180
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 180,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 180,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.38,
+        0.75,
+        1.0
+      ],
+      "Density": 8.0,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "360sw",
+      "DisplayName": "360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.38,
+        0.75,
+        1.0
+      ],
+      "Density": 4.0,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720x360sw",
+      "DisplayName": "720 x 360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.38,
+        0.75,
+        1.0
+      ],
+      "Density": 2.0,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720sw",
+      "DisplayName": "720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.38,
+        0.75,
+        1.0
+      ],
+      "Density": 1.0,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x720sw",
+      "DisplayName": "1440 x 720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 1440,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 18,
+      "DropSizes": [
+        0.235,
+        0.5,
+        1.0
+      ],
+      "Density": 0.869,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x1440ov",
+      "DisplayName": "1440 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 19,
+      "DropSizes": [
+        0.25,
+        0.47,
+        1.0
+      ],
+      "Density": 0.942,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "2880x1440sw",
+      "DisplayName": "2880 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        2880,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 2880,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 19,
+      "DropSizes": [
+        0.25,
+        0.47,
+        1.0
+      ],
+      "Density": 0.471,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "5760x1440sw",
+      "DisplayName": "5760 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        5760,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 5760,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 5760,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 19,
+      "DropSizes": [
+        0.25,
+        0.47,
+        1.0
+      ],
+      "Density": 0.235,
+      "OrderedMatrixId": "matrix-4x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "2880x2880sw",
+      "DisplayName": "2880 x 2880 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        2880,
+        2880
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 2880,
+      "VerticalDpi": 2880,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 2880,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 19,
+      "DropSizes": [
+        0.25,
+        0.47,
+        1.0
+      ],
+      "Density": 0.235,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "5760x2880sw",
+      "DisplayName": "5760 x 2880 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        5760,
+        2880
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 5760,
+      "VerticalDpi": 2880,
+      "PhysicalHorizontalDpi": 5760,
+      "PhysicalVerticalDpi": 2880,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 180,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 19,
+      "DropSizes": [
+        0.2491,
+        0.47,
+        1.0
+      ],
+      "Density": 0.1175,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    }
+  ],
+  "Media": [
+    {
+      "Id": "PLAIN_NORMAL",
+      "DisplayName": "plain papers-Speed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": 0,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 80,
+        "360sw": 32,
+        "720x360sw": 32,
+        "720sw": 32,
+        "1440x720sw": 80,
+        "1440x1440ov": 112,
+        "2880x1440sw": 112,
+        "5760x1440sw": 112,
+        "2880x2880sw": 112,
+        "5760x2880sw": 112
+      }
+    },
+    {
+      "Id": "GPPAPER_NORMAL",
+      "DisplayName": "Epson Premium Glossy-Speed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 11,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 82,
+        "360sw": 82,
+        "720x360sw": 82,
+        "720sw": 82,
+        "1440x720sw": 82,
+        "1440x1440ov": 113,
+        "2880x1440sw": 176,
+        "5760x1440sw": 176,
+        "2880x2880sw": 176,
+        "5760x2880sw": 176
+      }
+    },
+    {
+      "Id": "PSGLOS_NORMAL",
+      "DisplayName": "Epson Premium Semigloss-Speed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "luster",
+      "MediaCode": 12,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 82,
+        "360sw": 82,
+        "720x360sw": 82,
+        "720sw": 82,
+        "1440x720sw": 82,
+        "1440x1440ov": 113,
+        "2880x1440sw": 176,
+        "5760x1440sw": 176,
+        "2880x2880sw": 176,
+        "5760x2880sw": 176
+      }
+    },
+    {
+      "Id": "GLOSSYCAST_NORMAL",
+      "DisplayName": "Epson Photo-Speed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 43,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 82,
+        "360sw": 82,
+        "720x360sw": 82,
+        "720sw": 82,
+        "1440x720sw": 82,
+        "1440x1440ov": 113,
+        "2880x1440sw": 176,
+        "5760x1440sw": 176,
+        "2880x2880sw": 176,
+        "5760x2880sw": 176
+      }
+    },
+    {
+      "Id": "PMMATT_HIGH",
+      "DisplayName": "Epson Matte",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "matte",
+      "PreviewMediaClass": "matte",
+      "MediaCode": 5,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 80,
+        "360sw": 80,
+        "720x360sw": 80,
+        "720sw": 80,
+        "1440x720sw": 112,
+        "1440x1440ov": 112,
+        "2880x1440sw": 177,
+        "5760x1440sw": 177,
+        "2880x2880sw": 177,
+        "5760x2880sw": 177
+      }
+    },
+    {
+      "Id": "SFINE_HIGH",
+      "DisplayName": "Epson Photo Quality Ink Jet",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 29,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 80,
+        "360sw": 32,
+        "720x360sw": 32,
+        "720sw": 32,
+        "1440x720sw": 82,
+        "1440x1440ov": 114,
+        "2880x1440sw": 114,
+        "5760x1440sw": 114,
+        "2880x2880sw": 114,
+        "5760x2880sw": 114
+      }
+    },
+    {
+      "Id": "CDDVD_HIGH",
+      "DisplayName": "CD/DVD",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "matte",
+      "PreviewMediaClass": "matte",
+      "MediaCode": 91,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 0,
+        "360sw": 0,
+        "720x360sw": 0,
+        "720sw": 0,
+        "1440x720sw": 0,
+        "1440x1440ov": 0,
+        "2880x1440sw": 0,
+        "5760x1440sw": 0,
+        "2880x2880sw": 0,
+        "5760x2880sw": 0
+      }
+    },
+    {
+      "Id": "ENV_NORMAL",
+      "DisplayName": "Envelope-Speed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw",
+        "5760x1440sw",
+        "2880x2880sw",
+        "5760x2880sw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": 1,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {
+        "360x180sw": 80,
+        "360sw": 32,
+        "720x360sw": 32,
+        "720sw": 32,
+        "1440x720sw": 80,
+        "1440x1440ov": 112,
+        "2880x1440sw": 112,
+        "5760x1440sw": 112,
+        "2880x2880sw": 112,
+        "5760x2880sw": 112
+      }
+    }
+  ],
+  "Pages": [
+    {
+      "Id": "A4",
+      "DisplayName": "A4",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 595.2,
+      "HeightPoints": 841.8,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 586.8,
+      "ImageableTop": 833.4,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 0,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TA4",
+      "DisplayName": "A4 (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 595.2,
+      "HeightPoints": 841.8,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 595.2,
+      "ImageableTop": 841.8,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 0,
+      "SheetGeometryClass": "photo_or_card"
+    },
+    {
+      "Id": "4X6FULL",
+      "DisplayName": "10 x 15 cm (4 x 6 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 432.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 279.6,
+      "ImageableTop": 423.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T4X6FULL",
+      "DisplayName": "10 x 15 cm (4 x 6 in) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 432.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 288.0,
+      "ImageableTop": 432.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "2L",
+      "DisplayName": "13 x 18 cm (5 x 7 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 360.0,
+      "HeightPoints": 504.4,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 351.6,
+      "ImageableTop": 496.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T2L",
+      "DisplayName": "13 x 18 cm (5 x 7 in) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 360.0,
+      "HeightPoints": 504.4,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 360.0,
+      "ImageableTop": 504.4,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A6",
+      "DisplayName": "A6",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 297.6,
+      "HeightPoints": 419.4,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 289.2,
+      "ImageableTop": 411.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 4,
+      "SheetGeometryClass": "photo_or_card"
+    },
+    {
+      "Id": "A5",
+      "DisplayName": "A5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 419.4,
+      "HeightPoints": 595.2,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 411.0,
+      "ImageableTop": 586.8,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 3,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B5",
+      "DisplayName": "JIS B5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 515.8,
+      "HeightPoints": 728.4,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 507.4,
+      "ImageableTop": 720.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 5,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "L",
+      "DisplayName": "9 x 13 cm (3.5 x 5 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 252.2,
+      "HeightPoints": 360.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 243.8,
+      "ImageableTop": 351.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TL",
+      "DisplayName": "9 x 13 cm (3.5 x 5 in) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 252.2,
+      "HeightPoints": 360.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 252.2,
+      "ImageableTop": 360.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "INDEX5",
+      "DisplayName": "13 x 20 cm (5 x 8 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 360.0,
+      "HeightPoints": 576.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 351.6,
+      "ImageableTop": 567.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "8x10",
+      "DisplayName": "20 x 25 cm (8 x 10 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 576.0,
+      "HeightPoints": 720.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 567.6,
+      "ImageableTop": 711.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "4X7",
+      "DisplayName": "16:9 wide size (102 x 181 mm)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 511.8,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 279.6,
+      "ImageableTop": 503.4,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T4X7",
+      "DisplayName": "16:9 wide size (102 x 181 mm) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 511.8,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 288.0,
+      "ImageableTop": 511.8,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "ENV10",
+      "DisplayName": "Envelope #10",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 297.0,
+      "HeightPoints": 684.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 56.6,
+      "ImageableRight": 288.6,
+      "ImageableTop": 675.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 18,
+      "SheetGeometryClass": "envelope"
+    },
+    {
+      "Id": "ENVC6",
+      "DisplayName": "Envelope C6",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 323.0,
+      "HeightPoints": 459.2,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 56.6,
+      "ImageableRight": 314.6,
+      "ImageableTop": 450.8,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 19,
+      "SheetGeometryClass": "envelope"
+    },
+    {
+      "Id": "Letter",
+      "DisplayName": "US Letter",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 792.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 603.6,
+      "ImageableTop": 783.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 1,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Legal",
+      "DisplayName": "US Legal",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 1008.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 603.6,
+      "ImageableTop": 999.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 2,
+      "SheetGeometryClass": "standard_sheet"
+    }
+  ],
+  "Feeds": [
+    {
+      "Id": "Standard",
+      "DisplayName": "Standard",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 1,
+      "PathNumber": 255,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            1,
+            255
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Velvet",
+      "DisplayName": "Manual Sheet Guide",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 3,
+      "PathNumber": 0,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            3,
+            0
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Matte",
+      "DisplayName": "Manual Feed (Front)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 2,
+      "PathNumber": 0,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Roll",
+      "DisplayName": "Roll Feed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 3,
+      "PathNumber": 1,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": true,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            3,
+            1
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "CD",
+      "DisplayName": "Print to CD",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 2,
+      "PathNumber": 1,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "PM",
+          "Payload": [
+            0,
+            0
+          ]
+        },
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "FP",
+          "Payload": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "MediaAliases": {
+    "PLAIN_HIGH": "PLAIN_NORMAL",
+    "GPPAPER_HIGH": "GPPAPER_NORMAL",
+    "PSGLOS_HIGH": "PSGLOS_NORMAL",
+    "GLOSSYPHOTO_HIGH": "GLOSSYCAST_NORMAL",
+    "GLOSSYCAST_HIGH": "GLOSSYCAST_NORMAL",
+    "ENV_HIGH": "ENV_NORMAL",
+    "GLOSSYPHOTO_NORMAL": "GLOSSYCAST_NORMAL"
+  },
+  "NativeMediaPageOverrides": [],
+  "PpdMediaChoices": [
+    "PLAIN_HIGH",
+    "PLAIN_NORMAL",
+    "PLATINA_HIGH",
+    "PLATINA_NORMAL",
+    "GPPAPER_HIGH",
+    "GPPAPER_NORMAL",
+    "PSGLOS_HIGH",
+    "PSGLOS_NORMAL",
+    "GLOSSYPHOTO_HIGH",
+    "GLOSSYPHOTO_NORMAL",
+    "GLOSSYCAST_HIGH",
+    "GLOSSYCAST_NORMAL",
+    "PMMATT_HIGH",
+    "SFINE_HIGH",
+    "CDDVD_HIGH",
+    "CDDVDHIGH_HIGH",
+    "ENV_HIGH",
+    "ENV_NORMAL"
+  ],
+  "PpdPageChoices": [
+    "A4",
+    "TA4",
+    "4X6FULL",
+    "T4X6FULL",
+    "2L",
+    "T2L",
+    "A6",
+    "A5",
+    "B5",
+    "L",
+    "TL",
+    "INDEX5",
+    "8x10",
+    "4X7",
+    "T4X7",
+    "ENV10",
+    "ENVC6",
+    "Letter",
+    "Legal"
+  ],
+  "Constraints": [
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "4X6FULL",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "4X6FULL",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "2L",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "2L",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "A6",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "A6",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "A5",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "A5",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "L",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "L",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "INDEX5",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "INDEX5",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "8x10",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "8x10",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "4X7",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "4X7",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "ENV10",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "ENV10",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "ENVC6",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "ENVC6",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "Legal",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "Legal",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "TA4",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "TA4",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "T4X6FULL",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "T4X6FULL",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "T2L",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "T2L",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "TL",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "TL",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "T4X7",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexTumble"
+    },
+    {
+      "FirstOption": "PageSize",
+      "FirstChoice": "T4X7",
+      "SecondOption": "Duplex",
+      "SecondChoice": "DuplexNoTumble"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PLATINA_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PLATINA_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PLATINA_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PLATINA_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GPPAPER_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GPPAPER_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GPPAPER_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GPPAPER_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PSGLOS_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PSGLOS_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PSGLOS_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "PSGLOS_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYPHOTO_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYPHOTO_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYPHOTO_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYPHOTO_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYCAST_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYCAST_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYCAST_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "GLOSSYCAST_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "SFINE_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "SFINE_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "CDDVD_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "CDDVD_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "CDDVDHIGH_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "CDDVDHIGH_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "ENV_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "ENV_HIGH"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "ENV_NORMAL"
+    },
+    {
+      "FirstOption": "Duplex",
+      "FirstChoice": "DuplexNoTumble",
+      "SecondOption": "MediaType",
+      "SecondChoice": "ENV_NORMAL"
+    }
+  ],
+  "LocalizedLabels": [
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Afdrukkwaliteit"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualité"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualität"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualità"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "印刷品質"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualidade"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Resolución"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "인쇄 품질"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "列印品質"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "打印质量"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "Gewoon papier-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Gewoon papier-Snelh."
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glossy-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glossy-Snelh."
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-Snelh."
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-Snelh."
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy-Snelh."
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-Snelh."
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD Premium Surface"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Enveloppe-Kwaliteit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Enveloppe-Snelh."
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "Papier ordinaire-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Papier ordinaire-Vitesse"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glacé-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glacé-Vitesse"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glacé-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glacé-Vitesse"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semi-Glacé-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semi-Glacé-Vitesse"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Papier Photo Glacé-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Papier Photo Glacé-Vitesse"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-Vitesse"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Mat"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Jet d'encre Qualité Photo"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD - Surface premium"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Enveloppe-Qualité"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Enveloppe-Vitesse"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "Normalpapier-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Normalpapier-Schnell"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glossy-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glossy-Schnell"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-Schnell"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-Schnell"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy-Schnell"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-Schnell"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD Premium Surface"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Umschlag-Qualität"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Umschlag-Schnell"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "carte comuni-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "carte comuni-Veloc."
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Carta fotografica lucida \"Ultra Glossy\"-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Carta fotografica lucida \"Ultra Glossy\"-Veloc."
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-Veloc."
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-Veloc."
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy Paper-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy Paper-Veloc."
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-Veloc."
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD Superficie Premium"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Busta-Qualità"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Busta-Veloc."
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "普通紙-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "普通紙-速い"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glossy-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glossy-速い"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-速い"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-速い"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy-速い"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-速い"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "高画質対応CD/DVDレーベル"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "封筒-きれい"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "封筒-速い"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "papéis normal-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "papéis normal-Rápido"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glossy-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glossy-Rápido"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-Rápido"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-Rápido"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy-Rápido"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-Rápido"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD de superfície premium"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Envelope-Qualidade"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Envelope-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "Papel Normal-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Papel Normal-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glossy-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glossy-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-Rápido"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD Superficie Premium"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Sobre-Calidad"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Sobre-Rápido"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "일반 용지-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "일반 용지-속도"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson 고광택지(Ultra)-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson 고광택지(Ultra)-속도"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson 프리미엄 광택지-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson 프리미엄 광택지-속도"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson 프리미엄 저광택지-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson 프리미엄 저광택지-속도"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson 광택지-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson 광택지-속도"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson 사진 용지-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson 사진 용지-속도"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson 매트지"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson 사진 품질 잉크젯 전용지"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD(프리미엄)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "봉투-품질"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "봉투-속도"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "plain papers-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "plain papers-速度"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PLATINA_HIGH",
+      "Label": "Epson Ultra Glossy-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PLATINA_NORMAL",
+      "Label": "Epson Ultra Glossy-速度"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_HIGH",
+      "Label": "Epson Premium Glossy-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "GPPAPER_NORMAL",
+      "Label": "Epson Premium Glossy-速度"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_HIGH",
+      "Label": "Epson Premium Semigloss-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PSGLOS_NORMAL",
+      "Label": "Epson Premium Semigloss-速度"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_HIGH",
+      "Label": "Epson Glossy-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "GLOSSYPHOTO_NORMAL",
+      "Label": "Epson Glossy-速度"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_HIGH",
+      "Label": "Epson Photo-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "GLOSSYCAST_NORMAL",
+      "Label": "Epson Photo-速度"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "Epson Matte"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "SFINE_HIGH",
+      "Label": "Epson Photo Quality Ink Jet"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD Premium Surface"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "Envelope-品質"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "Envelope-速度"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "PLAIN_HIGH",
+      "Label": "普通纸-质量"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "普通纸-速度"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "PMMATT_HIGH",
+      "Label": "爱普生粗面纸"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "CDDVD_HIGH",
+      "Label": "CD/DVD"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "CDDVDHIGH_HIGH",
+      "Label": "CD/DVD 高质量表面"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "ENV_HIGH",
+      "Label": "信封-质量"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "ENV_NORMAL",
+      "Label": "信封-速度"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Grijswaarden"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Niveaux de gris"
+    },
+    {
+      "Locale": "de",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Graustufen"
+    },
+    {
+      "Locale": "it",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Scala di grigio"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "グレースケール"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Tons de cinza"
+    },
+    {
+      "Locale": "es",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Escala de Grises"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "그레이스케일"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "灰階"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "灰度模式"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Uit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Aan"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Non"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Oui"
+    },
+    {
+      "Locale": "de",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Aus"
+    },
+    {
+      "Locale": "de",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Ein"
+    },
+    {
+      "Locale": "it",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Off"
+    },
+    {
+      "Locale": "it",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "On"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "オフ"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "オン"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Não"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Sim"
+    },
+    {
+      "Locale": "es",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Desactivado"
+    },
+    {
+      "Locale": "es",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Activado"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "사용 안 함"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "사용"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "關閉"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "開啟"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "开"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Bindkant"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Bord de reliure"
+    },
+    {
+      "Locale": "de",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Heftkante"
+    },
+    {
+      "Locale": "it",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Lato rilegatura"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "とじ方向"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Borda de encadernação"
+    },
+    {
+      "Locale": "es",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Posición encuadernado"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "철하는 위치"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Duplex",
+      "Choice": null,
+      "Label": "Binding edge"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "Uit"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "Tweezijdig lange zijde"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "Tweezijdig korte zijde"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "Non"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "Bord long recto verso"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "Bord court recto verso"
+    },
+    {
+      "Locale": "de",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "Aus"
+    },
+    {
+      "Locale": "de",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "Zweiseitig, lange Kante"
+    },
+    {
+      "Locale": "de",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "Zweiseitig, kurze Kante"
+    },
+    {
+      "Locale": "it",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "Off"
+    },
+    {
+      "Locale": "it",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "Bordo lungo doppio lato"
+    },
+    {
+      "Locale": "it",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "Bordo corto doppio lato"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "オフ"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "長辺とじ"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "短辺とじ"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "Não"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "Margem longa de dois lados"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "Margem curta de dois lados"
+    },
+    {
+      "Locale": "es",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "Desactivado"
+    },
+    {
+      "Locale": "es",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "Dos caras borde largo"
+    },
+    {
+      "Locale": "es",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "Dos caras borde corto"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "사용 안 함"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "양면 긴 방향"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "양면 짧은 방향"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Duplex",
+      "Choice": "None",
+      "Label": "關閉"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "雙面長邊"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "雙面短邊"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Duplex",
+      "Choice": "DuplexNoTumble",
+      "Label": "双面长边"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Duplex",
+      "Choice": "DuplexTumble",
+      "Label": "双面短边"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Papierformaat"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Taille papier"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Papierformat"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Formato carta"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "用紙サイズ"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Tamanho do papel"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Tamaño papel"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "용지 크기"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "紙張大小"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "打印纸尺寸"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "Nr. 10-envelop"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "C6-envelop"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "US Letter"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "US Legal"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 p.) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 p.) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "Enveloppe nº 10"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "Enveloppe C6"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Lettre US"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "Légal US"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "DIN A4"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "DIN A4 (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "DIN A6"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "DIN A5"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "US #10 Umschlag"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "DIN C6 Umschlag"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "US Brief"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "US Lang"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "Busta num. 10"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "Busta C6"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Lettera USA"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "Legale USA"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "封筒 #10"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "封筒 C6"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "レター"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "リーガル"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "Envelope nº 10"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "Envelope C6"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Carta EUA"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "Ofício EUA"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "Sobre n.º 10"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "Sobre C6"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Carta EE. UU."
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "Legal"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "봉투 #10"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "봉투 C6"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "US 편지지"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "US 공문서"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "信封 #10"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "信封 C6"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "美式信紙（US Letter）"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "美式法定紙（US Legal）"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "102 x 152 毫米 (4 x 6 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "102 x 152 毫米 (4 x 6 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "127 x 178 毫米 (5 x 7 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "127 x 178 毫米 (5 x 7 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "89 x 127 毫米 (3.5 x 5 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "89 x 127 毫米 (3.5 x 5 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "INDEX5",
+      "Label": "127 x 203 毫米 (5 x 8 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "203 x 254 毫米 (8 x 10 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16:9 宽尺寸 (102 x 181 毫米)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16:9 宽尺寸 (102 x 181 毫米) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "ENV10",
+      "Label": "10 号信封"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "ENVC6",
+      "Label": "C6 信封"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "美国信纸"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "Legal",
+      "Label": "美国法定用纸"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Papierformaat"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Taille papier"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Papierformat"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Formato carta"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "用紙サイズ"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Tamanho do papel"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Tamaño papel"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "용지 크기"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "紙張大小"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "打印纸尺寸"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Randloos)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "Nr. 10-envelop"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "C6-envelop"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "US Letter"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "US Legal"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 p.) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 p.) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 p.)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Sans marges)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "Enveloppe nº 10"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "Enveloppe C6"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Lettre US"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "Légal US"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "DIN A4"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "DIN A4 (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "DIN A6"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "DIN A5"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 Zoll)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Randlos)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "US #10 Umschlag"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "DIN C6 Umschlag"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "US Brief"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "US Lang"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Senza margini)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "Busta num. 10"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "Busta C6"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Lettera USA"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "Legale USA"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (四辺フチなし)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "封筒 #10"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "封筒 C6"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "レター"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "リーガル"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Sem margens)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "Envelope nº 10"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "Envelope C6"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Carta EUA"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "Ofício EUA"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pulg)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (Sin márgenes)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "Sobre n.º 10"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "Sobre C6"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Carta EE. UU."
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "Legal"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (여백 없음)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "봉투 #10"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "봉투 C6"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "US 편지지"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "US 공문서"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "13 x 20 cm (5 x 8 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 wide size (102 x 181 mm) (無邊)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "信封 #10"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "信封 C6"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "美式信紙（US Letter）"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "美式法定紙（US Legal）"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "102 x 152 毫米 (4 x 6 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "102 x 152 毫米 (4 x 6 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "127 x 178 毫米 (5 x 7 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "127 x 178 毫米 (5 x 7 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "A6",
+      "Label": "A6"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "A5",
+      "Label": "A5"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "B5",
+      "Label": "JIS B5"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "89 x 127 毫米 (3.5 x 5 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "89 x 127 毫米 (3.5 x 5 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "INDEX5",
+      "Label": "127 x 203 毫米 (5 x 8 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "203 x 254 毫米 (8 x 10 英寸)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16:9 宽尺寸 (102 x 181 毫米)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16:9 宽尺寸 (102 x 181 毫米) (无边距)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "ENV10",
+      "Label": "10 号信封"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "ENVC6",
+      "Label": "C6 信封"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "美国信纸"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "Legal",
+      "Label": "美国法定用纸"
+    }
+  ],
+  "DefaultPage": "A4",
+  "DefaultMedia": "PLAIN_NORMAL",
+  "DefaultFeed": null
+}

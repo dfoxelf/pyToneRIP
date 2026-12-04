@@ -1,0 +1,1210 @@
+{
+  "Schema": "pytone-rip.managed-printer",
+  "Version": 1,
+  "DisplayName": "Epson Stylus Photo 2200",
+  "Protocol": {
+    "Id": "Stylus_Photo_2200",
+    "CatalogPackageId": "gp--escp2-2200",
+    "Profile": {
+      "Id": "gutenprint-model-47",
+      "UnitsPayload": [
+        1,
+        1,
+        1,
+        128,
+        22
+      ],
+      "HeadResolutionPayload": [
+        64,
+        11,
+        16,
+        4
+      ],
+      "ModeDerivedUnits": true,
+      "DefaultPrintMethod": null,
+      "RemoteExtras": []
+    },
+    "BaseSeparationDpi": 360,
+    "UnitScale": 2880,
+    "CommandLevel": null,
+    "LeadingFeedOffsetMils": 0,
+    "CommandSet": "2000",
+    "RasterOriginAtPageEdge": false,
+    "PageMargins": [
+      {
+        "Interleave": "soft",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 9.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 9.0
+      },
+      {
+        "Interleave": "soft",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      }
+    ],
+    "RawHeadOffsets": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "BackendFamily": "epson_escp2_gutenprint_model_47",
+    "DeviceSettings": [
+      {
+        "Id": "Feed_Sequence",
+        "DisplayName": "Paper feed sequence",
+        "DefaultChoice": "Auto",
+        "Choices": [
+          {
+            "Id": "Auto",
+            "DisplayName": "Media default (Auto)",
+            "RemoteCommand": "",
+            "Payload": [],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_0",
+            "DisplayName": "Sequence 0",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_1",
+            "DisplayName": "Sequence 1",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_2",
+            "DisplayName": "Sequence 2",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              2
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_3",
+            "DisplayName": "Sequence 3",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              3
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_4",
+            "DisplayName": "Sequence 4",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              4
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_5",
+            "DisplayName": "Sequence 5",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              5
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_6",
+            "DisplayName": "Sequence 6",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              6
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_7",
+            "DisplayName": "Sequence 7",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              7
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_8",
+            "DisplayName": "Sequence 8",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              8
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      }
+    ],
+    "InkConfigurations": [
+      {
+        "Id": "ultraphoto",
+        "DisplayName": "UltraChrome Photo Black",
+        "ActiveLogicalInk": "PK"
+      },
+      {
+        "Id": "ultramatte",
+        "DisplayName": "UltraChrome Matte Black",
+        "ActiveLogicalInk": "MK"
+      }
+    ],
+    "DefaultInkConfiguration": "ultraphoto"
+  },
+  "PhysicalPaths": [
+    {
+      "Id": "P0",
+      "FactoryRole": "photo_black",
+      "ShortName": "PK/MK",
+      "DisplayName": "PK/MK — Photo Black",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        0
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 0,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "photo_black",
+        "ultramatte": "matte_black"
+      }
+    },
+    {
+      "Id": "P1",
+      "FactoryRole": "lightblack",
+      "ShortName": "LK",
+      "DisplayName": "LK — Lightblack",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        16
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 1,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "lightblack",
+        "ultramatte": "lightblack"
+      }
+    },
+    {
+      "Id": "P2",
+      "FactoryRole": "cyan",
+      "ShortName": "C",
+      "DisplayName": "C — Cyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        2
+      ],
+      "RawHeadOffset": 1,
+      "AllocationIndex": 2,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "cyan",
+        "ultramatte": "cyan"
+      }
+    },
+    {
+      "Id": "P3",
+      "FactoryRole": "lightcyan",
+      "ShortName": "LC",
+      "DisplayName": "LC — Lightcyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        18
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 3,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "lightcyan",
+        "ultramatte": "lightcyan"
+      }
+    },
+    {
+      "Id": "P4",
+      "FactoryRole": "magenta",
+      "ShortName": "M",
+      "DisplayName": "M — Magenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        1
+      ],
+      "RawHeadOffset": 1,
+      "AllocationIndex": 4,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "magenta",
+        "ultramatte": "magenta"
+      }
+    },
+    {
+      "Id": "P5",
+      "FactoryRole": "lightmagenta",
+      "ShortName": "LM",
+      "DisplayName": "LM — Lightmagenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        17
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 5,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "lightmagenta",
+        "ultramatte": "lightmagenta"
+      }
+    },
+    {
+      "Id": "P6",
+      "FactoryRole": "yellow",
+      "ShortName": "Y",
+      "DisplayName": "Y — Yellow",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        4
+      ],
+      "RawHeadOffset": 1,
+      "AllocationIndex": 6,
+      "MediaClasses": [],
+      "ConfigurationRoles": {
+        "ultraphoto": "yellow",
+        "ultramatte": "yellow"
+      }
+    }
+  ],
+  "Modes": [
+    {
+      "Id": "360x180sw",
+      "DisplayName": "360 x 180 DPI Draft",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        180
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 180,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 180,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 18,
+      "DropSizes": [
+        0.16,
+        0.4,
+        1.0
+      ],
+      "Density": 2.3,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "360sw",
+      "DisplayName": "360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 18,
+      "DropSizes": [
+        0.16,
+        0.4,
+        1.0
+      ],
+      "Density": 1.15,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720x360sw",
+      "DisplayName": "720 x 360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 18,
+      "DropSizes": [
+        0.16,
+        0.4,
+        1.0
+      ],
+      "Density": 0.58,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720sw",
+      "DisplayName": "720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.2,
+        0.45,
+        1.0
+      ],
+      "Density": 0.766,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x720sw",
+      "DisplayName": "1440 x 720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 1440,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.2,
+        0.45,
+        1.0
+      ],
+      "Density": 0.388,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x1440ov",
+      "DisplayName": "1440 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 1,
+      "DotSize": 16,
+      "DropSizes": [
+        1.0
+      ],
+      "Density": 0.958,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "2880x1440sw",
+      "DisplayName": "2880 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        2880,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 2880,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 720,
+      "VerticalPasses": 1,
+      "NozzleCount": 96,
+      "NozzleSeparation": 2,
+      "BitDepth": 1,
+      "DotSize": 16,
+      "DropSizes": [
+        1.0
+      ],
+      "Density": 0.479,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    }
+  ],
+  "Media": [
+    {
+      "Id": "Plain_Paper",
+      "DisplayName": "Plain Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 1,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Plain_Paper_Fast_Load",
+      "DisplayName": "Plain Paper Fast Load",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 5,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Postcard",
+      "DisplayName": "Postcard",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 2,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Glossy_Film",
+      "DisplayName": "Glossy Film",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 3,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Envelopes",
+      "DisplayName": "Envelopes",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 4,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Photo_Quality_Glossy_Paper",
+      "DisplayName": "Photo Quality Glossy Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 6,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Matte_Paper",
+      "DisplayName": "Matte Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "matte",
+      "PreviewMediaClass": "matte",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 7,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Photo_Paper",
+      "DisplayName": "Photo Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "1440x720sw",
+        "1440x1440ov",
+        "2880x1440sw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 8,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    }
+  ],
+  "Pages": [
+    {
+      "Id": "A4",
+      "DisplayName": "A4",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 595.0,
+      "HeightPoints": 841.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 586.0,
+      "ImageableTop": 832.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Letter",
+      "DisplayName": "Letter",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 792.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 603.0,
+      "ImageableTop": 783.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Legal",
+      "DisplayName": "Legal",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 1008.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 603.0,
+      "ImageableTop": 999.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A5",
+      "DisplayName": "A5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 419.0,
+      "HeightPoints": 595.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 410.0,
+      "ImageableTop": 586.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A6",
+      "DisplayName": "A6",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 297.0,
+      "HeightPoints": 419.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 288.0,
+      "ImageableTop": 410.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B5",
+      "DisplayName": "B5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 498.0,
+      "HeightPoints": 708.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 489.0,
+      "ImageableTop": 699.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    }
+  ],
+  "Feeds": [
+    {
+      "Id": "Standard",
+      "DisplayName": "Standard",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 1,
+      "PathNumber": 255,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            1,
+            255
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Manual",
+      "DisplayName": "Manual Feed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 2,
+      "PathNumber": 1,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "PM",
+          "Payload": [
+            0,
+            0
+          ]
+        },
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "FP",
+          "Payload": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "RollCutPage",
+      "DisplayName": "Roll Feed (cut each page)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 1,
+      "PathNumber": 255,
+      "RollCutMode": "cut_each_page",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            1,
+            255
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "RollCutNone",
+      "DisplayName": "Roll Feed (do not cut)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 1,
+      "PathNumber": 255,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": true,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            1,
+            255
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "MediaAliases": {
+    "Transparencies": "Glossy_Film",
+    "Back_Light_Film": "Photo_Quality_Glossy_Paper",
+    "Matte_Paper_Heavyweight": "Matte_Paper",
+    "Inkjet_Paper": "Matte_Paper",
+    "Photo_Quality_Inkjet_Paper": "Matte_Paper",
+    "Archival_Matte_Paper": "Matte_Paper",
+    "Watercolor_Paper_Radiant_White": "Matte_Paper",
+    "Premium_Glossy_Photo_Paper": "Photo_Paper",
+    "Premium_Semigloss_Photo_Paper": "Photo_Paper",
+    "Premium_Luster_Photo_Paper": "Photo_Paper",
+    "ColorLife_Paper": "Photo_Paper"
+  },
+  "NativeMediaPageOverrides": [],
+  "PpdMediaChoices": [
+    "Plain_Paper",
+    "Plain_Paper_Fast_Load",
+    "Postcard",
+    "Glossy_Film",
+    "Transparencies",
+    "Envelopes",
+    "Back_Light_Film",
+    "Matte_Paper",
+    "Matte_Paper_Heavyweight",
+    "Inkjet_Paper",
+    "Photo_Quality_Inkjet_Paper",
+    "Photo_Paper",
+    "Premium_Glossy_Photo_Paper",
+    "Premium_Semigloss_Photo_Paper",
+    "Premium_Luster_Photo_Paper",
+    "Archival_Matte_Paper",
+    "Watercolor_Paper_Radiant_White",
+    "Photo_Quality_Glossy_Paper",
+    "ColorLife_Paper",
+    "Other"
+  ],
+  "PpdPageChoices": [
+    "A4",
+    "Letter",
+    "Legal",
+    "A5",
+    "A6",
+    "B5"
+  ],
+  "Constraints": [],
+  "LocalizedLabels": [],
+  "DefaultPage": "A4",
+  "DefaultMedia": "Plain_Paper",
+  "DefaultFeed": "Standard"
+}

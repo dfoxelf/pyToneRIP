@@ -5,7 +5,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Reflection;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Security.Cryptography;
@@ -25,40 +24,10 @@ namespace pyToneRIP.QueueHelper
 
         public static void ValidateRuntime(string localState)
         {
-            using (var mutex = new Mutex(false, "Local\\pyToneRIP.Phase12.RuntimeSelfTest"))
-            {
-                var ownsMutex = false;
-                try
-                {
-                    try
-                    {
-                        ownsMutex = mutex.WaitOne(TimeSpan.FromMinutes(2));
-                    }
-                    catch (AbandonedMutexException)
-                    {
-                        ownsMutex = true;
-                    }
-                    if (!ownsMutex)
-                        throw new TimeoutException("Another pyToneRIP runtime self-test did not finish.");
-
-                    using (var process = StartRuntime(localState, "--self-test"))
-                    {
-                        if (!process.WaitForExit((int)TimeSpan.FromMinutes(2).TotalMilliseconds))
-                        {
-                            try { process.Kill(); } catch { }
-                            throw new TimeoutException("Packaged Python RIP self-test exceeded the 2 minute limit.");
-                        }
-                        if (process.ExitCode != 0)
-                            throw new InvalidOperationException(
-                                "Packaged Python RIP self-test exited with code " + process.ExitCode + ".");
-                    }
-                }
-                finally
-                {
-                    if (ownsMutex)
-                        mutex.ReleaseMutex();
-                }
-            }
+            var catalog=new pyToneRIP.RipWindows.ManagedPrinterCatalog();
+            foreach(string id in catalog.ModelIds) catalog.Get(id);
+            new pyToneRIP.RipCore.ThresholdMatrixResources().Select(pyToneRIP.RipCore.HalftoneKind.Ordered,"matrix-1x1");
+            Program.Log(localState,"Managed RIP catalog and threshold resources validated.");
         }
 
         public static string RunMaintenance(string localState, string requestJson)
@@ -87,44 +56,13 @@ namespace pyToneRIP.QueueHelper
                         throw new InvalidOperationException(
                             "The printer is busy with another RIP or maintenance job.");
 
-                    return Program.RunMaintenanceTransport(request, requestJson, json => RunMaintenanceRuntime(localState, json));
+                    return Program.RunMaintenanceTransport(request, requestJson, json => ManagedMaintenance.Run(localState, json));
                 }
                 finally
                 {
                     if (ownsPrinter)
                         printerMutex.ReleaseMutex();
                 }
-            }
-        }
-
-        private static void RunMaintenanceRuntime(string localState, string requestJson)
-        {
-            var folder = Path.Combine(localState, "maintenance");
-            Directory.CreateDirectory(folder);
-            var requestPath = Path.Combine(folder, Guid.NewGuid().ToString("N") + ".json");
-            var errorPath = Path.ChangeExtension(requestPath, ".error.txt");
-            try
-            {
-                File.WriteAllText(requestPath, requestJson, new UTF8Encoding(false));
-                using (var process = StartRuntime(localState, "--maintenance-request " + Quote(requestPath)))
-                {
-                    if (!process.WaitForExit((int)TimeSpan.FromMinutes(10).TotalMilliseconds))
-                    {
-                        try { process.Kill(); } catch { }
-                        throw new TimeoutException("Printer maintenance exceeded the 10 minute limit.");
-                    }
-                    if (process.ExitCode != 0)
-                    {
-                        var detail = File.Exists(errorPath) ? File.ReadAllText(errorPath).Trim()
-                            : "Packaged Python RIP exited with code " + process.ExitCode + ".";
-                        throw new InvalidOperationException(detail);
-                    }
-                }
-            }
-            finally
-            {
-                try { File.Delete(requestPath); } catch { }
-                try { File.Delete(errorPath); } catch { }
             }
         }
 
@@ -436,49 +374,26 @@ namespace pyToneRIP.QueueHelper
                         + request.JobId + ": " + error.Message);
                 }
                 ThrowIfCancellationRequested(cancellationPath);
-                using (var process = StartRuntime(localState, "--request " + Quote(claimedPath)))
+                using(var cancellation=new CancellationTokenSource(TimeSpan.FromMinutes(30)))
                 {
-                    bool cancellationObserved;
-                    try
+                    var pollGate=new object();
+                    using(var timer=new Timer(_=>
                     {
-                        cancellationObserved = WaitForRuntimeExit(
-                            process, cancellationPath, queueCancellation);
-                    }
-                    finally
+                        lock(pollGate)
+                        {
+                            try {queueCancellation?.Poll();if(File.Exists(cancellationPath)) cancellation.Cancel();}
+                            catch(Exception error) {Program.Log(localState,"Cancellation monitor: "+error.Message);}
+                        }
+                    },null,0,200))
                     {
-                        DeliveredPrintCancellation.CompletePending(localState, jobFolder);
-                    }
-                    if (process.ExitCode != 0)
-                    {
-                        if (cancellationObserved || File.Exists(cancellationPath))
-                            throw new OperationCanceledException("Windows print job was canceled.");
-                        throw new InvalidOperationException(
-                            "Packaged Python RIP exited with code " + process.ExitCode + ".");
+                        try {ManagedJobRunner.Run(request.JobRecord,request.JobId,cancellation.Token);}
+                        catch(OperationCanceledException) when(!File.Exists(cancellationPath))
+                        {throw new TimeoutException("Managed RIP exceeded the 30 minute active deadline.");}
                     }
                 }
-
-                var renderResultPath = Path.Combine(
-                    jobFolder, "render-result.json");
-                RipRenderResult result;
-                try
-                {
-                    result = ReadJson<RipRenderResult>(renderResultPath);
-                }
-                catch (Exception) when (File.Exists(cancellationPath))
-                {
-                    throw new OperationCanceledException("Windows print job was canceled.");
-                }
-                if (result == null ||
-                    result.Schema != "pytone-rip.render-result" ||
-                    result.Version != 1 ||
-                    result.JobId != request.JobId ||
-                    result.Status != "SENT" ||
-                    !result.TransportAttempted)
-                {
-                    if (File.Exists(cancellationPath))
-                        throw new OperationCanceledException("Windows print job was canceled.");
-                    throw new InvalidDataException("Packaged RIP render-result failed validation.");
-                }
+                // A workflow cancellation may race the final transport write.
+                // Preserve SENT delivery history and cancel the physical job separately.
+                DeliveredPrintCancellation.CompletePending(localState, jobFolder);
                 response = RipBrokerResponse.Pass(request);
             }
             catch (OperationCanceledException error)
@@ -520,41 +435,6 @@ namespace pyToneRIP.QueueHelper
                 + "; status=" + response.Status
                 + "; printer=" + (request == null ? "unknown" : request.PrinterKey)
                 + "; pid=" + Process.GetCurrentProcess().Id + ".");
-        }
-
-        private static bool WaitForRuntimeExit(
-            Process process, string cancellationPath,
-            PrintQueueCancellationMonitor queueCancellation)
-        {
-            var deadline = DateTime.UtcNow.AddMinutes(30);
-            while (!process.WaitForExit(200))
-            {
-                queueCancellation?.Poll();
-                if (File.Exists(cancellationPath))
-                {
-                    // Let the RIP observe its marker, stop the socket writer,
-                    // and attempt ESC/P2 reset before forcing termination.
-                    if (process.WaitForExit(15000))
-                    {
-                        UsbRawJobCleanup.TryCancel(Path.GetDirectoryName(cancellationPath));
-                        return true;
-                    }
-                    try { process.Kill(); } catch { }
-                    process.WaitForExit(5000);
-                    UsbRawJobCleanup.TryCancel(Path.GetDirectoryName(cancellationPath));
-                    throw new OperationCanceledException("Windows print job was canceled.");
-                }
-                if (DateTime.UtcNow >= deadline)
-                {
-                    try { process.Kill(); } catch { }
-                    process.WaitForExit(5000);
-                    UsbRawJobCleanup.TryCancel(Path.GetDirectoryName(cancellationPath));
-                    throw new TimeoutException("Packaged Python RIP exceeded the 30 minute limit.");
-                }
-            }
-            if (process.ExitCode != 0 || File.Exists(cancellationPath))
-                UsbRawJobCleanup.TryCancel(Path.GetDirectoryName(cancellationPath));
-            return File.Exists(cancellationPath);
         }
 
         private static void ThrowIfCancellationRequested(string cancellationPath)
@@ -602,30 +482,6 @@ namespace pyToneRIP.QueueHelper
                 // Cancellation must still terminate the runtime even if a UI-only
                 // progress snapshot is temporarily locked by the Manager.
             }
-        }
-
-        private static Process StartRuntime(string localState, string arguments)
-        {
-            var runtime = Path.Combine(
-                Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),
-                "Runtime",
-                "pyToneRIP.Runtime.exe");
-            if (!File.Exists(runtime))
-                throw new FileNotFoundException("Packaged Python RIP executable is missing.", runtime);
-
-            var startInfo = new ProcessStartInfo
-            {
-                FileName = runtime,
-                Arguments = arguments,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                WindowStyle = ProcessWindowStyle.Hidden,
-                WorkingDirectory = Path.GetDirectoryName(runtime),
-            };
-            var process = Process.Start(startInfo);
-            if (process == null)
-                throw new InvalidOperationException("Packaged Python RIP process did not start.");
-            return process;
         }
 
         private static void ValidateRequest(
@@ -725,7 +581,6 @@ namespace pyToneRIP.QueueHelper
             return "Local\\pyToneRIP.PhysicalPrinter." + token;
         }
 
-        private static string Quote(string value) => "\"" + value + "\"";
 
         private static bool IsClaimContention(IOException error)
         {

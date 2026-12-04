@@ -129,20 +129,14 @@ namespace pyToneRIP.Services
         internal static async Task<PrinterReportedState?> ReadReportedStateAsync(string host)
         {
             if (string.IsNullOrWhiteSpace(host)) return null;
-            // ST2 distinguishes physical idle (0x04) from waiting for paper.
-            // Do not replace a reported Epson condition with generic MIB idle.
-            var epsonState = EpsonBdcStatusParser.ReadState(await ReadInformationCommandAsync(host, "st"));
-            if (epsonState == 4) return PrinterReportedState.Idle;
             foreach (var version in new[] { 0, 1 })
             {
                 var values = await QueryAsync(host, version, 0xa1, PrinterStatusOid);
                 var value = values?.FirstOrDefault(item => item.Oid.StartsWith(
                     PrinterStatusOid + ".", StringComparison.Ordinal))?.AsInteger();
-                if (value == (int)PrinterReportedState.Idle && epsonState.HasValue)
-                    return PrinterReportedState.Other;
                 if (value >= 1 && value <= 5) return (PrinterReportedState)value.Value;
             }
-            return epsonState.HasValue ? PrinterReportedState.Other : (PrinterReportedState?)null;
+            return null;
         }
 
         internal static async Task<PrinterNetworkState?> ReadStatusAsync(string host)

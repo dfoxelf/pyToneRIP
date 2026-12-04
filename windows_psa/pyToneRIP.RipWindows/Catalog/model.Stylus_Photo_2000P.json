@@ -1,0 +1,4947 @@
+{
+  "Schema": "pytone-rip.managed-printer",
+  "Version": 1,
+  "DisplayName": "Epson Stylus Photo 2000P",
+  "Protocol": {
+    "Id": "Stylus_Photo_2000P",
+    "CatalogPackageId": "gp--escp2-2000",
+    "Profile": {
+      "Id": "gutenprint-model-26",
+      "UnitsPayload": [
+        1,
+        1,
+        1,
+        128,
+        22
+      ],
+      "HeadResolutionPayload": [
+        64,
+        11,
+        16,
+        4
+      ],
+      "ModeDerivedUnits": true,
+      "DefaultPrintMethod": null,
+      "RemoteExtras": []
+    },
+    "BaseSeparationDpi": 360,
+    "UnitScale": 1440,
+    "CommandLevel": null,
+    "LeadingFeedOffsetMils": 0,
+    "CommandSet": "2000",
+    "RasterOriginAtPageEdge": false,
+    "PageMargins": [
+      {
+        "Interleave": "soft",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 9.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 9.0
+      },
+      {
+        "Interleave": "soft",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      }
+    ],
+    "RawHeadOffsets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "BackendFamily": "epson_escp2_gutenprint_model_26",
+    "DeviceSettings": [
+      {
+        "Id": "Feed_Sequence",
+        "DisplayName": "Paper feed sequence",
+        "DefaultChoice": "Auto",
+        "Choices": [
+          {
+            "Id": "Auto",
+            "DisplayName": "Media default (Auto)",
+            "RemoteCommand": "",
+            "Payload": [],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_0",
+            "DisplayName": "Sequence 0",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_1",
+            "DisplayName": "Sequence 1",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_2",
+            "DisplayName": "Sequence 2",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              2
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_3",
+            "DisplayName": "Sequence 3",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              3
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_4",
+            "DisplayName": "Sequence 4",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              4
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_5",
+            "DisplayName": "Sequence 5",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              5
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_6",
+            "DisplayName": "Sequence 6",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              6
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_7",
+            "DisplayName": "Sequence 7",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              7
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_8",
+            "DisplayName": "Sequence 8",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              0,
+              8
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      }
+    ],
+    "InkConfigurations": [],
+    "DefaultInkConfiguration": null
+  },
+  "PhysicalPaths": [
+    {
+      "Id": "P0",
+      "FactoryRole": "black",
+      "ShortName": "K",
+      "DisplayName": "K — Black",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        0
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 0,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P1",
+      "FactoryRole": "cyan",
+      "ShortName": "C",
+      "DisplayName": "C — Cyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        2
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 1,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P2",
+      "FactoryRole": "lightcyan",
+      "ShortName": "LC",
+      "DisplayName": "LC — Lightcyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        18
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 2,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P3",
+      "FactoryRole": "magenta",
+      "ShortName": "M",
+      "DisplayName": "M — Magenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        1
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 3,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P4",
+      "FactoryRole": "lightmagenta",
+      "ShortName": "LM",
+      "DisplayName": "LM — Lightmagenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        17
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 4,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P5",
+      "FactoryRole": "yellow",
+      "ShortName": "Y",
+      "DisplayName": "Y — Yellow",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        4
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 5,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    }
+  ],
+  "Modes": [
+    {
+      "Id": "360x120sw",
+      "DisplayName": "360 x 120 DPI Economy",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        120
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 120,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 120,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 2.6,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "360x240sw",
+      "DisplayName": "360 x 240 DPI Draft",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        240
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 240,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 240,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 2.6,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "360sw",
+      "DisplayName": "360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 1.3,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720x360sw",
+      "DisplayName": "720 x 360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 0.65,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720sw",
+      "DisplayName": "720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 16,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 0.852,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720hq",
+      "DisplayName": "720 DPI High Quality",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 2,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 16,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 0.852,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x720sw",
+      "DisplayName": "1440 x 720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 1440,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 1,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 16,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 0.438,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x720hq2",
+      "DisplayName": "1440 x 720 DPI Highest Quality",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 1440,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 360,
+      "VerticalPasses": 2,
+      "NozzleCount": 48,
+      "NozzleSeparation": 3,
+      "BitDepth": 2,
+      "DotSize": 16,
+      "DropSizes": [
+        0.55,
+        1.0
+      ],
+      "Density": 0.438,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": null,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    }
+  ],
+  "Media": [
+    {
+      "Id": "PMPHOTO_NORMAL",
+      "DisplayName": "Premium Glossy Photo Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 8,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "PLAIN_NORMAL",
+      "DisplayName": "Plain Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 1,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Plain_Paper_Fast_Load",
+      "DisplayName": "Plain Paper Fast Load",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 5,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Postcard",
+      "DisplayName": "Postcard",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 2,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Glossy_Film",
+      "DisplayName": "Glossy Film",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 3,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Envelopes",
+      "DisplayName": "Envelopes",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 4,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Photo_Quality_Glossy_Paper",
+      "DisplayName": "Photo Quality Glossy Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 6,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Matte_Paper",
+      "DisplayName": "Matte Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x120sw",
+        "360x240sw",
+        "360sw",
+        "720x360sw",
+        "720sw",
+        "720hq",
+        "1440x720sw",
+        "1440x720hq2"
+      ],
+      "MediaClass": "matte",
+      "PreviewMediaClass": "matte",
+      "MediaCode": null,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": null,
+      "VacuumIntensityCode": null,
+      "PaperThicknessCode": null,
+      "FeedSequenceCode": 7,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    }
+  ],
+  "Pages": [
+    {
+      "Id": "L",
+      "DisplayName": "3.5x5 in / 89 x 127 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 252.2,
+      "HeightPoints": 360.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 243.8,
+      "ImageableTop": 351.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TL",
+      "DisplayName": "3.5x5 in / 89 x 127 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 252.2,
+      "HeightPoints": 360.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 252.2,
+      "ImageableTop": 360.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "4X6FULL",
+      "DisplayName": "10 x 15 cm (4 x 6 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 432.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 279.6,
+      "ImageableTop": 423.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T4X6FULL",
+      "DisplayName": "10 x 15 cm (4 x 6 in) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 432.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 288.0,
+      "ImageableTop": 432.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "2L",
+      "DisplayName": "5 x 7 in / 127 x 178 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 360.0,
+      "HeightPoints": 504.4,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 351.6,
+      "ImageableTop": 496.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T2L",
+      "DisplayName": "5 x 7 in / 127 x 178 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 360.0,
+      "HeightPoints": 504.4,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 360.0,
+      "ImageableTop": 504.4,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Postcard",
+      "DisplayName": "Post Card 100 x 148 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 283.4,
+      "HeightPoints": 419.6,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 275.0,
+      "ImageableTop": 411.2,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TPostcard",
+      "DisplayName": "Post Card 100 x 148 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 283.4,
+      "HeightPoints": 419.6,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 283.4,
+      "ImageableTop": 419.6,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "8x10",
+      "DisplayName": "20 x 25 cm (8 x 10 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 576.0,
+      "HeightPoints": 720.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 567.6,
+      "ImageableTop": 711.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T8x10",
+      "DisplayName": "20 x 25 cm (8 x 10 in) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 576.0,
+      "HeightPoints": 720.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 576.0,
+      "ImageableTop": 720.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A4",
+      "DisplayName": "A4 210 x 297 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 595.2,
+      "HeightPoints": 841.8,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 586.8,
+      "ImageableTop": 833.4,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TA4",
+      "DisplayName": "A4 210 x 297 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 595.2,
+      "HeightPoints": 841.8,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 595.2,
+      "ImageableTop": 841.8,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Letter",
+      "DisplayName": "Letter 8 1/2 x 11 in",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 792.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 603.6,
+      "ImageableTop": 783.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TLetter",
+      "DisplayName": "Letter 8 1/2 x 11 in (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 792.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 612.0,
+      "ImageableTop": 792.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "USB",
+      "DisplayName": "US B 11 x 17 in",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 792.0,
+      "HeightPoints": 1224.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 783.6,
+      "ImageableTop": 1215.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TUSB",
+      "DisplayName": "US B 11 x 17 in (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 792.0,
+      "HeightPoints": 1224.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 792.0,
+      "ImageableTop": 1224.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A3",
+      "DisplayName": "A3 297 x 420 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 841.8,
+      "HeightPoints": 1190.6,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 833.4,
+      "ImageableTop": 1182.2,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TA3",
+      "DisplayName": "A3 297 x 420 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 841.8,
+      "HeightPoints": 1190.6,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 841.8,
+      "ImageableTop": 1190.6,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A3+",
+      "DisplayName": "A3+ 329 x 483 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 932.6,
+      "HeightPoints": 1369.2,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 924.2,
+      "ImageableTop": 1360.8,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "TA3+",
+      "DisplayName": "A3+ 329 x 483 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 932.6,
+      "HeightPoints": 1369.2,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 932.6,
+      "ImageableTop": 1369.2,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "10X12",
+      "DisplayName": "10 x 12 in / 254 x 305 mm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 720.0,
+      "HeightPoints": 864.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 711.6,
+      "ImageableTop": 855.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T10X12",
+      "DisplayName": "10 x 12 in / 254 x 305 mm (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 720.0,
+      "HeightPoints": 864.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 720.0,
+      "ImageableTop": 864.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "4X7",
+      "DisplayName": "16x9 wide size (102 x 181 mm)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 512.0,
+      "ImageableLeft": 8.4,
+      "ImageableBottom": 8.4,
+      "ImageableRight": 279.6,
+      "ImageableTop": 503.6,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "T4X7",
+      "DisplayName": "16x9 wide size (102 x 181 mm) (Borderless)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 288.0,
+      "HeightPoints": 512.0,
+      "ImageableLeft": 0.0,
+      "ImageableBottom": 0.0,
+      "ImageableRight": 288.0,
+      "ImageableTop": 512.0,
+      "Borderless": true,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A5",
+      "DisplayName": "A5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": [
+        148.0,
+        210.0
+      ],
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 419.52755905511816,
+      "HeightPoints": 595.2755905511812,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 410.52755905511816,
+      "ImageableTop": 586.2755905511812,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A6",
+      "DisplayName": "A6",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": [
+        105.0,
+        148.0
+      ],
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 297.6377952755906,
+      "HeightPoints": 419.52755905511816,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 288.6377952755906,
+      "ImageableTop": 410.52755905511816,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    }
+  ],
+  "Feeds": [
+    {
+      "Id": "Standard",
+      "DisplayName": "Standard feed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 1,
+      "PathNumber": 1,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": null,
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [],
+      "DeinitializationCommands": []
+    }
+  ],
+  "MediaAliases": {
+    "PMPHOTO_HIGH": "PMPHOTO_NORMAL",
+    "Photo_Paper": "PMPHOTO_NORMAL",
+    "Premium_Semigloss_Photo_Paper": "PMPHOTO_NORMAL",
+    "Premium_Luster_Photo_Paper": "PMPHOTO_NORMAL",
+    "ColorLife_Paper": "PMPHOTO_NORMAL",
+    "Transparencies": "Glossy_Film",
+    "Back_Light_Film": "Photo_Quality_Glossy_Paper",
+    "Matte_Paper_Heavyweight": "Matte_Paper",
+    "Inkjet_Paper": "Matte_Paper",
+    "Photo_Quality_Inkjet_Paper": "Matte_Paper",
+    "Archival_Matte_Paper": "Matte_Paper",
+    "Watercolor_Paper_Radiant_White": "Matte_Paper"
+  },
+  "NativeMediaPageOverrides": [],
+  "PpdMediaChoices": [
+    "PMPHOTO_NORMAL",
+    "PMPHOTO_HIGH",
+    "PLAIN_NORMAL"
+  ],
+  "PpdPageChoices": [
+    "L",
+    "TL",
+    "4X6FULL",
+    "T4X6FULL",
+    "2L",
+    "T2L",
+    "Postcard",
+    "TPostcard",
+    "8x10",
+    "T8x10",
+    "A4",
+    "TA4",
+    "Letter",
+    "TLetter",
+    "USB",
+    "TUSB",
+    "A3",
+    "TA3",
+    "A3+",
+    "TA3+",
+    "10X12",
+    "T10X12",
+    "4X7",
+    "T4X7"
+  ],
+  "Constraints": [
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "L"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "TL"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "4X6FULL"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "T4X6FULL"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "2L"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "T2L"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "8x10"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "T8x10"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "TA4"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "TLetter"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "USB"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "TUSB"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "TA3"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "A3+"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "TA3+"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "10X12"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "T10X12"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "4X7"
+    },
+    {
+      "FirstOption": "MediaType",
+      "FirstChoice": "PLAIN_NORMAL",
+      "SecondOption": "PageSize",
+      "SecondChoice": "T4X7"
+    }
+  ],
+  "LocalizedLabels": [
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "用紙サイズ"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Papierformaat"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Taille papier"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Papierformat"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Formato carta"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Formato"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "Tamaño papel"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "용지 크기"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "打印纸尺寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": null,
+      "Label": "紙張大小"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "L判 89 x 127 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "9 x 13 厘米 (3.5 x 5 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "L",
+      "Label": "3.5x5 in / 89 x 127 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "L判 89 x 127 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "9 x 13 厘米 (3.5 x 5 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TL",
+      "Label": "3.5x5 in / 89 x 127 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "KG サイズ 102 x 153 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 厘米 (4 x 6 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "KG サイズ 102 x 153 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 厘米 (4 x 6 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "2L判 127 x 178 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "13 x 18 厘米 (5 x 7 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "2L",
+      "Label": "5 x 7 in / 127 x 178 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "2L判 127 x 178 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "13 x 18 厘米 (5 x 7 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T2L",
+      "Label": "5 x 7 in / 127 x 178 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "ハガキ 100 x 148 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "100 x 148 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "Postcard",
+      "Label": "Post Card 100 x 148 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "ハガキ 100 x 148 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TPostcard",
+      "Label": "Post Card 100 x 148 mm (無邊)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "8 x 10 in"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "8 x 10 英寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "8 x 10 in (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "8 x 10 英寸 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 in) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Lettre US 8½ x 11 p."
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 8½ x 11 Zoll"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 216 x 279 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 8½ x 11 pol"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Carta 8½ x 11 pulg"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "信纸 8 1/2 x 11 英寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Lettre US 8½ x 11 p. (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 8½ x 11 Zoll (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 216 x 279 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 8½ x 11 pol (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Carta 8½ x 11 pulg (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "信纸 8 1/2 x 11 英寸 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 in"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "US B 17 x 11 in"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "Ledger US 17 x 11 p"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "Ledger 17 x 11 Zoll"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "Mastro 432 x 279 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "Ledger 17 x 11 pol"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "Doble carta 17 x 11 pulg"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 in"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 英寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 in"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 in (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "US B 17 x 11 in (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "Ledger US 17 x 11 p (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "Ledger 17 x 11 Zoll (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "Mastro 432 x 279 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "Ledger 17 x 11 pol (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "Doble carta 17 x 11 pulg (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 in (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 英寸 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 in (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3 ノビ 329 x 483 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3 ノビ 329 x 483 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "四切 254 x 305 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 毫米 (10 x 12 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "四切 254 x 305 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 毫米 (10 x 12 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 in) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "ハイビジョンサイズ 102 x 181 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 宽尺寸 (102x181 毫米)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "ハイビジョンサイズ 102 x 181 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 宽尺寸 (102x181 毫米) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageSize",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "用紙サイズ"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Papierformaat"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Taille papier"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Papierformat"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Formato carta"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Formato"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "Tamaño papel"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "용지 크기"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "打印纸尺寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": null,
+      "Label": "紙張大小"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "L判 89 x 127 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 cm (3.5 x 5 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "9 x 13 厘米 (3.5 x 5 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "L",
+      "Label": "3.5x5 in / 89 x 127 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "L判 89 x 127 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 cm (3.5 x 5 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "9 x 13 厘米 (3.5 x 5 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TL",
+      "Label": "3.5x5 in / 89 x 127 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "KG サイズ 102 x 153 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 厘米 (4 x 6 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "KG サイズ 102 x 153 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pol.) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 厘米 (4 x 6 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T4X6FULL",
+      "Label": "10 x 15 cm (4 x 6 in) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "2L判 127 x 178 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 cm (5 x 7 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "13 x 18 厘米 (5 x 7 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "2L",
+      "Label": "5 x 7 in / 127 x 178 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "2L判 127 x 178 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 cm (5 x 7 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "13 x 18 厘米 (5 x 7 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T2L",
+      "Label": "5 x 7 in / 127 x 178 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "ハガキ 100 x 148 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "100 x 148 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "Postcard",
+      "Label": "Post Card 100 x 148 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "ハガキ 100 x 148 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "100 x 148 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TPostcard",
+      "Label": "Post Card 100 x 148 mm (無邊)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "8 x 10 in"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "8 x 10 英寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "8x10",
+      "Label": "20 x 25 cm (8 x 10 in)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "8 x 10 in (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "8 x 10 英寸 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T8x10",
+      "Label": "20 x 25 cm (8 x 10 in) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 297 x 210 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "A4",
+      "Label": "A4 210 x 297 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 297 x 210 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TA4",
+      "Label": "A4 210 x 297 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Lettre US 8½ x 11 p."
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 8½ x 11 Zoll"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 216 x 279 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 8½ x 11 pol"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Carta 8½ x 11 pulg"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "信纸 8 1/2 x 11 英寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "Letter",
+      "Label": "Letter 8 1/2 x 11 in"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Lettre US 8½ x 11 p. (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 8½ x 11 Zoll (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 216 x 279 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 8½ x 11 pol (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Carta 8½ x 11 pulg (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "信纸 8 1/2 x 11 英寸 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TLetter",
+      "Label": "Letter 8 1/2 x 11 in (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 in"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "US B 17 x 11 in"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "Ledger US 17 x 11 p"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "Ledger 17 x 11 Zoll"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "Mastro 432 x 279 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "Ledger 17 x 11 pol"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "Doble carta 17 x 11 pulg"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 in"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 英寸"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "USB",
+      "Label": "US B 11 x 17 in"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 in (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "US B 17 x 11 in (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "Ledger US 17 x 11 p (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "Ledger 17 x 11 Zoll (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "Mastro 432 x 279 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "Ledger 17 x 11 pol (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "Doble carta 17 x 11 pulg (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 in (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 英寸 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TUSB",
+      "Label": "US B 11 x 17 in (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "A3",
+      "Label": "A3 297 x 420 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TA3",
+      "Label": "A3 297 x 420 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3 ノビ 329 x 483 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 毫米"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "A3+",
+      "Label": "A3+ 329 x 483 mm"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3 ノビ 329 x 483 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 毫米 (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "TA3+",
+      "Label": "A3+ 329 x 483 mm (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "四切 254 x 305 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 in)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 p.)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 Zoll)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 pol.)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 pol)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 pulg)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 in)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 毫米 (10 x 12 英寸)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "10X12",
+      "Label": "254 x 305 mm (10 x 12 in)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "四切 254 x 305 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 in) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 p.) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 Zoll) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 pol.) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 pol) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 pulg) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 in) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 毫米 (10 x 12 英寸) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T10X12",
+      "Label": "254 x 305 mm (10 x 12 in) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "ハイビジョンサイズ 102 x 181 mm"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 宽尺寸 (102x181 毫米)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "4X7",
+      "Label": "16x9 wide size (102 x 181 mm)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "ハイビジョンサイズ 102 x 181 mm (フチなし)"
+    },
+    {
+      "Locale": "nl",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Randloos)"
+    },
+    {
+      "Locale": "fr",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Sans marges)"
+    },
+    {
+      "Locale": "de",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Randlos)"
+    },
+    {
+      "Locale": "it",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Senza margini)"
+    },
+    {
+      "Locale": "pt",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Sem margens)"
+    },
+    {
+      "Locale": "es",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (Sin márgenes)"
+    },
+    {
+      "Locale": "ko",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (여백 없음)"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 宽尺寸 (102x181 毫米) (无边距)"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "PageRegion",
+      "Choice": "T4X7",
+      "Label": "16x9 wide size (102 x 181 mm) (無邊)"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "品質"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Kwaliteit"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualité"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualität"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualità"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Qualidade"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "Calidad"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "품질"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "质量"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": null,
+      "Label": "品質"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Premium Glossy Photo Paper - Standaard"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Papier Photo Glacé Premium - Standard"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Premium Glossy Photo Paper - Standard"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Carta Fotografica Lucida Premium - Standard"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Papel Fotográfico Brilhante Premium - Normal"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Premium Glossy Photo Paper - Estándar"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "프리미엄 광택 사진 용지 - 표준"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_NORMAL",
+      "Label": "Premium Glossy Photo Paper - 標準"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Premium Glossy Photo Paper - Beste"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Papier Photo Glacé Premium - supérieure"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Premium Glossy Photo Paper - Optimales"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Carta Fotografica Lucida Premium - migliore"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Papel Fotográfico Brilhante Premium - Superior"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Premium Glossy Photo Paper - Superior"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "프리미엄 광택 사진 용지 - 고급"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PMPHOTO_HIGH",
+      "Label": "Premium Glossy Photo Paper - 最高品質"
+    },
+    {
+      "Locale": "ja",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "普通紙 - 標準"
+    },
+    {
+      "Locale": "nl",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Gewoon papier - Standaard"
+    },
+    {
+      "Locale": "fr",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Papier ordinaire - Standard"
+    },
+    {
+      "Locale": "de",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Normalpapier - Standard"
+    },
+    {
+      "Locale": "it",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "carte comuni - Standard"
+    },
+    {
+      "Locale": "pt",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Papel Normal - Normal"
+    },
+    {
+      "Locale": "es",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Papel Normal - Estándar"
+    },
+    {
+      "Locale": "ko",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "일반 용지 - 표준"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "普通纸 - 标准"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "MediaType",
+      "Choice": "PLAIN_NORMAL",
+      "Label": "Plain Paper - 標準"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "カラー"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Kleur"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Couleur"
+    },
+    {
+      "Locale": "de",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Farbe"
+    },
+    {
+      "Locale": "it",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Colore"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Cor"
+    },
+    {
+      "Locale": "es",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "Color"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "컬러"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "彩色"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Ink",
+      "Choice": null,
+      "Label": "彩色"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "カラー"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Kleur"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Couleur"
+    },
+    {
+      "Locale": "de",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Farbe"
+    },
+    {
+      "Locale": "it",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Colore"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Cor"
+    },
+    {
+      "Locale": "es",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "Color"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "컬러"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "彩色"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Ink",
+      "Choice": "COLOR",
+      "Label": "彩色"
+    },
+    {
+      "Locale": "ja",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "モノクロ"
+    },
+    {
+      "Locale": "nl",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Monochroom"
+    },
+    {
+      "Locale": "fr",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Monochrome"
+    },
+    {
+      "Locale": "de",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Monochrom"
+    },
+    {
+      "Locale": "it",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Monocromatico"
+    },
+    {
+      "Locale": "pt",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Monocromático"
+    },
+    {
+      "Locale": "es",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "Monocromo"
+    },
+    {
+      "Locale": "ko",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "흑백"
+    },
+    {
+      "Locale": "zh_CN",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "黑白"
+    },
+    {
+      "Locale": "zh_TW",
+      "Option": "Ink",
+      "Choice": "MONO",
+      "Label": "黑白"
+    }
+  ],
+  "DefaultPage": "A4",
+  "DefaultMedia": "PLAIN_NORMAL",
+  "DefaultFeed": null
+}

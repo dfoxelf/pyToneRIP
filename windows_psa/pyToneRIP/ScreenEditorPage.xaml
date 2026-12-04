@@ -1,0 +1,76 @@
+<Page x:Class="pyToneRIP.ScreenEditorPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:canvas="using:Microsoft.Graphics.Canvas.UI.Xaml" Background="{ThemeResource PageBackgroundBrush}">
+  <Page.Resources>
+    <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="{ThemeResource CardBackgroundBrush}"/><Setter Property="BorderBrush" Value="{ThemeResource SectionBorderBrush}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="14"/></Style>
+    <Style x:Key="Caption" TargetType="TextBlock"><Setter Property="Foreground" Value="{ThemeResource SecondaryTextBrush}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="0,8,0,4"/></Style>
+  </Page.Resources>
+  <Grid Padding="18" RowSpacing="12">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock x:Name="TitleText" Text="" FontSize="26" FontWeight="SemiBold"/><TextBlock x:Name="PrinterText" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap"/></StackPanel>
+      <CommandBar Grid.Column="1" Background="Transparent" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
+        <AppBarButton x:Name="OpenButton" Icon="OpenFile" Label="" Click="OpenPreset"/>
+        <AppBarButton x:Name="SaveButton" Icon="Save" Label="" Click="SavePreset"/>
+        <AppBarButton x:Name="CopyButton" Icon="Copy" Label="" Click="DuplicatePreset"/>
+        <AppBarButton x:Name="ExportButton" Icon="Share" Label="" Click="ExportPreset"/>
+      </CommandBar>
+    </Grid>
+    <Grid Grid.Row="1" ColumnSpacing="14"><Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Card}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Spacing="6">
+        <TextBlock x:Name="PresetLabel" Style="{StaticResource Caption}" Text=""/><ComboBox x:Name="SavedBox" HorizontalAlignment="Stretch" SelectionChanged="SavedChanged" DisplayMemberPath="Name"/>
+        <TextBox x:Name="NameBox" Header="" Text=""/>
+        <ComboBox x:Name="ModeBox" Header="" HorizontalAlignment="Stretch" DisplayMemberPath="DisplayName" SelectionChanged="ModeChanged"/>
+        <ComboBox x:Name="AlgorithmBox" Header="" HorizontalAlignment="Stretch" SelectionChanged="AlgorithmChanged"/>
+        <Grid x:Name="LpiInputHost"><TextBox x:Name="LpiBox" Header="LPI" Text="150"/></Grid>
+        <TextBlock x:Name="RotationText" Text="" Style="{StaticResource Caption}"/>
+        <Grid ColumnSpacing="8"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="86"/></Grid.ColumnDefinitions>
+          <Slider x:Name="RotationSlider" Minimum="0" Maximum="360" Value="45" StepFrequency="0.01" SmallChange="0.1" LargeChange="1" ValueChanged="RotationChanged" KeyDown="RotationPrecisionKey" KeyUp="RotationPrecisionKey" PointerWheelChanged="RotationWheel"/>
+          <TextBox x:Name="RotationValueBox" Grid.Column="1" Text="45" LostFocus="RotationValueCommitted" KeyDown="RotationValueKeyDown" VerticalAlignment="Center"/>
+        </Grid>
+        <Grid Height="292"><canvas:CanvasControl x:Name="Wheel" Height="292" Draw="DrawWheel" PointerPressed="WheelPressed" PointerMoved="WheelMoved" PointerReleased="WheelReleased" PointerCanceled="WheelReleased" PointerCaptureLost="WheelReleased"/>
+          <Button x:Name="PlaybackButton" Width="44" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,98,0,0" Click="TogglePlayback"><SymbolIcon x:Name="PlaybackIcon" Symbol="Play"/></Button>
+        </Grid>
+        <TextBlock x:Name="WheelHelp" Style="{StaticResource Caption}"/>
+        <StackPanel x:Name="ChannelsPanel" Spacing="8"/>
+        <Button x:Name="AdvancedButton" Content="" Click="ToggleAdvanced" HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+        <StackPanel x:Name="AdvancedPanel" Visibility="Collapsed" Spacing="6"/>
+      </StackPanel></ScrollViewer></Border>
+      <Grid Grid.Column="1" RowSpacing="10"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Style="{StaticResource Card}"><StackPanel Spacing="8">
+          <Grid ColumnSpacing="10"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Bottom">
+              <ComboBox x:Name="InputBox" Header="" MinWidth="125" SelectionChanged="InputChanged" VerticalAlignment="Bottom"/>
+              <Button x:Name="PhotoButton" Content="" Click="LoadPhoto" IsEnabled="False" VerticalAlignment="Bottom"/>
+            </StackPanel>
+            <CheckBox x:Name="UseQuadBox" Grid.Column="1" Content="" Checked="InputChecked" Unchecked="InputChecked" VerticalAlignment="Bottom"/>
+            <Button x:Name="QuadButton" Grid.Column="2" Content="" Click="LoadQuad" VerticalAlignment="Bottom"/>
+          </Grid>
+          <CheckBox x:Name="MonochromeBox" Content="" Checked="MonochromeChanged" Unchecked="MonochromeChanged"/>
+          <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <TextBox x:Name="RegionBox" Header="" Text="24" LostFocus="ViewLostFocus"/>
+            <TextBox x:Name="PhotoWidthBox" Grid.Column="1" Header="" Text="100" LostFocus="InputLostFocus"/>
+            <ComboBox x:Name="PointViewBox" Grid.Column="2" Header="" SelectionChanged="PointViewChanged"/>
+          </Grid>
+        </StackPanel></Border>
+        <Grid Grid.Row="1" ColumnSpacing="10"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}"><Grid RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+            <TextBlock x:Name="MicroTitle" Text="" FontSize="18" FontWeight="SemiBold"/>
+            <canvas:CanvasControl x:Name="Micro" Grid.Row="1" Draw="DrawMicro" PointerWheelChanged="MicroWheel" PointerPressed="ViewPressed" PointerMoved="ViewMoved" PointerReleased="ViewReleased" PointerCanceled="ViewReleased" SizeChanged="ViewSizeChanged"/>
+          </Grid></Border>
+          <Border Grid.Column="1" Style="{StaticResource Card}"><Grid RowSpacing="8"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+            <TextBlock x:Name="MacroTitle" Text="" FontSize="18" FontWeight="SemiBold"/>
+            <canvas:CanvasControl x:Name="Macro" Grid.Row="1" Draw="DrawMacro" PointerWheelChanged="MacroWheel" PointerPressed="ViewPressed" PointerMoved="ViewMoved" PointerReleased="ViewReleased" PointerCanceled="ViewReleased" SizeChanged="ViewSizeChanged"/>
+          </Grid></Border>
+        </Grid>
+        <Border Grid.Row="2" Style="{StaticResource Card}"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="100"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Image x:Name="PhotoImage" MaxHeight="90" Stretch="Uniform"/>
+          <StackPanel Grid.Column="1"><TextBlock x:Name="ToneText"/><Slider x:Name="ToneSlider" Minimum="0" Maximum="100" Value="12.5" StepFrequency="0.1" ValueChanged="ToneChanged"/><TextBlock x:Name="DetailsText" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}"/></StackPanel>
+        </Grid></Border>
+        <TextBlock x:Name="ViewHelp" Grid.Row="3" TextWrapping="Wrap" Foreground="{ThemeResource SecondaryTextBrush}" FontSize="12"/>
+      </Grid>
+    </Grid>
+    <Grid Grid.Row="2" ColumnSpacing="16"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" Spacing="10"><ProgressRing x:Name="BusyRing" Width="22" Height="22"/><TextBlock x:Name="StatusText" TextWrapping="Wrap" VerticalAlignment="Center"/></StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10"><Button x:Name="CloseButton" Content="" Click="CloseClicked"/><Button x:Name="ApplyButton" Click="ApplyClicked" Background="{ThemeResource AccentBrush}" Foreground="White"><StackPanel Orientation="Horizontal" Spacing="8"><SymbolIcon Symbol="Print"/><TextBlock x:Name="ApplyButtonText" VerticalAlignment="Center"/></StackPanel></Button></StackPanel>
+    </Grid>
+  </Grid>
+</Page>

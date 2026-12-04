@@ -1,0 +1,729 @@
+{
+  "Schema": "pytone-rip.managed-catalog",
+  "Version": 1,
+  "Models": [
+    {
+      "Id": "XP750",
+      "Resource": "model.XP750.json"
+    },
+    {
+      "Id": "XP760",
+      "Resource": "model.XP760.json"
+    },
+    {
+      "Id": "XP960",
+      "Resource": "model.XP960.json"
+    },
+    {
+      "Id": "Stylus_Color_1160",
+      "Resource": "model.Stylus_Color_1160.json"
+    },
+    {
+      "Id": "Stylus_Photo_1200",
+      "Resource": "model.Stylus_Photo_1200.json"
+    },
+    {
+      "Id": "Stylus_Photo_1270",
+      "Resource": "model.Stylus_Photo_1270.json"
+    },
+    {
+      "Id": "Stylus_Photo_1280",
+      "Resource": "model.Stylus_Photo_1280.json"
+    },
+    {
+      "Id": "Stylus_Photo_1290",
+      "Resource": "model.Stylus_Photo_1290.json"
+    },
+    {
+      "Id": "Stylus_Photo_1400",
+      "Resource": "model.Stylus_Photo_1400.json"
+    },
+    {
+      "Id": "Stylus_Photo_2000P",
+      "Resource": "model.Stylus_Photo_2000P.json"
+    },
+    {
+      "Id": "Stylus_Photo_2100",
+      "Resource": "model.Stylus_Photo_2100.json"
+    },
+    {
+      "Id": "Stylus_Photo_2200",
+      "Resource": "model.Stylus_Photo_2200.json"
+    },
+    {
+      "Id": "Stylus_Color_3000",
+      "Resource": "model.Stylus_Color_3000.json"
+    },
+    {
+      "Id": "Stylus_Pro_3800",
+      "Resource": "model.Stylus_Pro_3800.json"
+    },
+    {
+      "Id": "Stylus_Pro_3880",
+      "Resource": "model.Stylus_Pro_3880.json"
+    },
+    {
+      "Id": "Stylus_Pro_4000",
+      "Resource": "model.Stylus_Pro_4000.json"
+    },
+    {
+      "Id": "Stylus_Pro_4800",
+      "Resource": "model.Stylus_Pro_4800.json"
+    },
+    {
+      "Id": "Stylus_Pro_4880",
+      "Resource": "model.Stylus_Pro_4880.json"
+    },
+    {
+      "Id": "Stylus_Pro_4900",
+      "Resource": "model.Stylus_Pro_4900.json"
+    },
+    {
+      "Id": "Stylus_Pro_7600",
+      "Resource": "model.Stylus_Pro_7600.json"
+    },
+    {
+      "Id": "Stylus_Pro_7800",
+      "Resource": "model.Stylus_Pro_7800.json"
+    },
+    {
+      "Id": "Stylus_Pro_7880",
+      "Resource": "model.Stylus_Pro_7880.json"
+    },
+    {
+      "Id": "Stylus_Pro_7890",
+      "Resource": "model.Stylus_Pro_7890.json"
+    },
+    {
+      "Id": "Stylus_Pro_7900",
+      "Resource": "model.Stylus_Pro_7900.json"
+    },
+    {
+      "Id": "Stylus_Color_860",
+      "Resource": "model.Stylus_Color_860.json"
+    },
+    {
+      "Id": "Stylus_Photo_870",
+      "Resource": "model.Stylus_Photo_870.json"
+    },
+    {
+      "Id": "Stylus_Photo_890",
+      "Resource": "model.Stylus_Photo_890.json"
+    },
+    {
+      "Id": "Stylus_Pro_9600",
+      "Resource": "model.Stylus_Pro_9600.json"
+    },
+    {
+      "Id": "Stylus_Color_980",
+      "Resource": "model.Stylus_Color_980.json"
+    },
+    {
+      "Id": "Stylus_Pro_9800",
+      "Resource": "model.Stylus_Pro_9800.json"
+    },
+    {
+      "Id": "Stylus_Pro_9880",
+      "Resource": "model.Stylus_Pro_9880.json"
+    },
+    {
+      "Id": "Stylus_Pro_9890",
+      "Resource": "model.Stylus_Pro_9890.json"
+    },
+    {
+      "Id": "Stylus_Pro_9900",
+      "Resource": "model.Stylus_Pro_9900.json"
+    },
+    {
+      "Id": "Stylus_Photo_1500W",
+      "Resource": "model.Stylus_Photo_1500W.json"
+    },
+    {
+      "Id": "Stylus_Photo_EX",
+      "Resource": "model.Stylus_Photo_EX.json"
+    },
+    {
+      "Id": "SureColor_P10000",
+      "Resource": "model.SureColor_P10000.json"
+    },
+    {
+      "Id": "SureColor_P20000",
+      "Resource": "model.SureColor_P20000.json"
+    },
+    {
+      "Id": "Stylus_Photo_P50",
+      "Resource": "model.Stylus_Photo_P50.json"
+    },
+    {
+      "Id": "SC_P5000_Series",
+      "Resource": "model.SC_P5000_Series.json"
+    },
+    {
+      "Id": "SureColor_P5000_Commercial_Edition",
+      "Resource": "model.SureColor_P5000_Commercial_Edition.json"
+    },
+    {
+      "Id": "SureColor_P5000_Standard_Edition",
+      "Resource": "model.SureColor_P5000_Standard_Edition.json"
+    },
+    {
+      "Id": "SureColor_P6000",
+      "Resource": "model.SureColor_P6000.json"
+    },
+    {
+      "Id": "SureColor_P7000",
+      "Resource": "model.SureColor_P7000.json"
+    },
+    {
+      "Id": "SureColor_P7000_Commercial_Edition",
+      "Resource": "model.SureColor_P7000_Commercial_Edition.json"
+    },
+    {
+      "Id": "SureColor_P8000",
+      "Resource": "model.SureColor_P8000.json"
+    },
+    {
+      "Id": "SureColor_P9000",
+      "Resource": "model.SureColor_P9000.json"
+    },
+    {
+      "Id": "SureColor_P9000_Commercial_Edition",
+      "Resource": "model.SureColor_P9000_Commercial_Edition.json"
+    },
+    {
+      "Id": "Stylus_Photo_R1800",
+      "Resource": "model.Stylus_Photo_R1800.json"
+    },
+    {
+      "Id": "Stylus_Photo_R1900",
+      "Resource": "model.Stylus_Photo_R1900.json"
+    },
+    {
+      "Id": "Stylus_Photo_R200",
+      "Resource": "model.Stylus_Photo_R200.json"
+    },
+    {
+      "Id": "Stylus_Photo_R2000",
+      "Resource": "model.Stylus_Photo_R2000.json"
+    },
+    {
+      "Id": "Stylus_Photo_R2400",
+      "Resource": "model.Stylus_Photo_R2400.json"
+    },
+    {
+      "Id": "Stylus_Photo_R260",
+      "Resource": "model.Stylus_Photo_R260.json"
+    },
+    {
+      "Id": "Stylus_Photo_R280",
+      "Resource": "model.Stylus_Photo_R280.json"
+    },
+    {
+      "Id": "Stylus_Photo_R2880",
+      "Resource": "model.Stylus_Photo_R2880.json"
+    },
+    {
+      "Id": "Stylus_Photo_R300",
+      "Resource": "model.Stylus_Photo_R300.json"
+    },
+    {
+      "Id": "Stylus_Photo_R3000",
+      "Resource": "model.Stylus_Photo_R3000.json"
+    },
+    {
+      "Id": "Stylus_Photo_R380",
+      "Resource": "model.Stylus_Photo_R380.json"
+    },
+    {
+      "Id": "Stylus_Photo_R800",
+      "Resource": "model.Stylus_Photo_R800.json"
+    },
+    {
+      "Id": "Stylus_Photo_T50",
+      "Resource": "model.Stylus_Photo_T50.json"
+    },
+    {
+      "Id": "Stylus_Photo_T60",
+      "Resource": "model.Stylus_Photo_T60.json"
+    },
+    {
+      "Id": "L11050",
+      "Resource": "model.L11050.json"
+    },
+    {
+      "Id": "L11160",
+      "Resource": "model.L11160.json"
+    },
+    {
+      "Id": "L14150",
+      "Resource": "model.L14150.json"
+    },
+    {
+      "Id": "L15150",
+      "Resource": "model.L15150.json"
+    },
+    {
+      "Id": "L15160",
+      "Resource": "model.L15160.json"
+    },
+    {
+      "Id": "L18050",
+      "Resource": "model.L18050.json"
+    },
+    {
+      "Id": "L3110",
+      "Resource": "model.L3110.json"
+    },
+    {
+      "Id": "L7180",
+      "Resource": "model.L7180.json"
+    },
+    {
+      "Id": "L8050",
+      "Resource": "model.L8050.json"
+    },
+    {
+      "Id": "L8160",
+      "Resource": "model.L8160.json"
+    },
+    {
+      "Id": "L8180",
+      "Resource": "model.L8180.json"
+    },
+    {
+      "Id": "SureColorF100",
+      "Resource": "model.SureColorF100.json"
+    },
+    {
+      "Id": "SureColorF500",
+      "Resource": "model.SureColorF500.json"
+    },
+    {
+      "Id": "SureColorP400",
+      "Resource": "model.SureColorP400.json"
+    },
+    {
+      "Id": "SureColorP600",
+      "Resource": "model.SureColorP600.json"
+    },
+    {
+      "Id": "SureColorP700RIP",
+      "Resource": "model.SureColorP700RIP.json"
+    },
+    {
+      "Id": "SureColorP800",
+      "Resource": "model.SureColorP800.json"
+    },
+    {
+      "Id": "SureColorP900RIP",
+      "Resource": "model.SureColorP900RIP.json"
+    },
+    {
+      "Id": "SureColorT3100",
+      "Resource": "model.SureColorT3100.json"
+    },
+    {
+      "Id": "SureColorT3100X",
+      "Resource": "model.SureColorT3100X.json"
+    },
+    {
+      "Id": "SureColorT3200",
+      "Resource": "model.SureColorT3200.json"
+    },
+    {
+      "Id": "SureColorT5100",
+      "Resource": "model.SureColorT5100.json"
+    },
+    {
+      "Id": "SureColorT5200",
+      "Resource": "model.SureColorT5200.json"
+    },
+    {
+      "Id": "SureColorT5400",
+      "Resource": "model.SureColorT5400.json"
+    },
+    {
+      "Id": "SureColorT7000",
+      "Resource": "model.SureColorT7000.json"
+    },
+    {
+      "Id": "SureColorT7200",
+      "Resource": "model.SureColorT7200.json"
+    },
+    {
+      "Id": "XP15000series",
+      "Resource": "model.XP15000series.json"
+    },
+    {
+      "Id": "XP55",
+      "Resource": "model.XP55.json"
+    },
+    {
+      "Id": "XP950series",
+      "Resource": "model.XP950series.json"
+    },
+    {
+      "Id": "XP970series",
+      "Resource": "model.XP970series.json"
+    },
+    {
+      "Id": "XP980series",
+      "Resource": "model.XP980series.json"
+    },
+    {
+      "Id": "XP240series",
+      "Resource": "model.XP240series.json"
+    },
+    {
+      "Id": "XP245",
+      "Resource": "model.XP245.json"
+    },
+    {
+      "Id": "XP340series",
+      "Resource": "model.XP340series.json"
+    },
+    {
+      "Id": "Expression_Home_XP_344",
+      "Resource": "model.Expression_Home_XP_344.json"
+    },
+    {
+      "Id": "XP440series",
+      "Resource": "model.XP440series.json"
+    },
+    {
+      "Id": "Expression_Home_XP_442",
+      "Resource": "model.Expression_Home_XP_442.json"
+    },
+    {
+      "Id": "Expression_Photo_XP_8500",
+      "Resource": "model.Expression_Photo_XP_8500.json"
+    },
+    {
+      "Id": "Expression_Photo_XP_860",
+      "Resource": "model.Expression_Photo_XP_860.json"
+    },
+    {
+      "Id": "XP200series",
+      "Resource": "model.XP200series.json"
+    },
+    {
+      "Id": "XP2100series",
+      "Resource": "model.XP2100series.json"
+    },
+    {
+      "Id": "XP2200series",
+      "Resource": "model.XP2200series.json"
+    },
+    {
+      "Id": "XP220series",
+      "Resource": "model.XP220series.json"
+    },
+    {
+      "Id": "XP300series",
+      "Resource": "model.XP300series.json"
+    },
+    {
+      "Id": "XP3100series",
+      "Resource": "model.XP3100series.json"
+    },
+    {
+      "Id": "XP310series",
+      "Resource": "model.XP310series.json"
+    },
+    {
+      "Id": "XP3200series",
+      "Resource": "model.XP3200series.json"
+    },
+    {
+      "Id": "XP320series",
+      "Resource": "model.XP320series.json"
+    },
+    {
+      "Id": "XP330series",
+      "Resource": "model.XP330series.json"
+    },
+    {
+      "Id": "XP400series",
+      "Resource": "model.XP400series.json"
+    },
+    {
+      "Id": "XP4100series",
+      "Resource": "model.XP4100series.json"
+    },
+    {
+      "Id": "XP410series",
+      "Resource": "model.XP410series.json"
+    },
+    {
+      "Id": "XP4200series",
+      "Resource": "model.XP4200series.json"
+    },
+    {
+      "Id": "XP420series",
+      "Resource": "model.XP420series.json"
+    },
+    {
+      "Id": "XP430series",
+      "Resource": "model.XP430series.json"
+    },
+    {
+      "Id": "XP5100series",
+      "Resource": "model.XP5100series.json"
+    },
+    {
+      "Id": "XP510series",
+      "Resource": "model.XP510series.json"
+    },
+    {
+      "Id": "XP5200series",
+      "Resource": "model.XP5200series.json"
+    },
+    {
+      "Id": "XP520series",
+      "Resource": "model.XP520series.json"
+    },
+    {
+      "Id": "XP530series",
+      "Resource": "model.XP530series.json"
+    },
+    {
+      "Id": "XP540series",
+      "Resource": "model.XP540series.json"
+    },
+    {
+      "Id": "XP600series",
+      "Resource": "model.XP600series.json"
+    },
+    {
+      "Id": "XP610series",
+      "Resource": "model.XP610series.json"
+    },
+    {
+      "Id": "XP620series",
+      "Resource": "model.XP620series.json"
+    },
+    {
+      "Id": "XP630series",
+      "Resource": "model.XP630series.json"
+    },
+    {
+      "Id": "XP640series",
+      "Resource": "model.XP640series.json"
+    },
+    {
+      "Id": "XP700series",
+      "Resource": "model.XP700series.json"
+    },
+    {
+      "Id": "XP7100series",
+      "Resource": "model.XP7100series.json"
+    },
+    {
+      "Id": "XP710series",
+      "Resource": "model.XP710series.json"
+    },
+    {
+      "Id": "XP720series",
+      "Resource": "model.XP720series.json"
+    },
+    {
+      "Id": "XP800series",
+      "Resource": "model.XP800series.json"
+    },
+    {
+      "Id": "XP810series",
+      "Resource": "model.XP810series.json"
+    },
+    {
+      "Id": "XP820series",
+      "Resource": "model.XP820series.json"
+    },
+    {
+      "Id": "XP830series",
+      "Resource": "model.XP830series.json"
+    },
+    {
+      "Id": "XP900series",
+      "Resource": "model.XP900series.json"
+    },
+    {
+      "Id": "EcoTank_ET2550",
+      "Resource": "model.EcoTank_ET2550.json"
+    },
+    {
+      "Id": "EcoTank_ET2600",
+      "Resource": "model.EcoTank_ET2600.json"
+    },
+    {
+      "Id": "EcoTank_ET2650",
+      "Resource": "model.EcoTank_ET2650.json"
+    },
+    {
+      "Id": "EcoTank_ET2700",
+      "Resource": "model.EcoTank_ET2700.json"
+    },
+    {
+      "Id": "EcoTank_ET2750",
+      "Resource": "model.EcoTank_ET2750.json"
+    },
+    {
+      "Id": "EcoTank_ET14000",
+      "Resource": "model.EcoTank_ET14000.json"
+    },
+    {
+      "Id": "EcoTank_ET14100",
+      "Resource": "model.EcoTank_ET14100.json"
+    },
+    {
+      "Id": "EcoTank_ET15000",
+      "Resource": "model.EcoTank_ET15000.json"
+    },
+    {
+      "Id": "EcoTank_ET16150",
+      "Resource": "model.EcoTank_ET16150.json"
+    },
+    {
+      "Id": "EcoTank_ET16500_HQ",
+      "Resource": "model.EcoTank_ET16500_HQ.json"
+    },
+    {
+      "Id": "EcoTank_ET16600",
+      "Resource": "model.EcoTank_ET16600.json"
+    },
+    {
+      "Id": "EcoTank_ET16650",
+      "Resource": "model.EcoTank_ET16650.json"
+    },
+    {
+      "Id": "EcoTank_ET16680",
+      "Resource": "model.EcoTank_ET16680.json"
+    },
+    {
+      "Id": "EcoTank_ET1810",
+      "Resource": "model.EcoTank_ET1810.json"
+    },
+    {
+      "Id": "EcoTank_ET18100",
+      "Resource": "model.EcoTank_ET18100.json"
+    },
+    {
+      "Id": "EcoTank_ET2500",
+      "Resource": "model.EcoTank_ET2500.json"
+    },
+    {
+      "Id": "EcoTank_ET2710",
+      "Resource": "model.EcoTank_ET2710.json"
+    },
+    {
+      "Id": "EcoTank_ET2720",
+      "Resource": "model.EcoTank_ET2720.json"
+    },
+    {
+      "Id": "EcoTank_ET2810",
+      "Resource": "model.EcoTank_ET2810.json"
+    },
+    {
+      "Id": "EcoTank_ET2820",
+      "Resource": "model.EcoTank_ET2820.json"
+    },
+    {
+      "Id": "EcoTank_ET2830",
+      "Resource": "model.EcoTank_ET2830.json"
+    },
+    {
+      "Id": "EcoTank_ET2840",
+      "Resource": "model.EcoTank_ET2840.json"
+    },
+    {
+      "Id": "EcoTank_ET2850",
+      "Resource": "model.EcoTank_ET2850.json"
+    },
+    {
+      "Id": "EcoTank_ET2860",
+      "Resource": "model.EcoTank_ET2860.json"
+    },
+    {
+      "Id": "EcoTank_ET2870",
+      "Resource": "model.EcoTank_ET2870.json"
+    },
+    {
+      "Id": "EcoTank_ET3700",
+      "Resource": "model.EcoTank_ET3700.json"
+    },
+    {
+      "Id": "EcoTank_ET3750",
+      "Resource": "model.EcoTank_ET3750.json"
+    },
+    {
+      "Id": "EcoTank_ET3850",
+      "Resource": "model.EcoTank_ET3850.json"
+    },
+    {
+      "Id": "EcoTank_ET4500",
+      "Resource": "model.EcoTank_ET4500.json"
+    },
+    {
+      "Id": "EcoTank_ET4700",
+      "Resource": "model.EcoTank_ET4700.json"
+    },
+    {
+      "Id": "EcoTank_ET4750",
+      "Resource": "model.EcoTank_ET4750.json"
+    },
+    {
+      "Id": "EcoTank_ET4800",
+      "Resource": "model.EcoTank_ET4800.json"
+    },
+    {
+      "Id": "EcoTank_ET4810",
+      "Resource": "model.EcoTank_ET4810.json"
+    },
+    {
+      "Id": "EcoTank_ET4850",
+      "Resource": "model.EcoTank_ET4850.json"
+    },
+    {
+      "Id": "EcoTank_ET5150",
+      "Resource": "model.EcoTank_ET5150.json"
+    },
+    {
+      "Id": "EcoTank_ET5170",
+      "Resource": "model.EcoTank_ET5170.json"
+    },
+    {
+      "Id": "EcoTank_ET5180",
+      "Resource": "model.EcoTank_ET5180.json"
+    },
+    {
+      "Id": "EcoTank_ET5800",
+      "Resource": "model.EcoTank_ET5800.json"
+    },
+    {
+      "Id": "EcoTank_ET5850",
+      "Resource": "model.EcoTank_ET5850.json"
+    },
+    {
+      "Id": "EcoTank_ET5880",
+      "Resource": "model.EcoTank_ET5880.json"
+    },
+    {
+      "Id": "EcoTank_ET7700",
+      "Resource": "model.EcoTank_ET7700.json"
+    },
+    {
+      "Id": "EcoTank_ET7750",
+      "Resource": "model.EcoTank_ET7750.json"
+    },
+    {
+      "Id": "EcoTank_ET8500",
+      "Resource": "model.EcoTank_ET8500.json"
+    },
+    {
+      "Id": "EcoTank_ET8550",
+      "Resource": "model.EcoTank_ET8550.json"
+    }
+  ],
+  "Aliases": {
+    "R3000": "Stylus_Photo_R3000"
+  }
+}

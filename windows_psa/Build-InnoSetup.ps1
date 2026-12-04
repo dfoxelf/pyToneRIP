@@ -1,22 +1,28 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][string]$Version,
+    [string]$Version,
     [string]$ModuleSetRoot,
+    [ValidateSet('x64','ARM64')]
+    [string]$Architecture = 'x64',
+    [string]$OutputDirectory,
     [string]$ISCCPath = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-if ($Version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
-    throw 'Version must have four numeric parts, for example 1.0.0.174.'
-}
-
+$Version = & (Join-Path $PSScriptRoot 'Get-BuildVersion.ps1') -Version $Version
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $artifactRoot = Join-Path $scriptRoot 'artifacts'
+$targetArch = $Architecture.ToLowerInvariant()
+$suffix = if ($targetArch -eq 'x64') { '' } else { "-$targetArch" }
 if ([string]::IsNullOrWhiteSpace($ModuleSetRoot)) {
-    $ModuleSetRoot = Join-Path $artifactRoot "pyToneRIP-ModuleSet-$Version"
+    $ModuleSetRoot = Join-Path $artifactRoot "pyToneRIP-ModuleSet-$Version$suffix"
 }
+if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
+    $OutputDirectory = $artifactRoot
+}
+$OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 $moduleRoot = (Resolve-Path -LiteralPath $ModuleSetRoot -ErrorAction Stop).ProviderPath
 foreach ($cleanupFile in @('Uninstall-pyToneRIP.ps1', 'Clear-PyToneRipPrintState.ps1', 'Clear-PyToneRipRegistryState.ps1')) {
     if (-not (Test-Path -LiteralPath (Join-Path $scriptRoot $cleanupFile) -PathType Leaf)) {
@@ -30,8 +36,13 @@ if ($ready.schema -ne 'pytone-rip.package-ready' -or $ready.version -ne $Version
     throw 'The requested version does not match PACKAGE-READY.json.'
 }
 
-# This is a read-only audit. The MSIX/runtime package is built separately.
-& (Join-Path $scriptRoot 'Test-ModulePackageSet.ps1') -ModuleSetRoot $moduleRoot
+# The audit reflection-loads package assemblies. Start a fresh process because
+# the package factory may have already audited the same assemblies in this session.
+$audit = Join-Path $scriptRoot 'Test-ModulePackageSet.ps1'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $audit -ModuleSetRoot $moduleRoot -ExpectedArchitecture $targetArch
+if ($LASTEXITCODE -ne 0) {
+    throw "Package audit failed with exit code $LASTEXITCODE."
+}
 
 $catalog = Get-Content -LiteralPath (Join-Path $moduleRoot 'catalog.json') `
     -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -58,7 +69,8 @@ try {
     }
 } finally { $archive.Dispose() }
 
-$setupPath = Join-Path $artifactRoot "pyToneRIP-Setup-$Version-Beta.exe"
+$setupName = "pyToneRIP-Setup-$Version-$targetArch-Beta-uwp-psa"
+$setupPath = Join-Path $OutputDirectory "$setupName.exe"
 if (Test-Path -LiteralPath $setupPath) {
     throw "Setup EXE already exists; refusing to overwrite it: $setupPath"
 }
@@ -140,14 +152,17 @@ foreach ($item in $wizardImages) {
 $issPath = Join-Path $scriptRoot 'installer\pyToneRIP.iss'
 $arguments = @(
     "/DPackageVersion=$Version",
+    "/DPackageArchitecture=$targetArch",
     "/DModuleSetDir=$moduleRoot",
     "/DInstallerIcon=$iconPath",
     "/DInstallerLicense=$licensePath",
     "/DInstallerWizardImage=$wizardImagePath",
     "/DInstallerWizardSmallImage=$wizardSmallImagePath",
-    "/O$artifactRoot",
+    "/O$OutputDirectory",
+    "/F$setupName",
     $issPath
 )
+[void][IO.Directory]::CreateDirectory($OutputDirectory)
 & $compiler @arguments
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $setupPath -PathType Leaf)) {
     throw "Inno Setup compiler failed with exit code $LASTEXITCODE."

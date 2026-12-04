@@ -20,7 +20,7 @@ namespace pyToneRIP.Tasks.Services
     internal sealed class JobRecordWriter
     {
         public const string CancellationFileName = "cancel.requested";
-        public const string BoundaryStatus = "WINDOWS_TIFF_READY_PYTHON_PENDING";
+        public const string BoundaryStatus = "WINDOWS_RASTER_READY_RIP_PENDING";
         public StorageFolder JobFolder { get; private set; }
         public string JobId { get; private set; }
         public JsonObject PreviewOptions { get; private set; }
@@ -197,7 +197,7 @@ namespace pyToneRIP.Tasks.Services
             pyToneRIP.Tasks.VirtualPrinterBackgroundTask.WriteWorkflowStage(
                 "JobRecordWriter job record written: " + jobId);
             await JobProgressWriter.WriteAsync(
-                folder, jobId, 30, "RUNTIME_QUEUED", "Packaged Python RIP is queued");
+                folder, jobId, 30, "RUNTIME_QUEUED", "Managed RIP is queued");
             return recordFile;
         }
 
@@ -227,7 +227,7 @@ namespace pyToneRIP.Tasks.Services
                 {
                     // The RIP repeats the completed native job for each copy.
                     // Exclude host copy expansion so XpsToTiff supplies each page once.
-                    // Python orders completed page streams according to DocumentCollate.
+                    // The desktop RIP orders completed page streams according to DocumentCollate.
                     var hostProcessing =
                         PdlConversionHostBasedProcessingOperations.PageRotation |
                         PdlConversionHostBasedProcessingOperations.PageOrdering |

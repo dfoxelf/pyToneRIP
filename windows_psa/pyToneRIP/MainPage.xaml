@@ -74,6 +74,7 @@
     </VisualStateManager.VisualStateGroups>
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Grid x:Name="HeaderPanel" Padding="28,24,28,16">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <StackPanel>
         <TextBlock x:Uid="MainPage/Title" Text="pyToneRIP" Style="{StaticResource PageTitleStyle}"/>
@@ -86,6 +87,7 @@
         <AppBarButton x:Uid="MainPage/SetDefault" x:Name="SetDefaultPrinterButton" Icon="Accept" Label="Set default"
                       Click="SetDefaultPrinter" IsEnabled="False"/>
         <AppBarButton x:Uid="MainPage/Remove" Icon="Delete" Label="Remove" Click="RemovePrinter"/>
+        <AppBarButton x:Name="ScreenEditorButton" Icon="ViewAll" Label="Screen editor" Click="OpenScreenEditor" IsEnabled="False" ToolTipService.ToolTip="Create and inspect raster presets for the selected printer"/>
         <AppBarButton x:Uid="MainPage/About" Icon="Help" Label="About..." Click="OpenAbout"/>
         <AppBarSeparator/>
         <AppBarButton x:Uid="MainPage/Refresh" Icon="Refresh" Label="Refresh" Click="Refresh"/>
@@ -127,6 +129,13 @@
           </AppBarButton.Flyout>
         </AppBarButton>
       </CommandBar>
+      <StackPanel x:Name="TaskbarPinOffer" Grid.Row="1" Grid.ColumnSpan="2" Visibility="Collapsed" Margin="0,12,0,0">
+        <StackPanel Orientation="Horizontal">
+          <Button x:Name="TaskbarPinButton" Click="PinToTaskbar"/>
+          <Button x:Name="TaskbarDismissButton" Click="DismissTaskbarPin" Margin="8,0,0,0"/>
+        </StackPanel>
+        <TextBlock x:Name="TaskbarPinHelp" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,8,0,0"/>
+      </StackPanel>
     </Grid>
 
     <Grid x:Name="PrinterTableHost" Grid.Row="1" Margin="28,0,28,20">
@@ -160,6 +169,7 @@
                       <MenuFlyoutItem Tag="rename" Text="Rename" Click="RenamePrinter"/>
                       <MenuFlyoutItem Tag="remove" Text="Remove" Click="RemovePrinter"/>
                       <MenuFlyoutItem Tag="default" Text="Set default" Click="SetDefaultPrinter"/>
+                      <MenuFlyoutItem Tag="screen-editor" Text="Screen editor" Click="OpenScreenEditor"><MenuFlyoutItem.Icon><SymbolIcon Symbol="ViewAll"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
                       <MenuFlyoutSeparator/>
                       <MenuFlyoutItem Tag="cancel-job" Text="Cancel the current print job"
                                       Click="CancelCurrentPrintJob" IsEnabled="False"/>

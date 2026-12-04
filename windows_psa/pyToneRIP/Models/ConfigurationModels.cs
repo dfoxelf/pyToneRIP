@@ -75,17 +75,79 @@ namespace pyToneRIP.Models
     {
         [DataMember(Name = "gamma", Order = 1)] public int Gamma { get; set; }
         [DataMember(Name = "ink_limit", Order = 2)] public int InkLimit { get; set; }
-        [DataMember(Name = "dither", Order = 3)] public string Dither { get; set; }
+        private string dither;
+        // Retired picker variants migrate to the restored classical screen.
+        // They are not retained as executable algorithm IDs.
+        [DataMember(Name = "dither", Order = 3)] public string Dither
+        {
+            get => dither;
+            set => dither = value != null && value != "AM Rosette / CV&C (2020)" && value.StartsWith("AM Rosette / ", System.StringComparison.Ordinal) ? "AM Rosette" : value;
+        }
         [DataMember(Name = "processing_bits", Order = 4)] public int ProcessingBits { get; set; } = 8;
+
+        [DataMember(Name = "rosette_lpi", Order = 5)] public double RosetteLpi { get; set; } = 150;
+        [DataMember(Name = "rosette_angle", Order = 6)] public double RosetteAngle { get; set; } = 45;
+        [DataMember(Name = "rosette_design", Order = 7, EmitDefaultValue = false)] public ScreeningSelection RosetteDesign { get; set; }
+
+        [DataMember(Name = "screen_preset_id", Order = 8, EmitDefaultValue = false)] public string ScreenPresetId { get; set; }
 
         [OnDeserializing]
         private void InitializePrecision(StreamingContext context)
         {
             // DataContract deserialization does not run field initializers.
             ProcessingBits = 8;
+            RosetteLpi = 150;
+            RosetteAngle = 45;
         }
     }
 
+    [DataContract]
+    public sealed class ScreeningChannelSelection
+    {
+        [DataMember(Name = "ink", Order = 1)] public string Ink { get; set; }
+        [DataMember(Name = "lpi", Order = 2, EmitDefaultValue = false)] public double? Lpi { get; set; }
+        [DataMember(Name = "angle", Order = 3, EmitDefaultValue = false)] public double? Angle { get; set; }
+        [DataMember(Name = "phase_u", Order = 4)] public double PhaseU { get; set; }
+        [DataMember(Name = "phase_v", Order = 5)] public double PhaseV { get; set; }
+        [DataMember(Name = "primary", Order = 6)] public bool Primary { get; set; }
+    }
+    [DataContract]
+    public sealed class ScreeningSelection
+    {
+        [DataMember(Name = "angle_set", Order = 1)] public string AngleSet { get; set; } = "legacy";
+        [DataMember(Name = "center", Order = 2)] public string Center { get; set; } = "auto";
+        [DataMember(Name = "dot_shape", Order = 3)] public string DotShape { get; set; } = "auto";
+        [DataMember(Name = "drop_mode", Order = 4)] public string DropMode { get; set; } = "variable";
+        [DataMember(Name = "tone_levels", Order = 5)] public int ToneLevels { get; set; } = 4096;
+        [DataMember(Name = "angle_accuracy", Order = 6)] public double AngleAccuracy { get; set; } = .1;
+        [DataMember(Name = "frequency_accuracy", Order = 7)] public double FrequencyAccuracy { get; set; } = .5;
+        [DataMember(Name = "frequency_deviation", Order = 8)] public double FrequencyDeviation { get; set; } = 7;
+        [DataMember(Name = "minimum_dot_pixels", Order = 9)] public double MinimumDotPixels { get; set; }
+        [DataMember(Name = "phase_steps", Order = 11)] public int PhaseSteps { get; set; } = 4;
+        [DataMember(Name = "lattice_set", Order = 12)] public string LatticeSet { get; set; } = "design";
+        [DataMember(Name = "lattice_basis", Order = 13)] public string LatticeBasis { get; set; } = "square";
+        [DataMember(Name = "lattice_cutoff", Order = 14)] public double LatticeCutoff { get; set; } = 50;
+        [DataMember(Name = "lattice_minimum_lpi", Order = 15)] public double LatticeMinimumLpi { get; set; }
+        [DataMember(Name = "lattice_interscreen", Order = 16)] public double LatticeInterscreen { get; set; } = 1.5;
+        [DataMember(Name = "lattice_intrascreen", Order = 17)] public double LatticeIntrascreen { get; set; } = 1.2;
+        [DataMember(Name = "lattice_angle_deviation", Order = 18)] public double LatticeAngleDeviation { get; set; } = 10;
+        [DataMember(Name = "lattice_require_regular", Order = 19)] public bool LatticeRequireRegular { get; set; }
+        [DataMember(Name = "lattice_basis_11", Order = 20)] public int LatticeBasis11 { get; set; } = 1;
+        [DataMember(Name = "lattice_basis_12", Order = 21)] public int LatticeBasis12 { get; set; }
+        [DataMember(Name = "lattice_basis_21", Order = 22)] public int LatticeBasis21 { get; set; }
+        [DataMember(Name = "lattice_basis_22", Order = 23)] public int LatticeBasis22 { get; set; } = 1;
+        [DataMember(Name = "channels", Order = 10)] public List<ScreeningChannelSelection> Channels { get; set; } = new List<ScreeningChannelSelection>();
+        [OnDeserializing]
+        private void Initialize(StreamingContext context)
+        {
+            AngleSet = "legacy"; Center = "auto"; DotShape = "auto"; DropMode = "variable";
+            ToneLevels = 4096; AngleAccuracy = .1; FrequencyAccuracy = .5; FrequencyDeviation = 7; PhaseSteps = 4;
+            LatticeSet = "design"; LatticeBasis = "square"; LatticeCutoff = 50;
+            LatticeBasis11 = 1; LatticeBasis22 = 1;
+            LatticeInterscreen = 1.5; LatticeIntrascreen = 1.2; LatticeAngleDeviation = 10;
+            Channels = new List<ScreeningChannelSelection>();
+        }
+    }
     [DataContract]
     public sealed class ChannelSelection
     {
