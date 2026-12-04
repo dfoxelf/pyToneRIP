@@ -143,12 +143,6 @@
     <Content Include="Assets\Square44x44Logo.png" />
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="..\Collect-SupportReport.ps1"><Link>Collect-SupportReport.ps1</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
-    <!-- QueueHelper is built into this invocation's OutDir by the ProjectReference.
-         Do not package the stale helper under the source project's bin folder. -->
-    <Content Include="$(OutDir)pyToneRIP.QueueHelper.exe">
-      <Link>pyToneRIP.QueueHelper.exe</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Include="$(ManagedBackendRoot)\pyToneRIP.RipCore.dll"><Link>pyToneRIP.RipCore.dll</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
     <Content Include="$(ManagedBackendRoot)\pyToneRIP.RipWindows.dll"><Link>pyToneRIP.RipWindows.dll</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
   </ItemGroup>
@@ -214,7 +208,7 @@
           Condition="'$(AppxPackage)' == 'true'">
     <ItemGroup>
       <_TechnicalPackagePayload Include="@(PackagingOutputs)"
-          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(PackagingOutputs.TargetPath)', '^(Assets[\\/](CapabilityModels|PdcModels|PdrModels)[\\/]|Assets[\\/]capabilities\.(common|generated|index)\.json$|Assets[\\/]catalog-signing\.cer$|pyToneRIP\.(QueueHelper\.exe|Rip(Core|Windows)\.dll)$)'))" />
+          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(PackagingOutputs.TargetPath)', '^(Assets[\\/](CapabilityModels|PdcModels|PdrModels)[\\/]|Assets[\\/]capabilities\.(common|generated|index)\.json$|Assets[\\/]catalog-signing\.cer$|pyToneRIP\.Rip(Core|Windows)\.dll$)'))" />
       <PackagingOutputs Remove="@(_TechnicalPackagePayload)" />
     </ItemGroup>
   </Target>
@@ -223,6 +217,19 @@
           Condition="'$(AppxPackage)' == 'true'">
     <ItemGroup>
       <PackagingOutputs Include="@(_TechnicalPackagePayload)" />
+    </ItemGroup>
+  </Target>
+  <!-- QueueHelper is already built in OutDir. Pass it directly to AppX
+       packaging so it is included even when PRI filters desktop binaries. -->
+  <Target Name="IncludeQueueHelperInPackage"
+          BeforeTargets="_ComputeAppxPackagePayload"
+          Condition="'$(AppxPackage)' == 'true'">
+    <Error Condition="!Exists('$(OutDir)pyToneRIP.QueueHelper.exe')"
+           Text="QueueHelper is missing from the current build output." />
+    <ItemGroup>
+      <AppxPackagePayload Include="$(OutDir)pyToneRIP.QueueHelper.exe">
+        <TargetPath>pyToneRIP.QueueHelper.exe</TargetPath>
+      </AppxPackagePayload>
     </ItemGroup>
   </Target>
   <!-- The AppX ARM exclusion property covers arm only. Visual Studio can also

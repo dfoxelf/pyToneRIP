@@ -100,7 +100,7 @@ try {
         $manifestText -notmatch 'windows.printSupportSettingsUI') {
         throw 'Manager has no Print Support extension/settings registration.'
     }
-    & (Join-Path $PSScriptRoot 'Assert-ManagedPackagePayload.ps1') -Archive $archive -Version ([string]$catalog.package_version)
+    & (Join-Path $PSScriptRoot 'Assert-ManagedPackagePayload.ps1') -Archive $archive -Version ([string]$catalog.package_version) -Architecture $targetArch
 
     $ids = [System.Collections.Generic.HashSet[string]]::new(
         [System.StringComparer]::OrdinalIgnoreCase)

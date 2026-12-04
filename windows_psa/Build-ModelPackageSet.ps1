@@ -468,7 +468,7 @@ function Build-Package {
         if (-not $archive.GetEntry("pyToneRIP.QueueHelper.exe")) {
             throw "Manager package has no QueueHelper."
         }
-        & (Join-Path $scriptRoot "Assert-ManagedPackagePayload.ps1") -Archive $archive -Version $Version
+        & (Join-Path $scriptRoot "Assert-ManagedPackagePayload.ps1") -Archive $archive -Version $Version -Architecture $targetArch
     } finally {
         # Освобождаем file handle, иначе последующая подпись/копирование/очистка
         # на Windows может получить Access Denied.
