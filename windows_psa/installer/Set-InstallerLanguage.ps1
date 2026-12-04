@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory = $true)]
     [ValidatePattern('^[a-z]{2}_[A-Z]{2}$')]
     [string]$Language,
-    [string]$LogPath
+    [string]$LogPath,
+    [switch]$OfferTaskbarPin
 )
 
 Set-StrictMode -Version Latest
@@ -70,6 +71,7 @@ $receiptPath = Join-Path $env:LOCALAPPDATA (
     $requestId + '.txt')
 $failurePath = $receiptPath + '.error'
 $arguments = '--set-installer-language=' + $languageTag +
+    ' --offer-taskbar-pin=' + $OfferTaskbarPin.IsPresent.ToString().ToLowerInvariant() +
     ' --request-id=' + $requestId
 try {
     $processId = [pyToneRIP.Setup.PackagedAppLauncher]::Activate(

@@ -10,7 +10,7 @@
   xmlns:printsupport="http://schemas.microsoft.com/appx/manifest/printsupport/windows10"
   xmlns:printsupport2="http://schemas.microsoft.com/appx/manifest/printsupport/windows10/2"
   IgnorableNamespaces="mp uap uap10 desktop rescap printsupport printsupport2 virtualization">
-  <Identity Name="pyToneRIP.Manager" Publisher="CN=pyToneRIP" Version="1.0.0.78" />
+  <Identity Name="pyToneRIP.Manager" Publisher="CN=pyToneRIP" Version="2.0.0.0" />
   <mp:PhoneIdentity PhoneProductId="2cf48caf-ad89-4722-a109-8d30a9ba033a" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
     <DisplayName>pyToneRIP</DisplayName>

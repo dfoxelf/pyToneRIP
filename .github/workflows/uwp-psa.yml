@@ -1,0 +1,48 @@
+name: UWP PSA MSIX
+
+on:
+  push:
+    branches: [uwp-psa]
+    tags: ['v*-uwp_psa']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: MSIX (${{ matrix.architecture }})
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [x64, ARM64]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and verify MSIX
+        shell: powershell
+        env:
+          PSA_ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          $version = $null
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -cnotmatch '^v(\d+\.\d+\.\d+)(?:\.(\d+))?-uwp_psa$') {
+              throw "Invalid UWP PSA release tag: $env:GITHUB_REF_NAME"
+            }
+            $revision = if ($Matches[2]) { $Matches[2] } else { '0' }
+            $version = "$($Matches[1]).$revision"
+          }
+          $version = & .\windows_psa\Get-BuildVersion.ps1 -Version $version
+          $output = Join-Path $env:RUNNER_TEMP 'uwp-psa-output'
+          $signing = Join-Path $env:RUNNER_TEMP 'uwp-psa-test-signing'
+          & .\windows_psa\Build-ModelPackageSet.ps1 -Version $version -Architecture $env:PSA_ARCHITECTURE -OutputRoot $output -SigningRoot $signing
+          $package = @(Get-ChildItem -LiteralPath $output -Recurse -File -Filter '*.msix')
+          if ($package.Count -ne 1) { throw 'Expected one verified Manager MSIX.' }
+          $hash = (Get-FileHash -LiteralPath $package[0].FullName -Algorithm SHA256).Hash
+          "$hash  $($package[0].Name)" | Set-Content -LiteralPath ($package[0].FullName + '.sha256') -Encoding Ascii
+          "PSA_ARTIFACT=pyToneRIP-UWP-PSA-$version-$env:PSA_ARCHITECTURE" >> $env:GITHUB_ENV
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.PSA_ARTIFACT }}
+          path: ${{ runner.temp }}/uwp-psa-output
+          if-no-files-found: error

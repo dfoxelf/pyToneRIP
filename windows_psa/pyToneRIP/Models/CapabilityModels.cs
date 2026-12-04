@@ -44,6 +44,9 @@ namespace pyToneRIP.Models
 
         public string CompatibleDitherSelection(string selected)
         {
+            // Retired experimental selections use the established classic modes.
+            if (selected == "Fast (coherent tiles)") selected = "Fast";
+            if (selected == "Very Fast (coherent tiles)") selected = "Very Fast";
             // Older queues used one ID for both pairs. A printer without the
             // light pair can retain the C/M behaviour under its explicit ID.
             return selected == "Coupled ED" && !(HasInk("LC") && HasInk("LM"))
@@ -177,6 +180,9 @@ namespace pyToneRIP.Models
         [DataMember(Name = "supported_modes")] public List<string> SupportedModes { get; set; }
         [DataMember(Name = "resolution_dpi")] public List<int> ResolutionDpi { get; set; }
         [DataMember(Name = "raster_resolution_dpi")] public List<int> RasterResolutionDpi { get; set; }
+        [DataMember(Name = "screen_drop_sizes")] public List<double> ScreenDropSizes { get; set; }
+        [DataMember(Name = "screen_bit_depth")] public int ScreenBitDepth { get; set; }
+        [DataMember(Name = "screen_density")] public double ScreenDensity { get; set; }
         [DataMember(Name = "printer_resolution_dpi")] public List<int> PrinterResolutionDpi { get; set; }
         [DataMember(Name = "output_resolution_dpi")] public List<int> OutputResolutionDpi { get; set; }
         [DataMember(Name = "width_mm")] public double? WidthMm { get; set; }

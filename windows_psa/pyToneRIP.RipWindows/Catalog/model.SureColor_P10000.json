@@ -1,0 +1,2599 @@
+{
+  "Schema": "pytone-rip.managed-printer",
+  "Version": 1,
+  "DisplayName": "Epson SureColor P10000",
+  "Protocol": {
+    "Id": "SureColor_P10000",
+    "CatalogPackageId": "gp--escp2-p10000",
+    "Profile": {
+      "Id": "gutenprint-model-90",
+      "UnitsPayload": [
+        1,
+        1,
+        1,
+        128,
+        22
+      ],
+      "HeadResolutionPayload": [
+        64,
+        11,
+        16,
+        4
+      ],
+      "ModeDerivedUnits": true,
+      "DefaultPrintMethod": null,
+      "RemoteExtras": []
+    },
+    "BaseSeparationDpi": 360,
+    "UnitScale": 2880,
+    "CommandLevel": null,
+    "LeadingFeedOffsetMils": 0,
+    "CommandSet": "Pro",
+    "RasterOriginAtPageEdge": false,
+    "PageMargins": [
+      {
+        "Interleave": "soft",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "roll",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 0.0,
+        "Bottom": 0.0
+      },
+      {
+        "Interleave": "soft",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 9.0,
+        "Bottom": 40.0
+      },
+      {
+        "Interleave": "printer",
+        "MediumKind": "sheet",
+        "Left": 9.0,
+        "Right": 9.0,
+        "Top": 9.0,
+        "Bottom": 40.0
+      }
+    ],
+    "RawHeadOffsets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "BackendFamily": "epson_escp2_gutenprint_model_90",
+    "DeviceSettings": [
+      {
+        "Id": "Page_Drying_Time",
+        "DisplayName": "Drying time after page",
+        "DefaultChoice": "Off",
+        "Choices": [
+          {
+            "Id": "Off",
+            "DisplayName": "Off",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1sec",
+            "DisplayName": "1 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "2sec",
+            "DisplayName": "2 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "3sec",
+            "DisplayName": "3 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              3,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "5sec",
+            "DisplayName": "5 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              5,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "10sec",
+            "DisplayName": "10 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              10,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "15sec",
+            "DisplayName": "15 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              15,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "30sec",
+            "DisplayName": "30 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              30,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "60sec",
+            "DisplayName": "60 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              1,
+              60,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      },
+      {
+        "Id": "Platen_Gap",
+        "DisplayName": "Platen gap",
+        "DefaultChoice": "Default",
+        "Choices": [
+          {
+            "Id": "Default",
+            "DisplayName": "Default",
+            "RemoteCommand": "US",
+            "Payload": [
+              0,
+              1,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Large",
+            "DisplayName": "Large",
+            "RemoteCommand": "US",
+            "Payload": [
+              0,
+              1,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      },
+      {
+        "Id": "Drying_Time",
+        "DisplayName": "Drying time after print-head pass",
+        "DefaultChoice": "Off",
+        "Choices": [
+          {
+            "Id": "Off",
+            "DisplayName": "Off",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_1sec",
+            "DisplayName": "0.1 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              100,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_2sec",
+            "DisplayName": "0.2 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              200,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_3sec",
+            "DisplayName": "0.3 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              44,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_5sec",
+            "DisplayName": "0.5 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              244,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1sec",
+            "DisplayName": "1 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              232,
+              3
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "2sec",
+            "DisplayName": "2 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              208,
+              7
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "3sec",
+            "DisplayName": "3 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              184,
+              11
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "5sec",
+            "DisplayName": "5 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              0,
+              136,
+              19
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      },
+      {
+        "Id": "Minimum_Scan_Drying_Time",
+        "DisplayName": "Minimum drying time after print-head pass",
+        "DefaultChoice": "Off",
+        "Choices": [
+          {
+            "Id": "Off",
+            "DisplayName": "Off",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              0,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_1sec",
+            "DisplayName": "0.1 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              100,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_2sec",
+            "DisplayName": "0.2 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              200,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_3sec",
+            "DisplayName": "0.3 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              44,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_5sec",
+            "DisplayName": "0.5 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              244,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1sec",
+            "DisplayName": "1 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              232,
+              3
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "2sec",
+            "DisplayName": "2 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              208,
+              7
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "3sec",
+            "DisplayName": "3 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              184,
+              11
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "5sec",
+            "DisplayName": "5 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              136,
+              19
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "10sec",
+            "DisplayName": "10 s",
+            "RemoteCommand": "DR",
+            "Payload": [
+              0,
+              64,
+              16,
+              39
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      },
+      {
+        "Id": "Paper_Thickness",
+        "DisplayName": "Paper thickness",
+        "DefaultChoice": "Auto",
+        "Choices": [
+          {
+            "Id": "Auto",
+            "DisplayName": "Media default (Auto)",
+            "RemoteCommand": "",
+            "Payload": [],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Default",
+            "DisplayName": "Default",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_1",
+            "DisplayName": "0.1 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              1
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_2",
+            "DisplayName": "0.2 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              2
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_3mm",
+            "DisplayName": "0.3 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              3
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_4mm",
+            "DisplayName": "0.4 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              4
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_5mm",
+            "DisplayName": "0.5 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              5
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_6mm",
+            "DisplayName": "0.6 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              6
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_7mm",
+            "DisplayName": "0.7 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              7
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_8mm",
+            "DisplayName": "0.8 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              8
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "0_9mm",
+            "DisplayName": "0.9 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              9
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1_0mm",
+            "DisplayName": "1.0 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              10
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1_1mm",
+            "DisplayName": "1.1 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              11
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1_2mm",
+            "DisplayName": "1.2 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              12
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1_3mm",
+            "DisplayName": "1.3 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              13
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1_4mm",
+            "DisplayName": "1.4 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              14
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "1_5mm",
+            "DisplayName": "1.5 mm",
+            "RemoteCommand": "PH",
+            "Payload": [
+              0,
+              15
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      },
+      {
+        "Id": "Paper_Suction",
+        "DisplayName": "Paper suction / vacuum",
+        "DefaultChoice": "Auto",
+        "Choices": [
+          {
+            "Id": "Auto",
+            "DisplayName": "Media default (Auto)",
+            "RemoteCommand": "",
+            "Payload": [],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_0",
+            "DisplayName": "Vacuum code 0",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              5,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_26",
+            "DisplayName": "Vacuum code 26",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              5,
+              26
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      },
+      {
+        "Id": "Feed_Adjustment",
+        "DisplayName": "Paper feed adjustment",
+        "DefaultChoice": "Auto",
+        "Choices": [
+          {
+            "Id": "Auto",
+            "DisplayName": "Media default (Auto)",
+            "RemoteCommand": "",
+            "Payload": [],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_0",
+            "DisplayName": "0.00% (code 0)",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              4,
+              0
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_103",
+            "DisplayName": "1.03% (code 103)",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              4,
+              103
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_107",
+            "DisplayName": "1.07% (code 107)",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              4,
+              107
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_109",
+            "DisplayName": "1.09% (code 109)",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              4,
+              109
+            ],
+            "UseAlternatePrintMethod": false
+          },
+          {
+            "Id": "Code_128",
+            "DisplayName": "1.28% (code 128)",
+            "RemoteCommand": "SN",
+            "Payload": [
+              0,
+              4,
+              128
+            ],
+            "UseAlternatePrintMethod": false
+          }
+        ]
+      }
+    ],
+    "InkConfigurations": [],
+    "DefaultInkConfiguration": null
+  },
+  "PhysicalPaths": [
+    {
+      "Id": "P0",
+      "FactoryRole": "photo_black",
+      "ShortName": "PK",
+      "DisplayName": "PK — Photo Black",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        0
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 0,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P1",
+      "FactoryRole": "lightblack",
+      "ShortName": "LK",
+      "DisplayName": "LK — Lightblack",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        16
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 1,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P2",
+      "FactoryRole": "lightlightblack",
+      "ShortName": "LLK",
+      "DisplayName": "LLK — Lightlightblack",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        48
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 2,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P3",
+      "FactoryRole": "cyan",
+      "ShortName": "C",
+      "DisplayName": "C — Cyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        2
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 3,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P4",
+      "FactoryRole": "lightcyan",
+      "ShortName": "LC",
+      "DisplayName": "LC — Lightcyan",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        18
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 4,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P5",
+      "FactoryRole": "magenta",
+      "ShortName": "M",
+      "DisplayName": "M — Magenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        1
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 5,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P6",
+      "FactoryRole": "lightmagenta",
+      "ShortName": "LM",
+      "DisplayName": "LM — Lightmagenta",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        17
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 6,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    },
+    {
+      "Id": "P7",
+      "FactoryRole": "yellow",
+      "ShortName": "Y",
+      "DisplayName": "Y — Yellow",
+      "DefaultLogicalInk": null,
+      "Selectors": [
+        4
+      ],
+      "RawHeadOffset": 0,
+      "AllocationIndex": 7,
+      "MediaClasses": [],
+      "ConfigurationRoles": {}
+    }
+  ],
+  "Modes": [
+    {
+      "Id": "360x180dpi",
+      "DisplayName": "360 x 180 DPI Draft",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        180
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 180,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 180,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.29,
+        0.63,
+        1.0
+      ],
+      "Density": 10.0,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": 0,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "360pro",
+      "DisplayName": "360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        360,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 360,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 360,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.29,
+        0.63,
+        1.0
+      ],
+      "Density": 5.0,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720x360mw",
+      "DisplayName": "720 x 360 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        360
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 360,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 360,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.29,
+        0.63,
+        1.0
+      ],
+      "Density": 2.52,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "720mw",
+      "DisplayName": "720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        720,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 720,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 720,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 2,
+      "DotSize": 17,
+      "DropSizes": [
+        0.29,
+        0.63,
+        1.0
+      ],
+      "Density": 1.26,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x720mw",
+      "DisplayName": "1440 x 720 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        720
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 720,
+      "PhysicalHorizontalDpi": 1440,
+      "PhysicalVerticalDpi": 720,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 2,
+      "DotSize": 16,
+      "DropSizes": [
+        0.275,
+        0.45,
+        1.0
+      ],
+      "Density": 0.891,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "1440x1440mw",
+      "DisplayName": "1440 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        1440,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 1440,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 1440,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 2,
+      "DotSize": 16,
+      "DropSizes": [
+        0.275,
+        0.45,
+        1.0
+      ],
+      "Density": 0.446,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "2880x1440mw",
+      "DisplayName": "2880 x 1440 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        2880,
+        1440
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 2880,
+      "VerticalDpi": 1440,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 1440,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 1,
+      "DotSize": 5,
+      "DropSizes": [
+        1.0
+      ],
+      "Density": 0.775,
+      "OrderedMatrixId": "matrix-2x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    },
+    {
+      "Id": "2880x2880mw",
+      "DisplayName": "2880 x 2880 DPI",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "MediaClass": "generic",
+      "OutputResolutionDpi": [
+        2880,
+        2880
+      ],
+      "DefaultDirection": "bidirectional",
+      "InternalLayoutFlags": 0,
+      "WeavePassGroupCount": 1,
+      "WeaveVariantCode": 0,
+      "ExplicitWeaveSequence": [],
+      "HorizontalDpi": 2880,
+      "VerticalDpi": 2880,
+      "PhysicalHorizontalDpi": 2880,
+      "PhysicalVerticalDpi": 2880,
+      "BaseResolutionDpi": 2880,
+      "VerticalPasses": 1,
+      "NozzleCount": 1,
+      "NozzleSeparation": 1,
+      "BitDepth": 1,
+      "DotSize": 5,
+      "DropSizes": [
+        1.0
+      ],
+      "Density": 0.388,
+      "OrderedMatrixId": "matrix-1x1",
+      "PrinterWeaveMode": 1,
+      "DotSizeOverride": null,
+      "PrintMethodOverride": null,
+      "AlternatePrintMethod": null,
+      "EmitLegacySMode2": false,
+      "PrintMethodPayloadLength": 1,
+      "PrinterWeaveVariant": null
+    }
+  ],
+  "Media": [
+    {
+      "Id": "Plain_Paper",
+      "DisplayName": "Plain Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "plain",
+      "PreviewMediaClass": "plain",
+      "MediaCode": 0,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 107,
+      "VacuumIntensityCode": 26,
+      "PaperThicknessCode": 1,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Glossy_Film",
+      "DisplayName": "Glossy Film",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 7,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 109,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 1,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Transparencies",
+      "DisplayName": "Transparencies",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": 9,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 109,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Back_Light_Film",
+      "DisplayName": "Back Light Film",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": 10,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 109,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 1,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Matte_Paper",
+      "DisplayName": "Matte Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "matte",
+      "PreviewMediaClass": "matte",
+      "MediaCode": 3,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 0,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Matte_Paper_Heavyweight",
+      "DisplayName": "Matte Paper Heavyweight",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "matte",
+      "PreviewMediaClass": "matte",
+      "MediaCode": 5,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 0,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Inkjet_Paper",
+      "DisplayName": "Inkjet Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": 1,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 107,
+      "VacuumIntensityCode": 26,
+      "PaperThicknessCode": 1,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Photo_Paper",
+      "DisplayName": "Photo Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 6,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 103,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Premium_Glossy_Photo_Paper",
+      "DisplayName": "Premium Glossy Photo Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 11,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 128,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Premium_Semigloss_Photo_Paper",
+      "DisplayName": "Premium Semigloss Photo Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "luster",
+      "MediaCode": 12,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 128,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Premium_Luster_Photo_Paper",
+      "DisplayName": "Premium Luster Photo Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "luster",
+      "MediaCode": 13,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 128,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Watercolor_Paper_Radiant_White",
+      "DisplayName": "Watercolor Paper - Radiant White",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "watercolor",
+      "MediaCode": 15,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 0,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "Photo_Quality_Glossy_Paper",
+      "DisplayName": "Photo Quality Glossy Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "photo",
+      "PreviewMediaClass": "photo",
+      "MediaCode": 19,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 107,
+      "VacuumIntensityCode": 26,
+      "PaperThicknessCode": 1,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    },
+    {
+      "Id": "ColorLife_Paper",
+      "DisplayName": "ColorLife Paper",
+      "Implemented": true,
+      "BlockedReason": null,
+      "SupportedModes": [
+        "360x180dpi",
+        "360pro",
+        "720x360mw",
+        "720mw",
+        "1440x720mw",
+        "1440x1440mw",
+        "2880x1440mw",
+        "2880x2880mw"
+      ],
+      "MediaClass": "generic",
+      "PreviewMediaClass": "generic",
+      "MediaCode": 23,
+      "RollMediaCode": null,
+      "FeedAdjustmentCode": 103,
+      "VacuumIntensityCode": 0,
+      "PaperThicknessCode": 2,
+      "FeedSequenceCode": null,
+      "PlatenGapCode": null,
+      "PrintMethods": {}
+    }
+  ],
+  "Pages": [
+    {
+      "Id": "A4",
+      "DisplayName": "A4",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 595.0,
+      "HeightPoints": 841.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 586.0,
+      "ImageableTop": 832.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Letter",
+      "DisplayName": "Letter",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 792.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 603.0,
+      "ImageableTop": 783.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Legal",
+      "DisplayName": "Legal",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 612.0,
+      "HeightPoints": 1008.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 603.0,
+      "ImageableTop": 999.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A5",
+      "DisplayName": "A5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 419.0,
+      "HeightPoints": 595.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 410.0,
+      "ImageableTop": 586.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A6",
+      "DisplayName": "A6",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 297.0,
+      "HeightPoints": 419.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 288.0,
+      "ImageableTop": 410.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B5",
+      "DisplayName": "B5",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 498.0,
+      "HeightPoints": 708.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 489.0,
+      "ImageableTop": 699.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A3",
+      "DisplayName": "A3",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 842.0,
+      "HeightPoints": 1191.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 833.0,
+      "ImageableTop": 1182.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 62,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A3Plus",
+      "DisplayName": "A3+ / US B+",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 936.0,
+      "HeightPoints": 1368.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 927.0,
+      "ImageableTop": 1359.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 61,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A2",
+      "DisplayName": "A2",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1191.0,
+      "HeightPoints": 1684.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1182.0,
+      "ImageableTop": 1675.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 67,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A1",
+      "DisplayName": "A1",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1684.0,
+      "HeightPoints": 2384.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1675.0,
+      "ImageableTop": 2375.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "SuperA1",
+      "DisplayName": "Super A1 (24 x 36 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1728.0,
+      "HeightPoints": 2592.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1719.0,
+      "ImageableTop": 2583.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "A0",
+      "DisplayName": "A0",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 2384.0,
+      "HeightPoints": 3370.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 2375.0,
+      "ImageableTop": 3361.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "SuperA0",
+      "DisplayName": "Super A0",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 2591.0,
+      "HeightPoints": 3662.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 2582.0,
+      "ImageableTop": 3653.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B4",
+      "DisplayName": "B4",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 709.0,
+      "HeightPoints": 1001.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 700.0,
+      "ImageableTop": 992.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 63,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B3",
+      "DisplayName": "B3",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1001.0,
+      "HeightPoints": 1417.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 992.0,
+      "ImageableTop": 1408.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 66,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B2",
+      "DisplayName": "B2",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1459.0,
+      "HeightPoints": 2063.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1450.0,
+      "ImageableTop": 2054.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B1",
+      "DisplayName": "B1",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 2063.0,
+      "HeightPoints": 2919.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 2054.0,
+      "ImageableTop": 2910.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "B0",
+      "DisplayName": "B0",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 2919.0,
+      "HeightPoints": 4127.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 2910.0,
+      "ImageableTop": 4118.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "Tabloid",
+      "DisplayName": "US B (11 x 17 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 792.0,
+      "HeightPoints": 1224.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 783.0,
+      "ImageableTop": 1215.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 64,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "EngineeringC",
+      "DisplayName": "US C (17 x 22 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1224.0,
+      "HeightPoints": 1584.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1215.0,
+      "ImageableTop": 1575.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 68,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "USD",
+      "DisplayName": "US D (22 x 34 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1584.0,
+      "HeightPoints": 2448.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1575.0,
+      "ImageableTop": 2439.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "USE",
+      "DisplayName": "US E (34 x 44 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 2448.0,
+      "HeightPoints": 3168.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 2439.0,
+      "ImageableTop": 3159.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "ArchC",
+      "DisplayName": "Arch C (18 x 24 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1296.0,
+      "HeightPoints": 1728.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1287.0,
+      "ImageableTop": 1719.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "ArchD",
+      "DisplayName": "Arch D (24 x 36 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1728.0,
+      "HeightPoints": 2592.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1719.0,
+      "ImageableTop": 2583.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "ArchE",
+      "DisplayName": "Arch E (36 x 48 in)",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 2592.0,
+      "HeightPoints": 3456.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 2583.0,
+      "ImageableTop": 3447.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "11x14",
+      "DisplayName": "11 x 14 in",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 792.0,
+      "HeightPoints": 1008.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 783.0,
+      "ImageableTop": 999.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 65,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "16x20",
+      "DisplayName": "16 x 20 in",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1152.0,
+      "HeightPoints": 1440.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1143.0,
+      "ImageableTop": 1431.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "30x40cm",
+      "DisplayName": "30 x 40 cm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 850.4,
+      "HeightPoints": 1133.9,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 841.4,
+      "ImageableTop": 1124.9,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "40x60cm",
+      "DisplayName": "40 x 60 cm",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 1133.9,
+      "HeightPoints": 1700.8,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 1124.9,
+      "ImageableTop": 1691.8,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    },
+    {
+      "Id": "44x36",
+      "DisplayName": "44 x 36 in",
+      "Implemented": true,
+      "OfflineValidated": true,
+      "BlockedReason": null,
+      "PhysicalMediaSizeMm": null,
+      "WindowsMediaSizeName": null,
+      "WidthPoints": 3168.0,
+      "HeightPoints": 2592.0,
+      "ImageableLeft": 9.0,
+      "ImageableBottom": 9.0,
+      "ImageableRight": 3159.0,
+      "ImageableTop": 2583.0,
+      "Borderless": false,
+      "SpecialMediaSelector": null,
+      "NativeWidthMils": null,
+      "NativeHeightMils": null,
+      "NativeBottomMils": null,
+      "MediaSizeCode": 99,
+      "SheetGeometryClass": "standard_sheet"
+    }
+  ],
+  "Feeds": [
+    {
+      "Id": "Standard",
+      "DisplayName": "Sheet Feed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 2,
+      "PathNumber": 0,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": "standard",
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            3,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "Id": "SN",
+          "Payload": [
+            0,
+            132,
+            0
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "Manual",
+      "DisplayName": "Manual Feed",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "automatic_cut_sheet",
+      "PathType": 2,
+      "PathNumber": 1,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": "standard",
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            3,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "Id": "SN",
+          "Payload": [
+            0,
+            132,
+            0
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "RollCutPage",
+      "DisplayName": "Roll Feed (cut each page)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 3,
+      "PathNumber": 1,
+      "RollCutMode": "cut_each_page",
+      "CutterEdgeTrimMode": "standard",
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            3
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "Id": "SN",
+          "Payload": [
+            0,
+            132,
+            0
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "RollCutSingle",
+      "DisplayName": "Roll Feed (borderless with single cut)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 3,
+      "PathNumber": 1,
+      "RollCutMode": "cut_each_page",
+      "CutterEdgeTrimMode": "single_edge",
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            3
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "Id": "SN",
+          "Payload": [
+            0,
+            132,
+            1
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "RollCutDouble",
+      "DisplayName": "Roll Feed (borderless with double cut)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 3,
+      "PathNumber": 1,
+      "RollCutMode": "cut_each_page",
+      "CutterEdgeTrimMode": "double_edge",
+      "SuppressFormFeedAfterPage": false,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            3
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "Id": "SN",
+          "Payload": [
+            0,
+            132,
+            2
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "RollCutNone",
+      "DisplayName": "Roll Feed (do not cut)",
+      "Implemented": true,
+      "BlockedReason": null,
+      "MediumKind": "roll",
+      "PathType": 3,
+      "PathNumber": 1,
+      "RollCutMode": "none",
+      "CutterEdgeTrimMode": "standard",
+      "SuppressFormFeedAfterPage": true,
+      "InitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            1
+          ]
+        },
+        {
+          "Id": "EX",
+          "Payload": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "Id": "PP",
+          "Payload": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "Id": "SN",
+          "Payload": [
+            0,
+            132,
+            0
+          ]
+        }
+      ],
+      "DeinitializationCommands": [
+        {
+          "Id": "IR",
+          "Payload": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "MediaAliases": {
+    "Photo_Quality_Inkjet_Paper": "Matte_Paper",
+    "Archival_Matte_Paper": "Watercolor_Paper_Radiant_White"
+  },
+  "NativeMediaPageOverrides": [],
+  "PpdMediaChoices": [
+    "Plain_Paper",
+    "Postcard",
+    "Glossy_Film",
+    "Transparencies",
+    "Envelopes",
+    "Back_Light_Film",
+    "Matte_Paper",
+    "Matte_Paper_Heavyweight",
+    "Inkjet_Paper",
+    "Photo_Quality_Inkjet_Paper",
+    "Photo_Paper",
+    "Premium_Glossy_Photo_Paper",
+    "Premium_Semigloss_Photo_Paper",
+    "Premium_Luster_Photo_Paper",
+    "Archival_Matte_Paper",
+    "Watercolor_Paper_Radiant_White",
+    "Photo_Quality_Glossy_Paper",
+    "ColorLife_Paper",
+    "Other"
+  ],
+  "PpdPageChoices": [
+    "A4",
+    "Letter",
+    "Legal",
+    "A5",
+    "A6",
+    "B5"
+  ],
+  "Constraints": [],
+  "LocalizedLabels": [],
+  "DefaultPage": "A4",
+  "DefaultMedia": "Plain_Paper",
+  "DefaultFeed": "Standard"
+}

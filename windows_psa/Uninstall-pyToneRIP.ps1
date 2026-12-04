@@ -61,18 +61,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     $start.Arguments = '-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "' +
         $PSCommandPath + '" -ElevatedWorker -UserSid "' + $UserSid + '" -QueueNamesBase64 "' +
         $QueueNamesBase64 + '" -LogPath "' + $LogPath + '"'
-    try {
-        $worker = [Diagnostics.Process]::Start($start)
-    } catch {
-        $nativeError = $_.Exception.GetBaseException()
-        $_ | Out-String | Set-Content -LiteralPath $LogPath -Encoding UTF8
-        if ($nativeError -is [ComponentModel.Win32Exception] -and $nativeError.NativeErrorCode -eq 1223) {
-            Add-Content -LiteralPath $LogPath -Encoding UTF8 -Value 'Windows elevation was cancelled. Confirm the administrator prompt to continue uninstalling pyToneRIP.'
-            # Shared with the Inno Setup uninstall dialog.
-            exit 43
-        }
-        throw
-    }
+    $worker = [Diagnostics.Process]::Start($start)
     try {
         $worker.WaitForExit()
         exit $worker.ExitCode

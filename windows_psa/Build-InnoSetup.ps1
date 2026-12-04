@@ -1,6 +1,6 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][string]$Version,
+    [string]$Version,
     [string]$ModuleSetRoot,
     [string]$ISCCPath = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 )
@@ -8,10 +8,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-if ($Version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
-    throw 'Version must have four numeric parts, for example 1.0.0.174.'
-}
-
+$Version = & (Join-Path $PSScriptRoot 'Get-BuildVersion.ps1') -Version $Version
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $artifactRoot = Join-Path $scriptRoot 'artifacts'
 if ([string]::IsNullOrWhiteSpace($ModuleSetRoot)) {
@@ -30,7 +27,7 @@ if ($ready.schema -ne 'pytone-rip.package-ready' -or $ready.version -ne $Version
     throw 'The requested version does not match PACKAGE-READY.json.'
 }
 
-# This is a read-only audit. The MSIX/runtime package is built separately.
+# This is a read-only audit. The MSIX/managed backend package is built separately.
 & (Join-Path $scriptRoot 'Test-ModulePackageSet.ps1') -ModuleSetRoot $moduleRoot
 
 $catalog = Get-Content -LiteralPath (Join-Path $moduleRoot 'catalog.json') `

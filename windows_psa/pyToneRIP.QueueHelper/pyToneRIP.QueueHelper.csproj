@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.props" Condition="Exists('$(MSBuildToolsPath)\Microsoft.Common.props')" />
+  <Import Project="..\Version.props" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
@@ -13,25 +14,29 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <QueueWindowsSdkVersion>10.0.26100.0</QueueWindowsSdkVersion>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
-    <OutputPath>bin\x64\Debug\</OutputPath>
-    <IntermediateOutputPath>obj\x64\Debug\</IntermediateOutputPath>
-    <PlatformTarget>x64</PlatformTarget>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64' or '$(Configuration)|$(Platform)' == 'Debug|ARM64'">
+    <OutputPath>bin\$(Platform)\Debug\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\Debug\</IntermediateOutputPath>
+    <PlatformTarget>$(Platform)</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
-    <OutputPath>bin\x64\Release\</OutputPath>
-    <IntermediateOutputPath>obj\x64\Release\</IntermediateOutputPath>
-    <PlatformTarget>x64</PlatformTarget>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64' or '$(Configuration)|$(Platform)' == 'Release|ARM64'">
+    <OutputPath>bin\$(Platform)\Release\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\Release\</IntermediateOutputPath>
+    <PlatformTarget>$(Platform)</PlatformTarget>
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
     <DefineConstants>TRACE</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="pyToneRIP.RipCore"><HintPath>$(ManagedBackendRoot)\pyToneRIP.RipCore.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="pyToneRIP.RipWindows"><HintPath>$(ManagedBackendRoot)\pyToneRIP.RipWindows.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Management" />
@@ -54,6 +59,10 @@
     <Compile Include="..\pyToneRIP\Services\PrintSettingsContext.cs"><Link>Diagnostics\PrintSettingsContext.cs</Link></Compile>
     <Compile Include="PrintQueueCancellationMonitor.cs" />
     <Compile Include="RipRequestProcessor.cs" />
+    <Compile Include="ManagedJobRunner.cs" />
+    <Compile Include="ManagedMaintenance.cs" />
+    <Compile Include="..\pyToneRIP\Models\ScreenPresetModels.cs"><Link>Models\ScreenPresetModels.cs</Link></Compile>
+    <Compile Include="..\pyToneRIP\Models\ConfigurationModels.cs"><Link>Models\ConfigurationModels.cs</Link></Compile>
     <Compile Include="UsbPrinterDiscovery.cs" />
     <Compile Include="UsbPrinterStatusReader.cs" />
     <Compile Include="WindowsQueueInkReader.cs" />
@@ -63,5 +72,21 @@
     <Compile Include="..\pyToneRIP\Models\UsbPrinterModels.cs"><Link>Models\UsbPrinterModels.cs</Link></Compile>
     <Compile Include="..\pyToneRIP\Models\PrinterInformation.cs"><Link>Models\PrinterInformation.cs</Link></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\StandardMediaCatalog.cs"><Link>Shared\StandardMediaCatalog.cs</Link></Compile>
+    <EmbeddedResource Include="..\pyToneRIP.AssetCompiler\Data\print-schema.json">
+      <LogicalName>pyToneRIP.QueueHelper.Data.print-schema.json</LogicalName>
+      <Link>Data\print-schema.json</Link>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="GenerateManagedHostVersion" BeforeTargets="CoreCompile">
+    <PropertyGroup><_HostVersion Condition="'$(PackageBuildVersion)' != ''">$(PackageBuildVersion)</_HostVersion><_HostVersion Condition="'$(_HostVersion)' == ''">$(RipVersion)</_HostVersion></PropertyGroup>
+    <ItemGroup>
+      <_HostVersionAttribute Include="System.Reflection.AssemblyVersionAttribute"><_Parameter1>$(_HostVersion)</_Parameter1></_HostVersionAttribute>
+      <_HostVersionAttribute Include="System.Reflection.AssemblyFileVersionAttribute"><_Parameter1>$(_HostVersion)</_Parameter1></_HostVersionAttribute>
+    </ItemGroup>
+    <WriteCodeFragment Language="C#" OutputFile="$(IntermediateOutputPath)ManagedHostVersion.cs" AssemblyAttributes="@(_HostVersionAttribute)" />
+    <ItemGroup><Compile Include="$(IntermediateOutputPath)ManagedHostVersion.cs" /></ItemGroup>
+  </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

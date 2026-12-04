@@ -350,7 +350,6 @@
   <data name="PreviewWindow.ProfileMismatch" xml:space="preserve"><value>ICC diferă de condițiile de imprimare salvate.</value></data>
   <data name="PreviewWindow.PhysicalUnavailable" xml:space="preserve"><value>Starea fizică a imprimantei nu este disponibilă.</value></data>
   <data name="PreviewWindow.PhysicalUnconfirmed" xml:space="preserve"><value>Starea dispozitivului nu confirmă terminarea acestei lucrări sau ieșirea foii.</value></data>
-  <data name="PreviewWindow.PhysicalCancelUnconfirmed" xml:space="preserve"><value>Imprimanta nu a confirmat anularea. Încercați din nou sau anulați lucrarea din panoul de control al imprimantei.</value></data>
   <data name="PreviewWindow.DeviceOther" xml:space="preserve"><value>Imprimantă: altă stare</value></data>
   <data name="PreviewWindow.DeviceUnknown" xml:space="preserve"><value>Imprimantă: stare necunoscută</value></data>
   <data name="PreviewWindow.DeviceIdle" xml:space="preserve"><value>Imprimantă: inactivă</value></data>
@@ -372,6 +371,217 @@
   <data name="PreviewWindow.PrintStartHelp" xml:space="preserve"><value>Săgeata indică marginea foii care este imprimată prima.</value></data>
   <data name="PreviewWindow.PhotoCrop" xml:space="preserve"><value>Trageți mânerele albe din mijlocul laturilor pentru decupare; trageți spre exterior pentru restaurare. Mânerele din colțuri schimbă dimensiunea.</value></data>
   <data name="PreviewWindow.PhotoFill" xml:space="preserve"><value>Umple pagina</value></data>
+  <data name="Taskbar.Pin" xml:space="preserve"><value>Fixați pyToneRIP în bara de activități</value></data>
+  <data name="Taskbar.Dismiss" xml:space="preserve"><value>Nu acum</value></data>
+  <data name="Taskbar.Manual" xml:space="preserve"><value>Pentru fixare manuală, faceți clic dreapta pe pyToneRIP în bara de activități și alegeți „Fixare în bara de activități”.</value></data>
+  <data name="Rosette.Title" xml:space="preserve"><value>Rozetă de raster</value></data>
+  <data name="Rosette.Frequency" xml:space="preserve"><value>Liniatură: {0:0.#} LPI</value></data>
+  <data name="Rosette.Angle" xml:space="preserve"><value>Unghiul de bază al rasterului: {0:0.##}°</value></data>
+  <data name="DitherHelp.Rosette" xml:space="preserve"><value>Raster AM rotund cu niveluri variabile ale picăturii. Suprapunerea rasterelor canalelor formează o rozetă. Limita liniaturii depinde de DPI.</value></data>
+  <data name="Rosette.HybridTitle" xml:space="preserve"><value>Raster hibrid</value></data>
+  <data name="DitherHelp.HybridRosette" xml:space="preserve"><value>AM/FM hibrid cu picături variabile: puncte AM rotunde în tonurile medii; număr variabil de puncte și goluri minime în lumini și umbre. Dimensiunea inițială depinde de DPI.</value></data>
+  <data name="DitherHelp.UniformRosette" xml:space="preserve"><value>Rastre experimentale coordonate pentru canalele QUAD. Liniatura stabilește frecvența țintă maximă; frecvențele și unghiurile reale diferă între canale.</value></data>
+  <data name="Rosette.CoordinatedAngle" xml:space="preserve"><value>Unghi: {0:0.#}°</value></data>
+  <data name="Rosette.UniformTitle" xml:space="preserve"><value>Uniform-rosette — experimental</value></data>
+  <data name="Rosette.CvcTitle" xml:space="preserve"><value>CV&amp;C (2020)</value></data>
+  <data name="DitherHelp.ClusteredVac" xml:space="preserve"><value>Periodic clustered Void and Cluster screening (2020). A complete threshold ordering balances growth between fixed dot cells. Adapted to QUAD-driven monochrome channels and variable drops; Gaussian visual filter.</value></data>
+  <data name="Screening.LatticeCutoff" xml:space="preserve"><value>Minimum beat frequency, LPI</value></data>
+  <data name="Screening.Value.parallelogram" xml:space="preserve"><value>Parallelogram</value></data>
+  <data name="Screening.Value.euclidean_round" xml:space="preserve"><value>Euclidean round</value></data>
+  <data name="Screening.AngleHelpSet" xml:space="preserve"><value>This is the base angle of the whole screen set, not an individual K adjustment. At 45 degrees the selected Angle Set keeps its base orientation: K is 45 degrees in the original set, 37.5 in Set 1 and 52.5 in Set 2. Increasing the base value from 45 to 50 adds 5 degrees to automatically assigned angles. Explicit channel angles currently override automatic assignment and are absolute. Precision designers may adjust the final angles within their constraints; actual angles are recorded in the print log.</value></data>
+  <data name="Screening.AngleAutoValue" xml:space="preserve"><value>Auto: {0}°</value></data>
+  <data name="Screening.Value.auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Screening.Angle" xml:space="preserve"><value>Angle, °</value></data>
+  <data name="Screening.IntegerLevels" xml:space="preserve"><value>Enter an integer value.</value></data>
+  <data name="Screening.PhaseHelp" xml:space="preserve"><value>U and V follow the two axes of this channel screen. 100% is one complete period. Custom phases can change the selected rosette center.</value></data>
+  <data name="Screening.Value.diamond_6" xml:space="preserve"><value>Rotated square — Table V (up to 6)</value></data>
+  <data name="Screening.LatticeRegular" xml:space="preserve"><value>Require integer screen periods</value></data>
+  <data name="Screening.PrecisionHelp" xml:space="preserve"><value>Stricter tolerances and more positions can increase preparation time and memory. Actual frequencies and angles are recorded in the print log. Screen positions are not measured gray levels.</value></data>
+  <data name="Screening.AngleSetValue" xml:space="preserve"><value>Set: {0}°</value></data>
+  <data name="Screening.LatticeRegularHelp" xml:space="preserve"><value>If unchecked, fractional cells may be sampled within an exact integer common period. No subpixel positioning is assumed. The spectral bound remains checked; regularity and actual frequency vectors are logged. More channels can require higher DPI or maximum LPI. The square-7 preset needs an interscreen ratio of at least 1.803, diamond-6 at least 1.582.</value></data>
+  <data name="Screening.Value.simple_round" xml:space="preserve"><value>Simple round</value></data>
+  <data name="Rosette.Lattice2016Title" xml:space="preserve"><value>Lattice-Based / IEEE 2016</value></data>
+  <data name="DitherHelp.BalancedRosette" xml:space="preserve"><value>Our designer adds automatic phase selection for additional channels. It balances nominal ink overlap over the complete QUAD input ramp. Optical behavior still depends on the actual inks and paper.</value></data>
+  <data name="Screening.LatticeAngleDeviation" xml:space="preserve"><value>Maximum cell-angle deviation from 90°, degrees</value></data>
+  <data name="Screening.MinimumDot" xml:space="preserve"><value>Minimum hybrid dot diameter, coarse-axis pixels (0 = automatic)</value></data>
+  <data name="Screening.Algorithm.AdaptivePrecision" xml:space="preserve"><value>AM — adaptive round growth (experimental)</value></data>
+  <data name="Screening.Center" xml:space="preserve"><value>Rosette center</value></data>
+  <data name="Screening.Algorithm.RationalSupercell" xml:space="preserve"><value>AM — rational supercell (experimental)</value></data>
+  <data name="Screening.Value.fixed_max" xml:space="preserve"><value>Largest configured drop</value></data>
+  <data name="Screening.Value.octagon_6" xml:space="preserve"><value>Octagon — Table II A (up to 6)</value></data>
+  <data name="Screening.Algorithm.PrecisionRosette" xml:space="preserve"><value>AM — closed rosette (experimental)</value></data>
+  <data name="Screening.Value.square_7" xml:space="preserve"><value>Square — Table IV (up to 7)</value></data>
+  <data name="DitherHelp.AdaptivePrecision" xml:space="preserve"><value>Our designer balances growth between unequal pixel cells and coordinates where equal-coverage dots grow next. Channel geometry is matched; preparation takes longer than direct spot sampling.</value></data>
+  <data name="Screening.LatticeSet" xml:space="preserve"><value>Screen set</value></data>
+  <data name="Screening.Value.variable" xml:space="preserve"><value>Variable drops</value></data>
+  <data name="Rosette.LatticeTitle" xml:space="preserve"><value>Lattice-Based — experimental</value></data>
+  <data name="Screening.Value.set_1" xml:space="preserve"><value>C 7.5° / M 67.5° / Y 22.5° / K 37.5°</value></data>
+  <data name="Screening.Value.rectangular" xml:space="preserve"><value>Rectangular (2:1)</value></data>
+  <data name="Screening.Value.clear_centered" xml:space="preserve"><value>Clear center</value></data>
+  <data name="Screening.ToneLevels" xml:space="preserve"><value>Minimum screen positions</value></data>
+  <data name="DitherHelp.LatticeRosette" xml:space="preserve"><value>Experimental coordinated screens for QUAD channels. Ruling sets the upper target frequency; actual frequencies and angles differ by channel.</value></data>
+  <data name="Screening.MinimumDotTooLarge" xml:space="preserve"><value>The minimum hybrid dot occupies at least half a screen cell. Reduce its diameter or the ruling.</value></data>
+  <data name="Screening.AddressableDpi" xml:space="preserve"><value>Addressable raster: {0} × {1} DPI</value></data>
+  <data name="Screening.AngleTargetValue" xml:space="preserve"><value>Target: {0}°</value></data>
+  <data name="Screening.Value.set_2" xml:space="preserve"><value>C 22.5° / M 82.5° / Y 7.5° / K 52.5°</value></data>
+  <data name="Screening.PrimaryHelp" xml:space="preserve"><value>Select exactly three primary channels, or leave all unchecked for automatic selection. They receive the primary angle triplet; additional channels use the remaining angular gaps.</value></data>
+  <data name="Screening.LatticeInter" xml:space="preserve"><value>Maximum frequency ratio between screens</value></data>
+  <data name="Screening.PhaseU" xml:space="preserve"><value>Phase U, %</value></data>
+  <data name="Screening.Value.custom" xml:space="preserve"><value>Per-channel values</value></data>
+  <data name="Screening.Reset" xml:space="preserve"><value>Reset advanced parameters</value></data>
+  <data name="Screening.Value.dot_centered" xml:space="preserve"><value>Filled center</value></data>
+  <data name="Screening.AngleJointHelp" xml:space="preserve"><value>Joint screen design determines the final channel angle. If an Angle Set value is shown, it is the initial set orientation, not a computed final angle: the active QUAD channels and primary triplet can change assignment. Actual angles are recorded in the print log. In editable fields an entered number is an absolute manual target; clearing it restores automatic assignment.</value></data>
+  <data name="Screening.Ink" xml:space="preserve"><value>Ink</value></data>
+  <data name="DitherHelp.PrecisionRosette" xml:space="preserve"><value>Our designer jointly closes the primary three screens in the frequency domain. Additional channels are matched within the selected tolerances. This does not guarantee invisible moiré for every ink combination.</value></data>
+  <data name="Screening.Algorithm.BalancedRosette" xml:space="preserve"><value>AM — coordinated overlap (experimental)</value></data>
+  <data name="Screening.PhaseV" xml:space="preserve"><value>Phase V, %</value></data>
+  <data name="Screening.AngleSet" xml:space="preserve"><value>Angle set</value></data>
+  <data name="Screening.LatticeMaximum" xml:space="preserve"><value>Maximum screen ruling: {0:0.#} LPI</value></data>
+  <data name="Screening.AngleTargetHelp" xml:space="preserve"><value>The light text shows the requested automatic angle from Angle Set and the base-angle slider. The final angle may differ within the configured tolerances. Leave the field empty for automatic assignment; an entered number is an absolute manual target. Actual angles are recorded in the print log.</value></data>
+  <data name="Screening.DropMode" xml:space="preserve"><value>Drop selection</value></data>
+  <data name="Screening.FrequencyAccuracy" xml:space="preserve"><value>Frequency matching tolerance, LPI</value></data>
+  <data name="Screening.Value.square" xml:space="preserve"><value>Square / rotated square</value></data>
+  <data name="Screening.LatticeBasis" xml:space="preserve"><value>Basis family</value></data>
+  <data name="DitherHelp.Lattice2016" xml:space="preserve"><value>Full lattice geometry framework: published Octagon, square and rotated-square sets, or automatic N-channel design. Round dots; explicit spectral cutoff, symmetry and integer-period checks. The mathematical bound concerns periodic screens, not image-pattern or mechanical defects.</value></data>
+  <data name="Screening.LatticeCustomBasis" xml:space="preserve"><value>Integer spatial-basis matrix K, positive determinant</value></data>
+  <data name="Screening.AngleHelpCoordinated" xml:space="preserve"><value>Requested rotation of the common basis for the whole screen set. Each channel receives its own jointly designed angle, so this value is not the K angle. The integer raster grid can require a different actual rotation. Actual per-channel angles are recorded in the print log.</value></data>
+  <data name="Screening.LatticeIntra" xml:space="preserve"><value>Maximum frequency ratio within a screen</value></data>
+  <data name="Screening.DotShape" xml:space="preserve"><value>Round dot shape</value></data>
+  <data name="Screening.PhaseSteps" xml:space="preserve"><value>Automatic phase grid, steps per axis</value></data>
+  <data name="Screening.Value.custom_basis" xml:space="preserve"><value>Custom integer basis</value></data>
+  <data name="Screening.LatticeMinimum" xml:space="preserve"><value>Minimum screen LPI (0 = half maximum)</value></data>
+  <data name="Screening.Channels" xml:space="preserve"><value>Channel screens</value></data>
+  <data name="Screening.AngleHelpCvc" xml:space="preserve"><value>Requested angle of the shared CV&amp;C screen. This rotates the screen used by all channels; it is not an independent K adjustment. The finite raster grid determines the final available angle, which is recorded in the print log.</value></data>
+  <data name="Screening.Value.legacy" xml:space="preserve"><value>C 15° / M 75° / Y 0° / K 45°</value></data>
+  <data name="DitherHelp.RationalSupercell" xml:space="preserve"><value>Our rational square-screen designer with matched frequency offsets and explicit tolerances. Uses round dots and preserves QUAD ink amounts.</value></data>
+  <data name="Screening.FrequencyDeviation" xml:space="preserve"><value>Ruling deviation, percent</value></data>
+  <data name="Screening.AngleAccuracy" xml:space="preserve"><value>Angle tolerance, degrees</value></data>
+  <data name="Screening.AngleAutoHelp" xml:space="preserve"><value>The light text shows the current automatic angle from Angle Set and the base-angle slider. Leave the field empty to keep automatic tracking. Enter a number to override this channel with an absolute angle; clear it to restore automatic tracking. Displayed hints are not saved as manual values.</value></data>
+  <data name="Screening.Range" xml:space="preserve"><value>Enter a number from {0} to {1}.</value></data>
+  <data name="Screening.LatticeHelp" xml:space="preserve"><value>IEEE 2016 lattice design: bounds all orders of interscreen beating in the periodic model. The cutoff, ruling range, symmetry and pixel periods must be compatible. Actual values are recorded in the print log.</value></data>
+  <data name="Screening.AngleJointValue" xml:space="preserve"><value>Joint design</value></data>
+  <data name="Screening.AutoChannelHelp" xml:space="preserve"><value>Leave ruling and angle empty for automatic selection. Mother-lattice modes coordinate these values automatically and allow phase changes only.</value></data>
+  <data name="Screening.AngleHelpLattice2016" xml:space="preserve"><value>Requested rotation of the common lattice, not an individual K angle. In Automatic design this is the desired basis rotation. For the published Octagon, Square and Rotated Square sets, 45 degrees preserves the orientation in the paper; an offset from 45 rotates the requested set. The final lattice must also satisfy the pixel-grid, frequency and symmetry constraints, so actual angles can differ and are recorded in the print log.</value></data>
+  <data name="Screening.Value.design" xml:space="preserve"><value>Automatic N-channel design</value></data>
+  <data name="Screening.LatticeSingular" xml:space="preserve"><value>The spatial-basis matrix must have a positive determinant.</value></data>
+  <data name="Screening.LatticeUpperBoundError" xml:space="preserve"><value>{0}: a cutoff of {1:0.##} LPI requires a maximum ruling of at least {2:0.###} LPI; currently {3:0.##} LPI. The pixel grid may require a higher value. Increase maximum LPI or lower the cutoff.</value></data>
+  <data name="ScreenEditor.AdvancedButton" xml:space="preserve"><value>Setări avansate</value></data>
+  <data name="ScreenEditor.Advanced.AngleAccuracy" xml:space="preserve"><value>Toleranță unghiulară, °</value></data>
+  <data name="ScreenEditor.Advanced.AngleSet" xml:space="preserve"><value>Set de unghiuri</value></data>
+  <data name="ScreenEditor.Advanced.BasisMatrix" xml:space="preserve"><value>Matrice întreagă a bazei</value></data>
+  <data name="ScreenEditor.Advanced.Center" xml:space="preserve"><value>Centrul rozetei</value></data>
+  <data name="ScreenEditor.Advanced.DotShape" xml:space="preserve"><value>Forma punctului</value></data>
+  <data name="ScreenEditor.Advanced.DropMode" xml:space="preserve"><value>Selectarea picăturilor</value></data>
+  <data name="ScreenEditor.Advanced.FrequencyAccuracy" xml:space="preserve"><value>Toleranță de frecvență, LPI</value></data>
+  <data name="ScreenEditor.Advanced.FrequencyDeviation" xml:space="preserve"><value>Abaterea liniaturii, %</value></data>
+  <data name="ScreenEditor.Advanced.LatticeAngleDeviation" xml:space="preserve"><value>Abatere de la 90°, °</value></data>
+  <data name="ScreenEditor.Advanced.LatticeBasis" xml:space="preserve"><value>Bază</value></data>
+  <data name="ScreenEditor.Advanced.LatticeCutoff" xml:space="preserve"><value>Pragul bătăilor, LPI</value></data>
+  <data name="ScreenEditor.Advanced.LatticeInterscreen" xml:space="preserve"><value>Raportul frecvențelor între rastere</value></data>
+  <data name="ScreenEditor.Advanced.LatticeIntrascreen" xml:space="preserve"><value>Raportul frecvențelor în raster</value></data>
+  <data name="ScreenEditor.Advanced.LatticeMinimumLpi" xml:space="preserve"><value>Liniatură minimă, LPI</value></data>
+  <data name="ScreenEditor.Advanced.LatticeRequireRegular" xml:space="preserve"><value>Solicită rastere regulate</value></data>
+  <data name="ScreenEditor.Advanced.LatticeSet" xml:space="preserve"><value>Set de rastere</value></data>
+  <data name="ScreenEditor.Advanced.MinimumDotPixels" xml:space="preserve"><value>Diametru minim, px</value></data>
+  <data name="ScreenEditor.Advanced.PhaseSteps" xml:space="preserve"><value>Pașii grilei de fază</value></data>
+  <data name="ScreenEditor.Advanced.ToneLevels" xml:space="preserve"><value>Poziții de prag</value></data>
+  <data name="ScreenEditor.Advanced.auto" xml:space="preserve"><value>Automat</value></data>
+  <data name="ScreenEditor.Advanced.clear_centered" xml:space="preserve"><value>Centru gol</value></data>
+  <data name="ScreenEditor.Advanced.custom" xml:space="preserve"><value>Unghiuri de canal personalizate</value></data>
+  <data name="ScreenEditor.Advanced.custom_basis" xml:space="preserve"><value>Bază personalizată</value></data>
+  <data name="ScreenEditor.Advanced.design" xml:space="preserve"><value>Calcul automat</value></data>
+  <data name="ScreenEditor.Advanced.diamond_6" xml:space="preserve"><value>Romb (până la 6)</value></data>
+  <data name="ScreenEditor.Advanced.dot_centered" xml:space="preserve"><value>Centru plin</value></data>
+  <data name="ScreenEditor.Advanced.euclidean_round" xml:space="preserve"><value>Rotund euclidian</value></data>
+  <data name="ScreenEditor.Advanced.fixed_max" xml:space="preserve"><value>Picătură maximă</value></data>
+  <data name="ScreenEditor.Advanced.legacy" xml:space="preserve"><value>C 15° / M 75° / Y 0° / K 45°</value></data>
+  <data name="ScreenEditor.Advanced.octagon_6" xml:space="preserve"><value>Octogon (până la 6)</value></data>
+  <data name="ScreenEditor.Advanced.parallelogram" xml:space="preserve"><value>Paralelogram</value></data>
+  <data name="ScreenEditor.Advanced.rectangular" xml:space="preserve"><value>Bază dreptunghiulară</value></data>
+  <data name="ScreenEditor.Advanced.set_1" xml:space="preserve"><value>C 7.5° / M 67.5° / Y 22.5° / K 37.5°</value></data>
+  <data name="ScreenEditor.Advanced.set_2" xml:space="preserve"><value>C 22.5° / M 82.5° / Y 7.5° / K 52.5°</value></data>
+  <data name="ScreenEditor.Advanced.simple_round" xml:space="preserve"><value>Rotund simplu</value></data>
+  <data name="ScreenEditor.Advanced.square" xml:space="preserve"><value>Bază pătrată</value></data>
+  <data name="ScreenEditor.Advanced.square_7" xml:space="preserve"><value>Pătrat (până la 7)</value></data>
+  <data name="ScreenEditor.Advanced.variable" xml:space="preserve"><value>Picături variabile</value></data>
+  <data name="ScreenEditor.AlgorithmLabel" xml:space="preserve"><value>Algoritm</value></data>
+  <data name="ScreenEditor.Algorithm.Adaptive" xml:space="preserve"><value>AM · puncte adaptive</value></data>
+  <data name="ScreenEditor.Algorithm.Balanced" xml:space="preserve"><value>AM · suprapunere echilibrată</value></data>
+  <data name="ScreenEditor.Algorithm.Classic" xml:space="preserve"><value>AM · rozetă clasică</value></data>
+  <data name="ScreenEditor.Algorithm.Hybrid" xml:space="preserve"><value>AM/FM · hibrid</value></data>
+  <data name="ScreenEditor.Algorithm.Lattice" xml:space="preserve"><value>Rastere bazate pe rețele</value></data>
+  <data name="ScreenEditor.Algorithm.Precision" xml:space="preserve"><value>AM · rozetă închisă</value></data>
+  <data name="ScreenEditor.Algorithm.Rational" xml:space="preserve"><value>AM · supercelulă rațională</value></data>
+  <data name="ScreenEditor.Algorithm.Uniform" xml:space="preserve"><value>Rozetă uniformă</value></data>
+  <data name="ScreenEditor.Applied" xml:space="preserve"><value>Presetare de raster aplicată: {0}</value></data>
+  <data name="ScreenEditor.Apply" xml:space="preserve"><value>Aplică imprimantei</value></data>
+  <data name="ScreenEditor.AutoLpiHelp" xml:space="preserve"><value>Lăsați necompletat pentru liniatura comună.</value></data>
+  <data name="ScreenEditor.CannotOpen" xml:space="preserve"><value>Windows nu a putut deschide editorul de rastere.</value></data>
+  <data name="ScreenEditor.ChannelSummary" xml:space="preserve"><value>{0}: {1:0.###} LPI / {2:0.###}°</value></data>
+  <data name="ScreenEditor.Close" xml:space="preserve"><value>Închide</value></data>
+  <data name="ScreenEditor.Copy" xml:space="preserve"><value> — copie</value></data>
+  <data name="ScreenEditor.CurrentSettings" xml:space="preserve"><value>Setări curente</value></data>
+  <data name="ScreenEditor.DemandHelp" xml:space="preserve"><value>Acoperirea canalului fără QUAD.</value></data>
+  <data name="ScreenEditor.DotView" xml:space="preserve"><value>Afișarea punctelor</value></data>
+  <data name="ScreenEditor.Duplicate" xml:space="preserve"><value>Creează o copie</value></data>
+  <data name="ScreenEditor.Error" xml:space="preserve"><value>Operația a eșuat. Verificați setările sau fișierul. Detalii în jurnalul managerului.</value></data>
+  <data name="ScreenEditor.ExactPixels" xml:space="preserve"><value>Pixeli RIP exacți</value></data>
+  <data name="ScreenEditor.ExportJson" xml:space="preserve"><value>Exportă JSON</value></data>
+  <data name="ScreenEditor.Field" xml:space="preserve"><value>Câmp uniform</value></data>
+  <data name="ScreenEditor.Gradient" xml:space="preserve"><value>Gradient</value></data>
+  <data name="ScreenEditor.InvalidPreset" xml:space="preserve"><value>Presetarea nu este compatibilă cu această imprimantă sau cu acest mod.</value></data>
+  <data name="ScreenEditor.InvalidValue" xml:space="preserve"><value>Valoare nevalidă: {0}.</value></data>
+  <data name="ScreenEditor.LoadPhoto" xml:space="preserve"><value>Încarcă fotografie</value></data>
+  <data name="ScreenEditor.LoadQuad" xml:space="preserve"><value>Încarcă QUAD</value></data>
+  <data name="ScreenEditor.LoadingPhoto" xml:space="preserve"><value>Se încarcă fotografia…</value></data>
+  <data name="ScreenEditor.Macro" xml:space="preserve"><value>Macrostructură</value></data>
+  <data name="ScreenEditor.ManagerHelp" xml:space="preserve"><value>Creați și inspectați presetări de raster pentru imprimanta selectată.</value></data>
+  <data name="ScreenEditor.Micro" xml:space="preserve"><value>Microstructură</value></data>
+  <data name="ScreenEditor.MissingMetadata" xml:space="preserve"><value>Regenerați resursele modelelor: lipsesc datele picăturilor.</value></data>
+  <data name="ScreenEditor.MonoHelp" xml:space="preserve"><value>Afișare gri cu intensitate relativă pe canal. QUAD nu conține concentrațiile cernelurilor. Nu este o probă de ecran bazată pe măsurători.</value></data>
+  <data name="ScreenEditor.Monochrome" xml:space="preserve"><value>Afișare monocromă</value></data>
+  <data name="ScreenEditor.NewScreen" xml:space="preserve"><value>Raster nou</value></data>
+  <data name="ScreenEditor.NoLattice" xml:space="preserve"><value>Niciun set de rastere nu respectă restricțiile. Modificați LPI, pragul bătăilor sau simetria. Detalii în jurnalul managerului.</value></data>
+  <data name="ScreenEditor.OpenJson" xml:space="preserve"><value>Deschide JSON</value></data>
+  <data name="ScreenEditor.Phase" xml:space="preserve"><value>Faza {0} (0–1)</value></data>
+  <data name="ScreenEditor.Photo" xml:space="preserve"><value>Fotografie</value></data>
+  <data name="ScreenEditor.PhotoWidth" xml:space="preserve"><value>Lățimea fotografiei, mm</value></data>
+  <data name="ScreenEditor.PositiveSize" xml:space="preserve"><value>Dimensiunile fizice trebuie să fie pozitive.</value></data>
+  <data name="ScreenEditor.Preparing" xml:space="preserve"><value>Se pregătesc rasterele pentru aceste setări…</value></data>
+  <data name="ScreenEditor.PresetName" xml:space="preserve"><value>Numele presetării</value></data>
+  <data name="ScreenEditor.Primary" xml:space="preserve"><value>Principal</value></data>
+  <data name="ScreenEditor.PrimaryHelp" xml:space="preserve"><value>Selectați trei canale principale sau niciunul pentru selecție automată. Determină cele trei unghiuri principale.</value></data>
+  <data name="ScreenEditor.PrintMode" xml:space="preserve"><value>Mod de imprimare</value></data>
+  <data name="ScreenEditor.PrinterChanged" xml:space="preserve"><value>Modul sau canalele imprimantei s-au schimbat. Presetare salvată, dar neaplicată.</value></data>
+  <data name="ScreenEditor.PrinterRemoved" xml:space="preserve"><value>Imprimantă eliminată. Presetare salvată, dar neaplicată.</value></data>
+  <data name="ScreenEditor.RasterSummary" xml:space="preserve"><value>{0:0.##} × {1:0.##} mm · {2} × {3} DPI · {4} biți</value></data>
+  <data name="ScreenEditor.Region" xml:space="preserve"><value>Zonă, mm</value></data>
+  <data name="ScreenEditor.Rotation" xml:space="preserve"><value>Rotirea setului: {0}°</value></data>
+  <data name="ScreenEditor.SaveFirst" xml:space="preserve"><value>Salvați mai întâi setările imprimantei.</value></data>
+  <data name="ScreenEditor.SavePreset" xml:space="preserve"><value>Salvează presetarea</value></data>
+  <data name="ScreenEditor.Saved" xml:space="preserve"><value>Presetare salvată: {0}</value></data>
+  <data name="ScreenEditor.SavedPresets" xml:space="preserve"><value>Presetări salvate</value></data>
+  <data name="ScreenEditor.Set" xml:space="preserve"><value>Set</value></data>
+  <data name="ScreenEditor.SmoothDrops" xml:space="preserve"><value>Picături netezite</value></data>
+  <data name="ScreenEditor.Statistics" xml:space="preserve"><value>Pregătire: {0} ms · zonă: {1} ms · dale noi: {2} · în cache: {3}</value></data>
+  <data name="ScreenEditor.Strength" xml:space="preserve"><value>Intensitatea relativă a cernelii: {0}%</value></data>
+  <data name="ScreenEditor.StrengthHelp" xml:space="preserve"><value>Doar afișare, 0–100%. Valorile mici reprezintă cerneluri mai deschise; 100% este referința cea mai închisă. Imprimarea nu se schimbă.</value></data>
+  <data name="ScreenEditor.Title" xml:space="preserve"><value>Editor de rastere</value></data>
+  <data name="ScreenEditor.Updating" xml:space="preserve"><value>Se actualizează zona vizibilă…</value></data>
+  <data name="ScreenEditor.ViewHelp" xml:space="preserve"><value>Rotiță: mărire. Tragere: deplasare. Picăturile netezite ilustrează forma; pixelii RIP arată grila exactă. Culorile suprapunerii sunt aproximative.</value></data>
+  <data name="ScreenEditor.Wait" xml:space="preserve"><value>Așteptați pregătirea rasterelor.</value></data>
+  <data name="ScreenEditor.WheelHelp" xml:space="preserve"><value>Trageți săgeata unui canal sau inelul exterior. Rotire: 0–360°. Perioada de 90° este normalizată la salvare.</value></data>
+  <data name="ScreenEditor.Tone" xml:space="preserve"><value>Ton de intrare / acoperire: {0}%</value></data>
+  <data name="ScreenEditor.PresetPrompt" xml:space="preserve"><value>Selectați o presetare salvată</value></data>
+  <data name="ScreenEditor.PresetRequired" xml:space="preserve"><value>Creați sau selectați o presetare compatibilă în editorul de rastere.</value></data>
+  <data name="ScreenEditor.PlayRotation" xml:space="preserve"><value>Porne?te rota?ia lin? a rasterului</value></data>
+  <data name="ScreenEditor.PauseRotation" xml:space="preserve"><value>Pauz? ?i p?strarea rasterului calculat</value></data>
+  <data name="ScreenEditor.PhotoIntensity" xml:space="preserve"><value>Intensitatea canalului: {0}%</value></data>
+  <data name="ScreenEditor.PhotoDemandHelp" xml:space="preserve"><value>Intensitatea canalului fotografiei dup? curbele QUAD, dac? sunt activate. 100% p?streaz? valoarea ini?ial?; 0% dezactiveaz? canalul.</value></data>
+  <data name="ScreenEditor.ApplyHelp" xml:space="preserve"><value>Salvează presetarea curentă, o atribuie imprimantei împreună cu algoritmul de rasterizare ales și închide editorul. Nu pornește imprimarea.</value></data>
+  <data name="ScreenEditor.InputSource" xml:space="preserve"><value>Sursa imaginii</value></data>
+  <data name="DitherHelp.DotAwareED" xml:space="preserve"><value>Coordonează toate canalele pe baza Coupled ED. Preferă spațiile dintre punctele altor canale, ține cont de dimensiunile picăturilor și permite suprapuneri în tonuri dense. Densitatea optică a cernelurilor nu este modelată separat.</value></data>
+  <data name="DitherHelp.DotAwareQuadRangeED" xml:space="preserve"><value>Dot-aware ED estimează rolul relativ al cernelurilor din intervalele principale ale curbelor QUAD efective. Cozile slabe au pondere redusă. Influențează prioritatea plasării, nu cantitățile de cerneală; nu este luminozitate Lab măsurată.</value></data>
   <data name="PrinterInfo.Read.Content" xml:space="preserve"><value>Citește informațiile imprimantei</value></data>
   <data name="PrinterInfo.Help.Text" xml:space="preserve"><value>Citește informațiile raportate de imprimanta selectată prin USB sau rețea.</value></data>
   <data name="PrinterInfo.Title.Text" xml:space="preserve"><value>Informațiile imprimantei</value></data>
@@ -403,8 +613,6 @@
   <data name="PrinterInfo.Unsupported" xml:space="preserve"><value>Neacceptat sau fără răspuns</value></data>
   <data name="PrinterInfo.Source" xml:space="preserve"><value>Sursă</value></data>
   <data name="MainPage.CancelJob.Content"><value>Anulează lucrarea de imprimare curentă</value></data>
-  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>Imprimanta selectată nu are nicio lucrare de imprimare activă.</value></data>
-  <data name="MainPage.CancelJobFailed" xml:space="preserve"><value>Lucrarea nu a putut fi anulată. Verificați conexiunea imprimantei și încercați din nou.</value></data>
   <data name="Network.Search"><value>Caută imprimante</value></data>
   <data name="Network.Device"><value>Selectați o imprimantă detectată</value></data>
   <data name="Network.DeviceHint"><value>Lista afișează modelul și adresa IP a fiecărei imprimante.</value></data>

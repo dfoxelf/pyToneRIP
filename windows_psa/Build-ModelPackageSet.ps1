@@ -1,12 +1,12 @@
-# =============================================================================
+﻿# =============================================================================
 # pyToneRIP Package Factory
 # =============================================================================
 # Этот сценарий является единой точкой production/test-сборки модульного набора
 # pyToneRIP для Windows 11. Он не содержит логики RIP или описаний принтеров.
 # Его задача — оркестрировать уже существующие инструменты в строгом порядке:
 #
-#   1. собрать общий self-contained Python/Cython runtime;
-#   2. попросить Python registry сгенерировать capabilities, PDC/PDR и catalog;
+#   1. собрать управляемые C# библиотеки и генератор каталога;
+#   2. попросить C# AssetCompiler сгенерировать capabilities, PDC/PDR и catalog;
 #   3. собрать один Manager MSIX со всеми моделями;
 #   4. подписать MSIX проектным сертификатом;
 #   5. проверить identity и границы пакетов;
@@ -23,14 +23,10 @@
 param(
     # Версия сразу всего ModuleSet. Формат совпадает с обязательным форматом
     # MSIX Identity.Version: четыре целых компонента через точку.
-    [Parameter(Mandatory = $true)]
-    [ValidatePattern('^\d+\.\d+\.\d+\.\d+$')]
     [string]$Version,
 
-    # Использовать уже существующий windows_psa/runtime/dist. Допустимо только
-    # когда Python/Cython исходники не менялись. После изменения RIP или Cython
-    # этот switch применять нельзя: иначе MSIX получит старый backend.
-    [switch]$SkipPythonRuntimeBuild,
+    [ValidateSet('x64','ARM64')]
+    [string]$Architecture = 'x64',
 
     # Продолжить именно эту же версию после частичного сбоя. Уже созданный и
     # подписанный пакет повторно не компилируется. Без -Resume существующий
@@ -60,25 +56,25 @@ $ErrorActionPreference = "Stop"
 $scriptRoot = $PSScriptRoot
 # Корень репозитория на один уровень выше windows_psa.
 $repositoryRoot = Split-Path -Parent $scriptRoot
+$Version = & (Join-Path $scriptRoot "Get-BuildVersion.ps1") -Version $Version
+$targetArch = $Architecture.ToLowerInvariant()
+$artifactVersion = if ($targetArch -eq 'x64') { $Version } else { "$Version-$targetArch" }
 # Единственный C#/XAML UWP проект Manager с единственным статическим manifest.
 # При package-сборке он получает свежие generated assets через MSBuild property.
 $projectPath = Join-Path $scriptRoot "pyToneRIP\pyToneRIP.csproj"
-# Проектный Python из .venv: гарантирует версии зависимостей из uv.lock.
-$pythonPath = Join-Path $repositoryRoot ".venv\Scripts\python.exe"
-# Отдельный сценарий создаёт x64 AOT Cython extension и PyInstaller one-folder.
-$runtimeBuild = Join-Path $scriptRoot "Build-PythonRuntime.ps1"
 # Временная рабочая зона конкретной версии. Это не выдаваемый пользователю
 # artifact и не место для ручного редактирования исходников.
-$workRoot = Join-Path $repositoryRoot "tmp\package-factory-$Version"
-# Здесь Python generator создаёт только capabilities/PDC/PDR/catalog.
+$workRoot = Join-Path $repositoryRoot "tmp\package-factory-$artifactVersion"
+# Здесь C# генератор создаёт capabilities/PDC/PDR/catalog.
 $generatedRoot = Join-Path $workRoot "generated"
 # Изолированные bin/obj каждого пакета. Изоляция исключает смешивание identities
 # и stale QueueHelper/WinMD между последовательными вызовами MSBuild.
 $buildRoot = Join-Path $workRoot "build"
+$managedRoot = Join-Path $buildRoot "ManagedBackend"
 # Финальный каталог, который целиком копируется на VM. По умолчанию версия
 # является частью имени, поэтому предыдущие рабочие сборки не перезаписываются.
 $artifactRoot = if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
-    Join-Path $scriptRoot "artifacts\pyToneRIP-ModuleSet-$Version"
+    Join-Path $scriptRoot "artifacts\pyToneRIP-ModuleSet-$artifactVersion"
 } else {
     [System.IO.Path]::GetFullPath($OutputRoot)
 }
@@ -106,16 +102,7 @@ $localSigningRoot = if ([string]::IsNullOrWhiteSpace($SigningRoot)) {
 $localPfxPath = Join-Path $localSigningRoot "pyToneRIP-Development.pfx"
 # Случайный пароль PFX хранится отдельно рядом; оба файла образуют одну пару.
 $localPasswordPath = Join-Path $localSigningRoot "pyToneRIP-Development.password"
-# Каждый дочерний Python/uv процесс обязан использовать локальный cache проекта.
-# Присваивание стоит до первого child process, чтобы uv никогда не пытался писать
-# в пользовательском uv cache, где sandbox уже давал Access Denied.
-$env:UV_CACHE_DIR = Join-Path $repositoryRoot ".uv-cache"
-# Build hosts can use an ANSI console code page that cannot represent the
-# Russian diagnostics emitted by the Python CLI.  Keep child-process output
-# UTF-8 so package generation does not fail while reporting a real error.
-$env:PYTHONUTF8 = "1"
-$env:PYTHONIOENCODING = "utf-8"
-
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 # Возвращает абсолютный путь к MSBuild.exe или останавливает сборку.
 function Find-MSBuild {
     # vswhere — официальный способ найти фактически установленный Visual Studio
@@ -227,16 +214,29 @@ function Get-LocalDevelopmentCertificate {
     return [pscustomobject]@{ Certificate = $certificate; Password = $storedPassword }
 }
 
-# Проверяет именно доступ внешнего SignTool к PFX до сборки Python/Cython.
+# Проверяет именно доступ внешнего SignTool к PFX до сборки C#/MSIX.
 # Обычный Test-Path здесь недостаточен: ограниченная среда может разрешать
 # PowerShell читать файл и одновременно скрывать его от дочернего native process.
 function Assert-NativeSignToolAccess {
-    # Для настоящей проверки подписываем только временную копию Python launcher.
-    # Исходный python.exe и выдаваемые artifacts эта операция не изменяет.
+    # A Windows executable can retain its catalog signature after re-signing:
+    # Get-AuthenticodeSignature prefers the catalog over the embedded signature.
+    # Compile a fresh unsigned probe so only our embedded signature is selected.
     New-Item -ItemType Directory -Path $workRoot -Force | Out-Null
-    $probePath = Join-Path $workRoot "signtool-access-probe.exe"
-    Copy-Item -LiteralPath $pythonPath -Destination $probePath -Force
+    $probePath = Join-Path $workRoot ("signtool-access-probe-" + [Guid]::NewGuid().ToString('N') + ".exe")
+    $probeSourcePath = [IO.Path]::ChangeExtension($probePath, '.cs')
+    $probeCompiler = Join-Path (Split-Path -Parent $script:msbuild) 'Roslyn\csc.exe'
     try {
+        if (-not (Test-Path -LiteralPath $probeCompiler -PathType Leaf)) {
+            throw "The MSBuild Roslyn compiler is missing: $probeCompiler"
+        }
+        [IO.File]::WriteAllText($probeSourcePath,
+            'internal static class SignatureProbe { private static int Main() { return 0; } }',
+            [Text.UTF8Encoding]::new($false))
+        [array]$compileOutput = @(& $probeCompiler /nologo /target:exe /platform:x64 "/out:$probePath" $probeSourcePath 2>&1)
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $probePath -PathType Leaf)) {
+            foreach ($line in $compileOutput) { Write-Host $line }
+            throw 'Could not compile the temporary signing probe.'
+        }
         [array]$signOutput = @(
             & $script:signTool sign /fd SHA256 /f $localPfxPath `
                 /p $script:signingPassword $probePath 2>&1 |
@@ -264,8 +264,8 @@ function Assert-NativeSignToolAccess {
         }
         Write-Host "SignTool/PFX native access preflight PASS."
     } finally {
-        # Удаляется только созданная выше временная копия внутри version workRoot.
-        Remove-Item -LiteralPath $probePath -Force -ErrorAction SilentlyContinue
+        # Delete only this invocation's generated probe files in version workRoot.
+        Remove-Item -LiteralPath $probePath, $probeSourcePath -Force -ErrorAction SilentlyContinue
     }
 }
 
@@ -303,7 +303,6 @@ function Build-Package {
     $packageArtifactRoot = Join-Path $artifactRoot $Name
     # Все свойства передаются одному вызову MSBuild. Важные причины:
     # - Rebuild исключает использование stale outputs;
-    # - только x64, потому что продукт и Cython runtime x64-only;
     # - GeneratedAssetsRoot подменяет только registry-derived assets;
     # - PackageBuildVersion меняет Identity.Version в технической копии manifest внутри obj;
     # - подписание отключено в MSBuild и выполняется одинаково нашим SignTool;
@@ -318,14 +317,13 @@ function Build-Package {
         "/t:Rebuild",
         # Пользовательский пакет: оптимизированная сборка без DEBUG/PDB.
         "/p:Configuration=Release",
-        # Единственная поддерживаемая архитектура приложения.
-        "/p:Platform=x64",
-        # Явный x64 runtime identifier для UWP/.NET dependency resolution.
-        "/p:RuntimeIdentifier=win10-x64-aot",
+        "/p:Platform=$Architecture",
+        "/p:RuntimeIdentifier=win10-$targetArch-aot",
         # Каталог только со сгенерированными assets; manifest всегда берётся из проекта.
         "/p:GeneratedAssetsRoot=$AssetsRoot",
         # Версия подставляется в obj-копию единственного статического manifest.
         "/p:PackageBuildVersion=$Version",
+        "/p:ManagedBackendRoot=$managedRoot",
         # Собственный bin роли; завершающий backslash требуется MSBuild paths.
         "/p:OutputPath=$(Join-Path $packageBuildRoot 'bin')\",
         # Собственный obj, включая PRI и техническую versioned-копию manifest.
@@ -342,10 +340,8 @@ function Build-Package {
         "/p:AppxTestLayoutEnabled=true",
         # Не добавлять TelemetryDependencies/LogSideloadingTelemetry.ps1.
         "/p:AppxLogTelemetryFromSideloadingScript=false",
-        # Bundle бессмысленен при единственной x64 архитектуре.
         "/p:AppxBundle=Never",
-        "/p:AppxBundlePlatforms=x64",
-        # Не публиковать ARM/x86 framework dependency branches.
+        "/p:AppxBundlePlatforms=$Architecture",
         "/p:AppxExcludeArmFrameworkSdkPackagesFromLayout=true",
         "/p:AppxExcludeX86FrameworkSdkPackagesFromLayout=true",
         # AppInstaller feed/update URL пока не является частью продукта.
@@ -413,6 +409,9 @@ function Build-Package {
         if ([string]$manifest.Package.Identity.Version -ne $Version) {
             throw "$Name version mismatch: $($manifest.Package.Identity.Version)."
         }
+        if ([string]$manifest.Package.Identity.ProcessorArchitecture -ine $targetArch) {
+            throw "$Name architecture mismatch: $($manifest.Package.Identity.ProcessorArchitecture), expected $targetArch."
+        }
         if (-not $archive.GetEntry("Assets/PdrModels/index.json")) {
             throw "Manager package has no model-localized PDR index."
         }
@@ -469,9 +468,7 @@ function Build-Package {
         if (-not $archive.GetEntry("pyToneRIP.QueueHelper.exe")) {
             throw "Manager package has no QueueHelper."
         }
-        if (-not $archive.GetEntry("Runtime/pyToneRIP.Runtime.exe")) {
-            throw "Manager package has no shared Python runtime."
-        }
+        & (Join-Path $scriptRoot "Assert-ManagedPackagePayload.ps1") -Archive $archive -Version $Version
     } finally {
         # Освобождаем file handle, иначе последующая подпись/копирование/очистка
         # на Windows может получить Access Denied.
@@ -501,9 +498,9 @@ function Get-ArtifactRelativePath {
 # Возвращает catalog entries x64 framework dependencies одного MSIX.
 function Get-PackageDependencies {
     # UWP framework dependencies MSBuild кладёт рядом с конкретным MSIX в
-    # Dependencies\x64. Manager installer должен знать их точные файлы и хеши.
+    # Dependencies\$targetArch. Manager installer должен знать их точные файлы и хеши.
     param([Parameter(Mandatory = $true)][System.IO.FileInfo]$Package)
-    $dependencyRoot = Join-Path $Package.Directory.FullName "Dependencies\x64"
+    $dependencyRoot = Join-Path $Package.Directory.FullName "Dependencies\$targetArch"
     # Пустой список корректен, если все необходимые framework packages уже
     # включены иначе или конкретная роль не породила dependencies.
     if (-not (Test-Path -LiteralPath $dependencyRoot)) {
@@ -523,10 +520,6 @@ function Get-PackageDependencies {
     )
 }
 
-# До начала дорогой работы проверяем обязательное проектное окружение.
-if (-not (Test-Path -LiteralPath $pythonPath)) {
-    throw "Project-local Python environment was not found: $pythonPath"
-}
 # Нельзя молча затереть уже выданную версию. Для продолжения оборванной именно
 # этой сборки пользователь должен явно передать -Resume.
 if ((Test-Path -LiteralPath $artifactRoot) -and -not $Resume) {
@@ -550,30 +543,12 @@ if ($SigningPreflightOnly) {
     return
 }
 
-if (-not $SkipPythonRuntimeBuild) {
-    # Полная сборка создаёт свежий Cython .pyd и PyInstaller one-folder runtime.
-    # Это выполняется один раз: model packages не содержат и не дублируют runtime.
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $runtimeBuild
-    if ($LASTEXITCODE -ne 0) { throw "Python runtime build failed with exit code $LASTEXITCODE." }
-} elseif (-not (Test-Path -LiteralPath (Join-Path $scriptRoot "runtime\dist\pyToneRIP.Runtime\pyToneRIP.Runtime.exe"))) {
-    # Skip разрешён только при наличии уже проверяемого executable. Иначе пакет
-    # мог бы успешно скомпилироваться, но не уметь запускать backend на VM.
-    throw "The verified shared Python runtime is missing."
-}
-
-# Python registry является единственным источником моделей. Generator создаёт
-# общий capabilities JSON и отдельный PDC/PDR для каждой модели в generated/Assets.
-# Статический manifest при этом не генерируется. Отдельные model MSIX не нужны:
-# VirtualPrinterManager связывает выбранный PDC с очередью во время Add.
-Write-Host "Generating package assets for $Version; this step may take several minutes..."
-& $pythonPath -X utf8 -m xp750_rip psa-generate-package-assets --output-dir $generatedRoot --version $Version
-$assetGeneratorExitCode = $LASTEXITCODE
-if ($assetGeneratorExitCode -ne 0) {
-    throw ("Package asset generation failed: Python exit code {0} (0x{1}); output={2}. See the Python error above." -f
-        $assetGeneratorExitCode, ([int]$assetGeneratorExitCode).ToString("X8"), $generatedRoot)
-}
+& (Join-Path $scriptRoot 'Build-ManagedBackend.ps1') -OutputRoot $managedRoot -Version $Version
+Write-Host "Generating managed package assets for $Version..."
+& (Join-Path $managedRoot 'pyToneRIP.AssetCompiler.exe') --output-dir $generatedRoot --version $Version
+if ($LASTEXITCODE -ne 0) { throw "Managed asset generation failed: $LASTEXITCODE." }
 if (-not (Test-Path -LiteralPath $catalogPath -PathType Leaf)) {
-    throw "Package asset generator exited successfully but did not create the catalog: $catalogPath"
+    throw "Managed asset generation did not create $catalogPath."
 }
 Write-Host "Package assets generated: $catalogPath"
 
@@ -587,8 +562,8 @@ New-Item -ItemType Directory -Path $artifactRoot -Force | Out-Null
         [System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
 # Читаем generated catalog как изменяемый PowerShell object. Он описывает
 # модели/PDC, но единственным устанавливаемым пакетом является Manager.
-$catalog = Get-Content -LiteralPath $catalogPath -Raw | ConvertFrom-Json
-# Manager содержит GUI, все model PDC, workflow task, helper и общий runtime.
+$catalog = Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | ConvertFrom-Json
+# Manager содержит GUI, все model PDC, workflow task, Desktop-хост и управляемые библиотеки.
 $managerPackage = Build-Package -Name "Manager" `
     -AssetsRoot (Join-Path $generatedRoot "Assets") `
     -ExpectedIdentity ([string]$catalog.core.package_identity)
@@ -643,6 +618,8 @@ Copy-Item -LiteralPath (Join-Path $scriptRoot "Clear-PyToneRipRegistryState.ps1"
     -Destination $artifactRoot -Force
 Copy-Item -LiteralPath (Join-Path $scriptRoot "Test-ModulePackageSet.ps1") `
     -Destination $artifactRoot -Force
+Copy-Item -LiteralPath (Join-Path $scriptRoot "Assert-ManagedPackagePayload.ps1") `
+    -Destination $artifactRoot -Force
 # Если для этой версии подготовлена точная VM-инструкция, кладём её рядом с
 # installer. Отсутствие документа не ломает общую фабрику будущих версий.
 $vmGuide = Join-Path $scriptRoot ("TEST_" + $Version + "_VM_RU.md")
@@ -668,7 +645,7 @@ $readyMarker = [ordered]@{
 # анализирует ровно тот переносимый каталог, который получит пользователь.
 & powershell.exe -NoProfile -ExecutionPolicy Bypass `
     -File (Join-Path $scriptRoot "Test-ModulePackageSet.ps1") `
-    -ModuleSetRoot $artifactRoot
+    -ModuleSetRoot $artifactRoot -ExpectedArchitecture $targetArch
 if ($LASTEXITCODE -ne 0) {
     Remove-Item -LiteralPath $readyMarkerPath -Force -ErrorAction SilentlyContinue
     throw "Final ModuleSet audit failed with exit code $LASTEXITCODE."

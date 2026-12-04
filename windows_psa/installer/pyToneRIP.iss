@@ -21,6 +21,8 @@
 AppId={{C6BD7D38-8D0C-4E7E-8DB2-AF66D4356387}
 AppName=pyToneRIP Setup
 AppVersion={#PackageVersion}
+VersionInfoVersion={#PackageVersion}
+VersionInfoProductVersion={#PackageVersion}
 AppPublisher=pyToneRIP Open Source Project
 DefaultDirName={autopf}\pyToneRIP Setup
 DisableDirPage=yes
@@ -81,15 +83,37 @@ Name: "uk_UA"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 en_US.LanguageName=English (United States)
 
 [CustomMessages]
+en_US.OfferTaskbarPin=Pin pyToneRIP to the taskbar
+en_GB.OfferTaskbarPin=Pin pyToneRIP to the taskbar
+ru_RU.OfferTaskbarPin=Закрепить pyToneRIP на панели задач
+de_DE.OfferTaskbarPin=pyToneRIP an die Taskleiste anheften
+fr_FR.OfferTaskbarPin=Épingler pyToneRIP à la barre des tâches
+it_IT.OfferTaskbarPin=Aggiungi pyToneRIP alla barra delle applicazioni
+es_ES.OfferTaskbarPin=Anclar pyToneRIP a la barra de tareas
+pt_PT.OfferTaskbarPin=Afixar pyToneRIP na barra de tarefas
+uk_UA.OfferTaskbarPin=Закріпити pyToneRIP на панелі завдань
+bg_BG.OfferTaskbarPin=Закачане на pyToneRIP към лентата на задачите
+cs_CZ.OfferTaskbarPin=Připnout pyToneRIP na hlavní panel
+da_DK.OfferTaskbarPin=Fastgør pyToneRIP til proceslinjen
+el_GR.OfferTaskbarPin=Καρφίτσωμα του pyToneRIP στη γραμμή εργασιών
+et_EE.OfferTaskbarPin=Kinnita pyToneRIP tegumiribale
+fi_FI.OfferTaskbarPin=Kiinnitä pyToneRIP tehtäväpalkkiin
+ga_IE.OfferTaskbarPin=Pionnáil pyToneRIP leis an tascbharra
+hr_HR.OfferTaskbarPin=Prikvači pyToneRIP na programsku traku
+hu_HU.OfferTaskbarPin=A pyToneRIP rögzítése a tálcán
+lt_LT.OfferTaskbarPin=Prisegti pyToneRIP prie užduočių juostos
+lv_LV.OfferTaskbarPin=Piespraust pyToneRIP uzdevumjoslai
+mt_MT.OfferTaskbarPin=Waħħal pyToneRIP mat-taskbar
+nl_NL.OfferTaskbarPin=pyToneRIP aan de taakbalk vastmaken
+pl_PL.OfferTaskbarPin=Przypnij pyToneRIP do paska zadań
+ro_RO.OfferTaskbarPin=Fixați pyToneRIP în bara de activități
+sk_SK.OfferTaskbarPin=Pripnúť pyToneRIP na panel úloh
+sl_SI.OfferTaskbarPin=Pripni pyToneRIP v opravilno vrstico
+sv_SE.OfferTaskbarPin=Fäst pyToneRIP i aktivitetsfältet
+
 LanguageSetupFailed=pyToneRIP was installed, but its interface language could not be saved. Select the language in the application settings. Details:
 ru_RU.LanguageSetupFailed=pyToneRIP установлен, но язык интерфейса не удалось сохранить. Выберите язык в настройках программы. Подробности:
 de_DE.LanguageSetupFailed=pyToneRIP wurde installiert, aber die Sprache der Benutzeroberfläche konnte nicht gespeichert werden. Wählen Sie die Sprache in den Programmeinstellungen. Details:
-ManagerInUse=Close the previous version of pyToneRIP and its print settings, then click Retry.
-ru_RU.ManagerInUse=Закройте предыдущую версию pyToneRIP и её окна настроек печати, затем нажмите «Повторить».
-de_DE.ManagerInUse=Schließen Sie die vorherige Version von pyToneRIP und ihre Druckeinstellungen und klicken Sie dann auf „Wiederholen“.
-ManagerInstallCancelled=The pyToneRIP update was cancelled. Installation log:
-ru_RU.ManagerInstallCancelled=Обновление pyToneRIP отменено. Журнал установки:
-de_DE.ManagerInstallCancelled=Die Aktualisierung von pyToneRIP wurde abgebrochen. Installationsprotokoll:
 PrivacyTitle=Privacy and support logs
 PrivacyDescription=How diagnostic logs are handled
 PrivacyBody=pyToneRIP never sends logs or personal data to the developer or a support server. The Prepare log files button creates a ZIP archive on your desktop containing only technical error codes, categories, counts and Windows event IDs. The ZIP contains no personal data: original log text, names, file paths, IP addresses and document data are excluded. The app does not send this archive; only you can share it outside the app.
@@ -102,19 +126,16 @@ de_DE.PrivacyBody=pyToneRIP sendet niemals Protokolle oder personenbezogene Date
 UninstallReportQuestion=Would you like to create a ZIP of the available pyToneRIP logs on your desktop?
 UninstallReportCreated=A ZIP with available logs was created on your desktop (pyToneRIP-logs-*.zip).
 UninstallReportFailed=The log archive could not be created. The cleanup log remains here:
-UninstallElevationCancelled=The Windows administrator prompt was cancelled. Click Retry, then confirm the Windows prompt to continue uninstalling pyToneRIP.
 ru_RU.UninstallReportQuestion=Создать ZIP-архив доступных журналов pyToneRIP на рабочем столе?
 ru_RU.UninstallReportCreated=ZIP-архив доступных журналов создан на рабочем столе (pyToneRIP-logs-*.zip).
 ru_RU.UninstallReportFailed=Не удалось создать архив журналов. Журнал удаления остаётся здесь:
-ru_RU.UninstallElevationCancelled=Запрос Windows на права администратора был отменён. Нажмите «Повторить» и подтвердите запрос Windows, чтобы продолжить удаление pyToneRIP.
 de_DE.UninstallReportQuestion=Möchten Sie eine ZIP-Datei mit den verfügbaren pyToneRIP-Protokollen auf dem Desktop erstellen?
 de_DE.UninstallReportCreated=Eine ZIP-Datei mit verfügbaren Protokollen wurde auf dem Desktop erstellt (pyToneRIP-logs-*.zip).
 de_DE.UninstallReportFailed=Das Protokollarchiv konnte nicht erstellt werden. Das Bereinigungsprotokoll befindet sich hier:
-de_DE.UninstallElevationCancelled=Die Windows-Abfrage nach Administratorrechten wurde abgebrochen. Klicken Sie auf „Wiederholen“ und bestätigen Sie die Windows-Abfrage, um pyToneRIP zu deinstallieren.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "quicklaunchicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "taskbaricon"; Description: "{cm:OfferTaskbarPin}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
 Source: "{#ModuleSetDir}\catalog.json"; DestDir: "{app}\Payload"; Flags: ignoreversion
@@ -122,6 +143,7 @@ Source: "{#ModuleSetDir}\catalog.sig"; DestDir: "{app}\Payload"; Flags: ignoreve
 Source: "{#ModuleSetDir}\PACKAGE-READY.json"; DestDir: "{app}\Payload"; Flags: ignoreversion
 Source: "{#ModuleSetDir}\pyToneRIP-TestSigning.cer"; DestDir: "{app}\Payload"; Flags: ignoreversion
 Source: "{#ModuleSetDir}\Test-ModulePackageSet.ps1"; DestDir: "{app}\Payload"; Flags: ignoreversion
+Source: "{#ModuleSetDir}\Assert-ManagedPackagePayload.ps1"; DestDir: "{app}\Payload"; Flags: ignoreversion
 Source: "{#ModuleSetDir}\Install-ModuleSet-Manager.ps1"; DestDir: "{app}\Payload"; Flags: ignoreversion
 Source: "Set-InstallerLanguage.ps1"; DestDir: "{app}\Payload"; Flags: ignoreversion
 Source: "..\Uninstall-pyToneRIP.ps1"; DestDir: "{app}\Payload"; Flags: ignoreversion
@@ -136,10 +158,11 @@ Source: "{#InstallerLicense}"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags:
 ; MSIX supplies the application's Start entry.
 ; Remove only the legacy installer shortcut when it still exists.
 [InstallDelete]
+Type: files; Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\pyToneRIP.lnk"
 Type: files; Name: "{group}\pyToneRIP.lnk"; Check: FileExists(ExpandConstant('{group}\pyToneRIP.lnk'))
 Type: files; Name: "{group}\{cm:UninstallProgram,pyToneRIP}.lnk"; Check: not WizardNoIcons
 
-; Optional desktop and Quick Launch shortcuts use the stable packaged AUMID.
+; The optional desktop shortcut uses the stable packaged AUMID.
 ; Keep the uninstaller directly in Programs: the installed nested shortcut
 ; was absent from the Start app catalog, while a fresh root shortcut appeared.
 ; It has its own identity, separate from the packaged application. Keep the
@@ -147,17 +170,12 @@ Type: files; Name: "{group}\{cm:UninstallProgram,pyToneRIP}.lnk"; Check: not Wiz
 [Icons]
 Name: "{autoprograms}\{cm:UninstallProgram,pyToneRIP}"; Filename: "{uninstallexe}"; IconFilename: "{app}\pyToneRIP.ico"; AppUserModelID: "pyToneRIP.Setup.Uninstall"; Check: not WizardNoIcons
 Name: "{autodesktop}\pyToneRIP"; Filename: "{win}\explorer.exe"; Parameters: "shell:AppsFolder\pyToneRIP.Manager_qg4mjaqw0qctt!App"; IconFilename: "{app}\pyToneRIP.ico"; Tasks: desktopicon
-Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\pyToneRIP"; Filename: "{win}\explorer.exe"; Parameters: "shell:AppsFolder\pyToneRIP.Manager_qg4mjaqw0qctt!App"; IconFilename: "{app}\pyToneRIP.ico"; Tasks: quicklaunchicon
 
 ; The checkbox appears on the final page after the MSIX install has succeeded.
 [Run]
 Filename: "{win}\explorer.exe"; Parameters: "shell:AppsFolder\pyToneRIP.Manager_qg4mjaqw0qctt!App"; Description: "{cm:LaunchProgram,pyToneRIP}"; Flags: postinstall nowait skipifsilent runasoriginaluser; Check: CanLaunchManager
 
 [Code]
-const
-  ManagerInUseExitCode = 42;
-  UninstallElevationCancelledExitCode = 43;
-
 var
   ManagerInstalled: Boolean;
 
@@ -187,25 +205,9 @@ begin
     ExpandConstant('{app}\Payload\Install-ModuleSet-Manager.ps1') +
     '" -ModuleSetRoot "' + ExpandConstant('{app}\Payload') +
     '" -LogPath "' + ExpandConstant('{app}\install-msix.log') + '"';
-  repeat
-    if not ShellExec('runas', ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-      Parameters, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-      RaiseException('Could not start the pyToneRIP MSIX installer. Windows error: ' +
-        IntToStr(ResultCode));
-    if ResultCode <> ManagerInUseExitCode then
-      break;
-    Log('pyToneRIP MSIX deployment reported packages in use (0x80073D02).');
-    if WizardSilent then
-      RaiseException(ExpandConstant('{cm:ManagerInUse}') + #13#10 +
-        ExpandConstant('{app}\install-msix.log'));
-    if SuppressibleMsgBox(ExpandConstant('{cm:ManagerInUse}'), mbInformation,
-      MB_RETRYCANCEL, IDCANCEL) <> IDRETRY then
-      RaiseException(ExpandConstant('{cm:ManagerInstallCancelled}') + #13#10 +
-        ExpandConstant('{app}\install-msix.log'));
-    if Pos(' -AppendLog', Parameters) = 0 then
-      Parameters := Parameters + ' -AppendLog';
-  until False;
-  if ResultCode <> 0 then
+  if not ShellExec('runas', ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    Parameters, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated,
+    ResultCode) or (ResultCode <> 0) then
     RaiseException('pyToneRIP MSIX installation failed. See ' +
       ExpandConstant('{app}\install-msix.log') + ' for details.');
   ManagerInstalled := True;
@@ -215,6 +217,8 @@ begin
     ExpandConstant('{app}\Payload\Set-InstallerLanguage.ps1') +
     '" -Language "' + ExpandConstant('{language}') +
     '" -LogPath "' + ExpandConstant('{app}\language-setup.log') + '"';
+  if WizardIsTaskSelected('taskbaricon') then
+    Parameters := Parameters + ' -OfferTaskbarPin';
   if not ExecAsOriginalUser(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
     Parameters, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated,
     ResultCode) or (ResultCode <> 0) then
@@ -229,7 +233,6 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   ResultCode: Integer;
   Parameters: string;
-  CleanupStarted: Boolean;
 begin
   if CurUninstallStep <> usUninstall then
     exit;
@@ -239,19 +242,9 @@ begin
     ExpandConstant('{app}\Payload\Uninstall-pyToneRIP.ps1') + '" -LogPath "' +
     ExpandConstant('{app}\Payload\uninstall-cleanup.log') + '"';
   { The script records this user's SID before elevating its worker through UAC. }
-  repeat
-    CleanupStarted := Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-      Parameters, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    if not CleanupStarted or (ResultCode <> UninstallElevationCancelledExitCode) then
-      break;
-    Log('pyToneRIP uninstall elevation was cancelled (Windows error 1223).');
-    if UninstallSilent then
-      Abort;
-    if SuppressibleMsgBox(ExpandConstant('{cm:UninstallElevationCancelled}'),
-      mbInformation, MB_RETRYCANCEL, IDCANCEL) <> IDRETRY then
-      Abort;
-  until False;
-  if not CleanupStarted or (ResultCode <> 0) then
+  if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    Parameters, ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated,
+    ResultCode) or (ResultCode <> 0) then
   begin
     MsgBox('pyToneRIP could not be completely removed. Installer files were kept. Cleanup log:' + #13#10 +
       ExpandConstant('{app}\Payload\uninstall-cleanup.log'), mbError, MB_OK);

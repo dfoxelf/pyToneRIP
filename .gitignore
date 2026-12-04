@@ -9,6 +9,14 @@ AppPackages/
 wheels/
 *.egg-info
 
+# Windows package assets generated from the source printer catalog
+/windows_psa/pyToneRIP/Assets/CapabilityModels/
+/windows_psa/pyToneRIP/Assets/PdcModels/
+/windows_psa/pyToneRIP/Assets/PdrModels/
+/windows_psa/pyToneRIP/Assets/capabilities.generated.json
+/windows_psa/pyToneRIP/Assets/capabilities.common.json
+/windows_psa/pyToneRIP/Assets/capabilities.index.json
+
 # Virtual environments
 .venv
 
@@ -52,6 +60,7 @@ src/xp750_rip/_cython_kernels.c
 /windows_psa/runtime/dist/
 /windows_psa/installer/.build/
 /printer_catalog/import-drafts/
+/test_tmp_r3000/
 
 # Local diagnostics and helper files
 *.log
@@ -61,15 +70,3 @@ codex2.cmd
 
 # Separately cloned Microsoft documentation; not part of this repository
 reference/microsoft-windows-driver-docs/
-
-# Files uploaded to GitHub Releases, not source code
-/release-assets/
-
-# Generated printer assets are recreated by the build
-/windows_psa/pyToneRIP/Assets/CapabilityModels/
-/windows_psa/pyToneRIP/Assets/PdcModels/
-/windows_psa/pyToneRIP/Assets/PdrModels/
-/windows_psa/pyToneRIP/Assets/capabilities.generated.json
-/windows_psa/pyToneRIP/Assets/capabilities.common.json
-/windows_psa/pyToneRIP/Assets/capabilities.index.json
-/windows_psa/pyToneRIP/Assets/catalog-signing.cer

@@ -8,12 +8,24 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pyToneRIP.Tasks", "pyToneRI
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pyToneRIP.QueueHelper", "pyToneRIP.QueueHelper\pyToneRIP.QueueHelper.csproj", "{D6B9B874-5199-4FB5-88DD-75697644B42B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pyToneRIP.RipCore", "pyToneRIP.RipCore\pyToneRIP.RipCore.csproj", "{B0249097-BB32-4CF0-91F8-1713672F6C40}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pyToneRIP.RipWindows", "pyToneRIP.RipWindows\pyToneRIP.RipWindows.csproj", "{B0249097-BB32-4CF0-91F8-1713672F6C41}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pyToneRIP.AssetCompiler", "pyToneRIP.AssetCompiler\pyToneRIP.AssetCompiler.csproj", "{B0249097-BB32-4CF0-91F8-1713672F6C42}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
 		Release|x64 = Release|x64
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B0249097-BB32-4CF0-91F8-1713672F6C40}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B0249097-BB32-4CF0-91F8-1713672F6C40}.Release|x64.ActiveCfg = Release|Any CPU
+		{B0249097-BB32-4CF0-91F8-1713672F6C41}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B0249097-BB32-4CF0-91F8-1713672F6C41}.Release|x64.ActiveCfg = Release|Any CPU
+		{B0249097-BB32-4CF0-91F8-1713672F6C42}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B0249097-BB32-4CF0-91F8-1713672F6C42}.Release|x64.ActiveCfg = Release|Any CPU
 		{52B297C4-A4D9-4A01-A44E-B274F10B6617}.Debug|x64.ActiveCfg = Debug|x64
 		{52B297C4-A4D9-4A01-A44E-B274F10B6617}.Debug|x64.Build.0 = Debug|x64
 		{52B297C4-A4D9-4A01-A44E-B274F10B6617}.Release|x64.ActiveCfg = Release|x64

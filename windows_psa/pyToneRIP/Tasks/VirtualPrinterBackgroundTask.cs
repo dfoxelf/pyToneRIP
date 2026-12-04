@@ -95,7 +95,7 @@ namespace pyToneRIP.Tasks
                 var response = await CoreAppServiceClient.ExecuteAsync(record);
                 ThrowIfCancellationRequested();
                 WriteWorkflowStage(
-                    "Packaged Python RIP complete: " + response.Status);
+                    "Managed RIP complete: " + response.Status);
                 if (!string.Equals(response.Status, "SENT", StringComparison.Ordinal))
                     throw new InvalidOperationException(
                         "pyToneRIP Core returned unexpected terminal status: "
@@ -167,21 +167,16 @@ namespace pyToneRIP.Tasks
 
         private async Task ObservePreviewClosureAsync(Task<PrintWorkflowUICompletionStatus> launch)
         {
-            try
-            {
-                var result = await launch;
-                if (Volatile.Read(ref submissionCompleted) != 0) return;
-                if (File.Exists(Path.Combine(writer.JobFolder.Path, "preview-failed.txt"))) return;
-                if (result != PrintWorkflowUICompletionStatus.Completed
-                    || !File.Exists(Path.Combine(writer.JobFolder.Path, "preview-approved")))
-                    RequestCancellation("Print preview was closed without print approval.");
-            }
-            catch (Exception error)
-            {
-                if (Volatile.Read(ref submissionCompleted) != 0) return;
-                WriteWorkflowFailure("Print preview UI failed", error);
-                RequestCancellation("Print preview UI could not be completed.");
-            }
+            await PreviewApprovalGate.ObserveClosureAsync(
+                launch,
+                () => Volatile.Read(ref submissionCompleted) != 0
+                    || File.Exists(Path.Combine(writer.JobFolder.Path, "preview-failed.txt"))
+                    || File.Exists(Path.Combine(writer.JobFolder.Path, "preview-approved")),
+                () => RequestCancellation("Print preview was closed without print approval."),
+                error => WriteWorkflowFailure("Print preview UI failed", error));
+            WriteWorkflowStage("Preview UI completion observed: status="
+                + (launch.Status == TaskStatus.RanToCompletion ? launch.Result.ToString() : launch.Status.ToString())
+                + "; approved=" + File.Exists(Path.Combine(writer.JobFolder.Path, "preview-approved")));
         }
 
         private void OnCanceled(

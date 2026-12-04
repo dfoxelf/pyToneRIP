@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>pyToneRIP.AssetCompiler</RootNamespace>
+    <AssemblyName>pyToneRIP.AssetCompiler</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\pyToneRIP.RipCore\pyToneRIP.RipCore.csproj" />
+    <ProjectReference Include="..\pyToneRIP.RipWindows\pyToneRIP.RipWindows.csproj" />
+    <Reference Include="System.Web.Extensions" />
+    <EmbeddedResource Include="Data\*.json" />
+    <Compile Include="..\Shared\StandardMediaCatalog.cs" Link="Shared\StandardMediaCatalog.cs" />
+  </ItemGroup>
+</Project>

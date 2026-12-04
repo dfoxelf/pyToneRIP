@@ -105,7 +105,9 @@ namespace pyToneRIP.Services
                 renderer.Information["Mode"] = catalog.Printers.Single().Modes.Single(item => item.Id == printer.GetNamedString("mode")).DisplayName;
                 var selectedDither = config.GetNamedObject("adjustments").GetNamedString("dither");
                 var effectiveDither = selectedDither == "Adaptive Hybrid" ? "Ordered" : selectedDither;
-                var effectiveDitherName = catalog.Dither?.FirstOrDefault(item => item.Id == effectiveDither)?.DisplayName ?? effectiveDither;
+                if (effectiveDither == "Fast (coherent tiles)") effectiveDither = "Fast";
+                if (effectiveDither == "Very Fast (coherent tiles)") effectiveDither = "Very Fast";
+                var effectiveDitherName = effectiveDither == "Rational Supercell AM" ? LocalizationService.Get("Screening.Algorithm.RationalSupercell") : effectiveDither == "Precision Rosette AM" ? LocalizationService.Get("Screening.Algorithm.PrecisionRosette") : effectiveDither == "Adaptive Precision AM" ? LocalizationService.Get("Screening.Algorithm.AdaptivePrecision") : effectiveDither == "Balanced Rosette AM" ? LocalizationService.Get("Screening.Algorithm.BalancedRosette") : effectiveDither == "AM Rosette / CV&C (2020)" ? LocalizationService.Get("Rosette.CvcTitle") : effectiveDither == "Uniform Rosette" ? LocalizationService.Get("Rosette.UniformTitle") : effectiveDither == "Lattice-Based Screen Set / 2016" ? LocalizationService.Get("Rosette.Lattice2016Title") : effectiveDither == "Lattice-Based Screen Set" ? LocalizationService.Get("Rosette.LatticeTitle") : effectiveDither == "Hybrid AM/FM" ? LocalizationService.Get("Rosette.HybridTitle") : effectiveDither == "AM Rosette" ? LocalizationService.Get("Rosette.Title") : catalog.Dither?.FirstOrDefault(item => item.Id == effectiveDither)?.DisplayName ?? effectiveDither;
                 renderer.Information["Dither"] = selectedDither == effectiveDither
                     ? effectiveDitherName : selectedDither + " \u2192 " + effectiveDitherName;
                 renderer.Information["Curves"] = string.Join(Environment.NewLine,

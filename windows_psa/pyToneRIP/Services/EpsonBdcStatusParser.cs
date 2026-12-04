@@ -15,32 +15,6 @@ namespace pyToneRIP.Services
             { (byte)'@', (byte)'B', (byte)'D', (byte)'C', (byte)' ',
               (byte)'S', (byte)'T', (byte)'2', 13, 10 };
 
-        internal static byte? ReadState(byte[] reply)
-        {
-            if (reply == null || reply.Length == 0) return null;
-            var start = reply[0] == 0 ? 1 : 0;
-            var body = start + 12;
-            if (reply.Length < body || !Header.SequenceEqual(reply.Skip(start).Take(Header.Length)))
-                return null;
-            var end = body + (reply[start + 10] | reply[start + 11] << 8);
-            if (end > reply.Length) return null;
-            byte? state = null;
-            for (var position = body; position < end;)
-            {
-                if (end - position < 2) return null;
-                var tag = reply[position++];
-                var length = reply[position++];
-                if (position + length > end) return null;
-                if (tag == 1)
-                {
-                    if (length != 1 || state.HasValue) return null;
-                    state = reply[position];
-                }
-                position += length;
-            }
-            return state;
-        }
-
         internal static IReadOnlyList<PrinterInkLevel> ReadInk(byte[] reply)
         {
             var inks = new List<PrinterInkLevel>();

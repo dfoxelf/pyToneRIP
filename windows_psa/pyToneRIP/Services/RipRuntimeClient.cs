@@ -92,11 +92,11 @@ namespace pyToneRIP.Tasks.Services
 
                 if (File.Exists(Path.Combine(jobFolder.Path, "cancel.requested")))
                     throw new OperationCanceledException(
-                        "Windows print job cancellation requested; the printer may still be stopping.");
+                        "Windows print job was canceled while waiting for its printer.");
 
                 // Queue waiting is intentionally not charged to the job's
                 // processing timeout.  Start a separate deadline only after the
-                // packaged Python process reports RUNTIME_START.  QueueHelper
+                // managed desktop worker reports RUNTIME_START.  QueueHelper
                 // enforces the exact 30-minute active deadline; this extra minute
                 // merely lets it publish the terminal response atomically.
                 if (!activeDeadline.HasValue
@@ -105,7 +105,7 @@ namespace pyToneRIP.Tasks.Services
                 if (activeDeadline.HasValue
                     && DateTimeOffset.UtcNow >= activeDeadline.Value)
                     throw new TimeoutException(
-                        "Packaged Python RIP did not respond after its own active timeout.");
+                        "Managed RIP did not respond after its own active timeout.");
 
                 await Task.Delay(200);
             }

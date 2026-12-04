@@ -335,12 +335,11 @@ namespace pyToneRIP.QueueHelper
                 }
                 else if (string.Equals(request.Operation, "cancel-current-job", StringComparison.OrdinalIgnoreCase))
                 {
-                    var canceled = PrinterApi.CancelCurrentJob(request.CurrentName)
-                        || DeliveredPrintCancellation.CancelQueue(localState, request.CurrentName);
-                    response = QueueHelperResponse.Pass(new List<QueueDescriptor>
-                    {
-                        new QueueDescriptor { Name = request.CurrentName, Jobs = canceled ? 1u : 0u },
-                    });
+                    if (PrinterApi.HasCurrentJob(request.CurrentName))
+                        PrinterApi.CancelCurrentJob(request.CurrentName);
+                    else
+                        DeliveredPrintCancellation.CancelQueue(localState, request.CurrentName);
+                    response = QueueHelperResponse.Pass(new List<QueueDescriptor>());
                 }
                 else if (string.Equals(request.Operation, "cancel-delivered-job", StringComparison.OrdinalIgnoreCase))
                 {
@@ -696,14 +695,14 @@ namespace pyToneRIP.QueueHelper
                 throw new InvalidOperationException("Windows could not open the print jobs window.");
         }
 
-        internal static bool CancelCurrentJob(string queueName)
+        internal static void CancelCurrentJob(string queueName)
         {
             if (string.IsNullOrWhiteSpace(queueName) || !ListPrinters().Any(queue =>
                 string.Equals(queue.Name, queueName, StringComparison.OrdinalIgnoreCase)
                 && !queue.IsPendingDeletion))
                 throw new InvalidOperationException("The selected Windows printer queue no longer exists.");
-            // Finishing between the availability check and click is normal.
-            return PrintQueueCancellationMonitor.CancelCurrentJob(queueName).HasValue;
+            if (!PrintQueueCancellationMonitor.CancelCurrentJob(queueName).HasValue)
+                throw new InvalidOperationException("The selected printer has no active print job.");
         }
 
         internal static bool HasCurrentJob(string queueName)
@@ -1529,23 +1528,25 @@ namespace pyToneRIP.QueueHelper
             }
         }
 
+        private static readonly Lazy<pyToneRIP.PrintSchema.StandardMediaCatalog> StandardMediaReference =
+            new Lazy<pyToneRIP.PrintSchema.StandardMediaCatalog>(() =>
+            {
+                using (var source = typeof(Program).Assembly.GetManifestResourceStream("pyToneRIP.QueueHelper.Data.print-schema.json")
+                    ?? throw new FileNotFoundException("Windows media reference is missing."))
+                using (var reader = new StreamReader(source, Encoding.UTF8))
+                    return pyToneRIP.PrintSchema.StandardMediaCatalog.Parse(reader.ReadToEnd());
+            });
+
         private static XmlDocument CreatePageSelectionTicket(XmlDocument caps, string pageId,
             double widthMm, double heightMm, bool? borderless)
         {
             const string framework = "http://schemas.microsoft.com/windows/2003/08/printing/printschemaframework";
             const string keywords = "http://schemas.microsoft.com/windows/2003/08/printing/printschemakeywords";
-            var standard = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                { "A2", "ISOA2" },
-                { "A3", "ISOA3" }, { "A4", "ISOA4" }, { "A5", "ISOA5" }, { "A6", "ISOA6" },
-                { "B5", "JISB5" }, { "Letter", "NorthAmericaLetter" }, { "Legal", "NorthAmericaLegal" },
-                { "ENV10", "NorthAmericaNumber10Envelope" }, { "ENVC6", "ISOC6Envelope" },
-                { "Postcard", "JapanHagakiPostcard" },
-            };
+            var standard = StandardMediaReference.Value.Resolve(pageId,
+                checked((int)Math.Round(widthMm*1000)),checked((int)Math.Round(heightMm*1000)));
             var customName = "Page_" + new string(pageId.Select(c =>
                 char.IsLetterOrDigit(c) || c == '_' || c == '.' || c == '-' ? c : '_').ToArray());
-            string standardName;
-            standard.TryGetValue(pageId, out standardName);
+            string standardName = standard?.Id;
             var ns = new XmlNamespaceManager(caps.NameTable);
             ns.AddNamespace("psf", framework);
             var options = caps.SelectNodes("/psf:PrintCapabilities/psf:Feature/psf:Option", ns);

@@ -93,16 +93,15 @@ namespace pyToneRIP.Services
             });
         }
 
-        public static async Task<bool> CancelCurrentJobAsync(string queueName)
+        public static async Task CancelCurrentJobAsync(string queueName)
         {
             if (string.IsNullOrWhiteSpace(queueName))
                 throw new ArgumentException("A printer queue name is required.", nameof(queueName));
-            var result = await ExecuteAsync(new QueueHelperRequest
+            await ExecuteAsync(new QueueHelperRequest
             {
                 Operation = "cancel-current-job",
                 CurrentName = queueName,
             });
-            return result.Count == 1 && result[0].Jobs != 0;
         }
 
         public static async Task RequestPhysicalCancellationAsync(string jobId)
