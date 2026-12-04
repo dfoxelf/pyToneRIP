@@ -69,13 +69,7 @@ Assert-Hash $managerPath ([string]$catalog.core.package_sha256)
 if ([string]$readyMarker.manager_sha256 -ne [string]$catalog.core.package_sha256) {
     throw 'Readiness marker does not match the Manager MSIX.'
 }
-foreach ($dependency in @($catalog.core.dependencies)) {
-    $dependencyPath = Resolve-SetFile ([string]$dependency.package_file)
-    if ($dependencyPath -notmatch '(?i)[\\/]Dependencies[\\/]x64[\\/]') {
-        throw 'Manager has a non-x64 dependency path.'
-    }
-    Assert-Hash $dependencyPath ([string]$dependency.package_sha256)
-}
+
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::OpenRead($managerPath)
@@ -85,6 +79,28 @@ try {
     $reader = [System.IO.StreamReader]::new($manifestEntry.Open())
     try { $manifestText = $reader.ReadToEnd() } finally { $reader.Dispose() }
     [xml]$manifest = $manifestText
+    $architecture = ([string]$manifest.Package.Identity.ProcessorArchitecture).ToLowerInvariant()
+    if ($architecture -notin @("x64", "arm64")) { throw "Unexpected package architecture: $architecture" }
+    $runtimeEntry = $archive.GetEntry("Runtime/pyToneRIP.Runtime.exe")
+    if ($null -eq $runtimeEntry) { throw "Manager has no Python runtime." }
+    $memory = [System.IO.MemoryStream]::new()
+    try {
+        $stream = $runtimeEntry.Open()
+        try { $stream.CopyTo($memory) } finally { $stream.Dispose() }
+        $bytes = $memory.ToArray()
+        $offset = [BitConverter]::ToInt32($bytes, 0x3c)
+        $machine = [BitConverter]::ToUInt16($bytes, $offset + 4)
+        $expected = if ($architecture -eq "arm64") { 0xAA64 } else { 0x8664 }
+        if ($machine -ne $expected) { throw "Python runtime architecture does not match the MSIX." }
+    } finally { $memory.Dispose() }
+    foreach ($dependency in @($catalog.core.dependencies)) {
+        $dependencyPath = Resolve-SetFile ([string]$dependency.package_file)
+        $dependencyDirectory = Get-Item -LiteralPath (Split-Path -Parent $dependencyPath)
+        if ($dependencyDirectory.Name -ne $architecture -or $dependencyDirectory.Parent.Name -ne "Dependencies") {
+            throw "Manager dependency path does not match $architecture."
+        }
+        Assert-Hash $dependencyPath ([string]$dependency.package_sha256)
+    }
     if ([string]$manifest.Package.Identity.Name -ne
         [string]$catalog.core.package_identity) {
         throw 'Manager package identity mismatch.'
@@ -148,7 +164,7 @@ if ($unexpectedPackages.Count -ne 0) {
     throw "Unexpected model MSIX packages: $($unexpectedPackages.FullName -join ', ')"
 }
 $unexpectedDependencies = @(Get-ChildItem -LiteralPath $root -Recurse -Directory |
-    Where-Object { $_.Parent.Name -eq 'Dependencies' -and $_.Name -ne 'x64' })
+    Where-Object { $_.Parent.Name -eq 'Dependencies' -and $_.Name -ne $architecture })
 if ($unexpectedDependencies.Count -ne 0) {
     throw "Unexpected dependency architectures: $($unexpectedDependencies.FullName -join ', ')"
 }

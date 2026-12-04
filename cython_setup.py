@@ -1,11 +1,12 @@
 # Copyright (C) 2026 Alexander Eichhorn
 # SPDX-License-Identifier: GPL-3.0-only
 
-"""Build the x64 AOT Cython kernels in-place for development and PyInstaller."""
+"""Build the native AOT Cython kernels in-place for development and PyInstaller."""
 
 from __future__ import annotations
 
 import sys
+import sysconfig
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,9 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "src" / "xp750_rip" / "_cython_kernels.pyx"
 
 if sys.platform == "win32":
-    compile_args = ["/O2", "/openmp"]
+    compile_args = ["/O2"]
+    if sysconfig.get_platform() == "win-amd64":
+        compile_args.append("/openmp")
     link_args: list[str] = []
 else:
     compile_args = ["-O3", "-fopenmp"]

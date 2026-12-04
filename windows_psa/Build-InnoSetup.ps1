@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$Version,
+    [ValidateSet('x64','ARM64')][string]$Architecture = 'x64',
     [string]$ModuleSetRoot,
     [string]$ISCCPath = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 )
@@ -14,8 +15,10 @@ if ($Version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
 
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $artifactRoot = Join-Path $scriptRoot 'artifacts'
+$target = $Architecture.ToLowerInvariant()
+$artifactVersion = if ($target -eq 'arm64') { "$Version-arm64" } else { $Version }
 if ([string]::IsNullOrWhiteSpace($ModuleSetRoot)) {
-    $ModuleSetRoot = Join-Path $artifactRoot "pyToneRIP-ModuleSet-$Version"
+    $ModuleSetRoot = Join-Path $artifactRoot "pyToneRIP-ModuleSet-$artifactVersion"
 }
 $moduleRoot = (Resolve-Path -LiteralPath $ModuleSetRoot -ErrorAction Stop).ProviderPath
 foreach ($cleanupFile in @('Uninstall-pyToneRIP.ps1', 'Clear-PyToneRipPrintState.ps1', 'Clear-PyToneRipRegistryState.ps1')) {
@@ -50,6 +53,7 @@ try {
     if ($null -eq $entry) { throw 'Manager MSIX has no AppxManifest.xml.' }
     $reader = [System.IO.StreamReader]::new($entry.Open())
     try { [xml]$manifest = $reader.ReadToEnd() } finally { $reader.Dispose() }
+    if ($manifest.Package.Identity.ProcessorArchitecture -ne $target) { throw "MSIX does not target $Architecture." }
     if ($manifest.Package.Identity.Name -ne 'pyToneRIP.Manager' -or
         $manifest.Package.Identity.Publisher -ne 'CN=pyToneRIP' -or
         @($manifest.Package.Applications.Application).Count -ne 1 -or
@@ -58,7 +62,7 @@ try {
     }
 } finally { $archive.Dispose() }
 
-$setupPath = Join-Path $artifactRoot "pyToneRIP-Setup-$Version-Beta.exe"
+$setupPath = Join-Path $artifactRoot "pyToneRIP-Setup-$artifactVersion-Beta.exe"
 if (Test-Path -LiteralPath $setupPath) {
     throw "Setup EXE already exists; refusing to overwrite it: $setupPath"
 }
@@ -140,6 +144,8 @@ foreach ($item in $wizardImages) {
 $issPath = Join-Path $scriptRoot 'installer\pyToneRIP.iss'
 $arguments = @(
     "/DPackageVersion=$Version",
+    "/DArtifactVersion=$artifactVersion",
+    "/DSetupTarget=$(if ($target -eq 'arm64') { 'arm64' } else { 'x64os' })",
     "/DModuleSetDir=$moduleRoot",
     "/DInstallerIcon=$iconPath",
     "/DInstallerLicense=$licensePath",

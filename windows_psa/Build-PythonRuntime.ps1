@@ -1,8 +1,10 @@
 [CmdletBinding()]
-param()
+param([ValidateSet('x64','ARM64')][string]$Architecture = 'x64')
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+$target = $Architecture.ToLowerInvariant()
+$expectedMachine = if ($target -eq "arm64") { 0xAA64 } else { 0x8664 }
 
 $scriptRoot = $PSScriptRoot
 $projectRoot = Split-Path -Parent $scriptRoot
@@ -20,12 +22,12 @@ if (-not (Test-Path -LiteralPath $python)) {
 }
 
 $cythonBuild = Join-Path $scriptRoot "Build-CythonExtensions.ps1"
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $cythonBuild
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $cythonBuild -Architecture $Architecture
 if ($LASTEXITCODE -ne 0) {
     throw "Cython extension build failed with exit code $LASTEXITCODE."
 }
 
-Write-Host "Building self-contained x64 Python RIP runtime (PyInstaller one-folder)..."
+Write-Host "Building self-contained $Architecture Python RIP runtime (PyInstaller one-folder)..."
 $env:PYINSTALLER_CONFIG_DIR = $pyInstallerConfig
 & $python -m PyInstaller `
     --noconfirm `
@@ -43,8 +45,8 @@ if (-not (Test-Path -LiteralPath $executable)) {
 $bytes = [System.IO.File]::ReadAllBytes($executable)
 $peOffset = [BitConverter]::ToInt32($bytes, 0x3c)
 $machine = [BitConverter]::ToUInt16($bytes, $peOffset + 4)
-if ($machine -ne 0x8664) {
-    throw ("Frozen runtime is not x64 (PE machine 0x{0:X4})." -f $machine)
+if ($machine -ne $expectedMachine) {
+    throw ("Frozen runtime is not $Architecture (PE machine 0x{0:X4})." -f $machine)
 }
 
 $files = @(Get-ChildItem -LiteralPath $runtime -Recurse -File)

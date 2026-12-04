@@ -17,6 +17,14 @@
   #error InstallerWizardSmallImage must be supplied by Build-InnoSetup.ps1
 #endif
 
+
+#ifndef SetupTarget
+  #define SetupTarget "x64os"
+#endif
+#ifndef ArtifactVersion
+  #define ArtifactVersion PackageVersion
+#endif
+
 [Setup]
 AppId={{C6BD7D38-8D0C-4E7E-8DB2-AF66D4356387}
 AppName=pyToneRIP Setup
@@ -28,8 +36,8 @@ DefaultGroupName=pyToneRIP
 DisableProgramGroupPage=no
 AllowNoIcons=yes
 PrivilegesRequired=lowest
-ArchitecturesAllowed=x64os
-ArchitecturesInstallIn64BitMode=x64os
+ArchitecturesAllowed={#SetupTarget}
+ArchitecturesInstallIn64BitMode={#SetupTarget}
 MinVersion=10.0.26100
 WizardStyle=modern
 DisableWelcomePage=no
@@ -38,7 +46,7 @@ WizardSmallImageFile={#InstallerWizardSmallImage}
 WizardImageStretch=yes
 Compression=lzma2
 SolidCompression=yes
-OutputBaseFilename=pyToneRIP-Setup-{#PackageVersion}-Beta
+OutputBaseFilename=pyToneRIP-Setup-{#ArtifactVersion}-Beta
 SetupIconFile={#InstallerIcon}
 LicenseFile={#InstallerLicense}
 UninstallDisplayName=pyToneRIP Setup

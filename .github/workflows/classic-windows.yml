@@ -1,0 +1,88 @@
+name: Classic Python Windows build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - README.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Classic Inno Setup (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: AMD64
+            architecture: x64
+            runner: windows-2022
+          - label: ARM64
+            architecture: arm64
+            runner: windows-11-vs2026-arm
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          architecture: ${{ matrix.architecture }}
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install locked Python dependencies
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          uv sync --locked --python (Get-Command python.exe).Source
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Build and verify MSIX and Inno Setup
+        shell: powershell
+        env:
+          PACKAGE_ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $revision = 270 + [int]$env:GITHUB_RUN_NUMBER
+          if ($revision -gt 65535) { throw 'MSIX version revision exceeds 65535.' }
+          $version = "1.0.0.$revision"
+          $architecture = $env:PACKAGE_ARCHITECTURE
+          $installerCompiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (-not (Test-Path -LiteralPath $installerCompiler -PathType Leaf)) {
+            choco install innosetup --version=6.7.1 -y --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          $modules = Join-Path $env:RUNNER_TEMP 'classic-module-set'
+          $signing = Join-Path $env:RUNNER_TEMP 'classic-test-signing'
+          & ./windows_psa/Build-ModelPackageSet.ps1 -Version $version -Architecture $architecture -OutputRoot $modules -SigningRoot $signing
+          & ./windows_psa/runtime/dist/pyToneRIP.Runtime/pyToneRIP.Runtime.exe --self-test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./windows_psa/Build-InnoSetup.ps1 -Version $version -Architecture $architecture -ModuleSetRoot $modules -ISCCPath $installerCompiler
+          $artifactVersion = if ($architecture -eq 'arm64') { "$version-arm64" } else { $version }
+          $setup = Get-Item -LiteralPath "windows_psa/artifacts/pyToneRIP-Setup-$artifactVersion-Beta.exe"
+          $installerOutput = Join-Path $env:RUNNER_TEMP 'classic-installer'
+          New-Item -ItemType Directory -Path $installerOutput -Force | Out-Null
+          Copy-Item -LiteralPath $setup.FullName -Destination $installerOutput
+          $hash = (Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash
+          "$hash  $($setup.Name)" | Set-Content -LiteralPath (Join-Path $installerOutput 'SHA256SUMS.txt') -Encoding Ascii
+          "CLASSIC_ARTIFACT=pyToneRIP-Classic-$version-$architecture" >> $env:GITHUB_ENV
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.CLASSIC_ARTIFACT }}
+          path: ${{ runner.temp }}/classic-installer/
+          if-no-files-found: error

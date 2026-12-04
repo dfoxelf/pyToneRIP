@@ -27,6 +27,8 @@ param(
     [ValidatePattern('^\d+\.\d+\.\d+\.\d+$')]
     [string]$Version,
 
+    [ValidateSet("x64","ARM64")][string]$Architecture = "x64",
+
     # Использовать уже существующий windows_psa/runtime/dist. Допустимо только
     # когда Python/Cython исходники не менялись. После изменения RIP или Cython
     # этот switch применять нельзя: иначе MSIX получит старый backend.
@@ -60,16 +62,18 @@ $ErrorActionPreference = "Stop"
 $scriptRoot = $PSScriptRoot
 # Корень репозитория на один уровень выше windows_psa.
 $repositoryRoot = Split-Path -Parent $scriptRoot
+$target = $Architecture.ToLowerInvariant()
+$artifactVersion = if ($target -eq "arm64") { "$Version-arm64" } else { $Version }
 # Единственный C#/XAML UWP проект Manager с единственным статическим manifest.
 # При package-сборке он получает свежие generated assets через MSBuild property.
 $projectPath = Join-Path $scriptRoot "pyToneRIP\pyToneRIP.csproj"
 # Проектный Python из .venv: гарантирует версии зависимостей из uv.lock.
 $pythonPath = Join-Path $repositoryRoot ".venv\Scripts\python.exe"
-# Отдельный сценарий создаёт x64 AOT Cython extension и PyInstaller one-folder.
+# Отдельный сценарий создаёт AOT Cython extension и PyInstaller one-folder.
 $runtimeBuild = Join-Path $scriptRoot "Build-PythonRuntime.ps1"
 # Временная рабочая зона конкретной версии. Это не выдаваемый пользователю
 # artifact и не место для ручного редактирования исходников.
-$workRoot = Join-Path $repositoryRoot "tmp\package-factory-$Version"
+$workRoot = Join-Path $repositoryRoot "tmp\package-factory-$artifactVersion"
 # Здесь Python generator создаёт только capabilities/PDC/PDR/catalog.
 $generatedRoot = Join-Path $workRoot "generated"
 # Изолированные bin/obj каждого пакета. Изоляция исключает смешивание identities
@@ -78,7 +82,7 @@ $buildRoot = Join-Path $workRoot "build"
 # Финальный каталог, который целиком копируется на VM. По умолчанию версия
 # является частью имени, поэтому предыдущие рабочие сборки не перезаписываются.
 $artifactRoot = if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
-    Join-Path $scriptRoot "artifacts\pyToneRIP-ModuleSet-$Version"
+    Join-Path $scriptRoot "artifacts\pyToneRIP-ModuleSet-$artifactVersion"
 } else {
     [System.IO.Path]::GetFullPath($OutputRoot)
 }
@@ -146,11 +150,11 @@ function Find-SignTool {
     # и выбираем первый существующий x64 SignTool.
     $candidate = Get-ChildItem -LiteralPath $sdkBin -Directory -ErrorAction SilentlyContinue |
         Sort-Object Name -Descending |
-        ForEach-Object { Join-Path $_.FullName "x64\signtool.exe" } |
+        ForEach-Object { Join-Path $_.FullName "$target\signtool.exe" } |
         Where-Object { Test-Path -LiteralPath $_ } |
         Select-Object -First 1
     if ($candidate) { return $candidate }
-    throw "x64 signtool.exe was not found in the Windows SDK."
+    throw "$Architecture signtool.exe was not found in the Windows SDK."
 }
 
 # Создаёт при первом запуске или загружает постоянный project-local сертификат.
@@ -303,7 +307,7 @@ function Build-Package {
     $packageArtifactRoot = Join-Path $artifactRoot $Name
     # Все свойства передаются одному вызову MSBuild. Важные причины:
     # - Rebuild исключает использование stale outputs;
-    # - только x64, потому что продукт и Cython runtime x64-only;
+    # - общая целевая архитектура для Manager и Cython runtime;
     # - GeneratedAssetsRoot подменяет только registry-derived assets;
     # - PackageBuildVersion меняет Identity.Version в технической копии manifest внутри obj;
     # - подписание отключено в MSBuild и выполняется одинаково нашим SignTool;
@@ -318,10 +322,10 @@ function Build-Package {
         "/t:Rebuild",
         # Пользовательский пакет: оптимизированная сборка без DEBUG/PDB.
         "/p:Configuration=Release",
-        # Единственная поддерживаемая архитектура приложения.
-        "/p:Platform=x64",
-        # Явный x64 runtime identifier для UWP/.NET dependency resolution.
-        "/p:RuntimeIdentifier=win10-x64-aot",
+        # Целевая архитектура приложения.
+        "/p:Platform=$Architecture",
+        # Явный runtime identifier для UWP/.NET dependency resolution.
+        "/p:RuntimeIdentifier=win10-$target-aot",
         # Каталог только со сгенерированными assets; manifest всегда берётся из проекта.
         "/p:GeneratedAssetsRoot=$AssetsRoot",
         # Версия подставляется в obj-копию единственного статического manifest.
@@ -342,9 +346,9 @@ function Build-Package {
         "/p:AppxTestLayoutEnabled=true",
         # Не добавлять TelemetryDependencies/LogSideloadingTelemetry.ps1.
         "/p:AppxLogTelemetryFromSideloadingScript=false",
-        # Bundle бессмысленен при единственной x64 архитектуре.
+        # В каждом пакете одна архитектура.
         "/p:AppxBundle=Never",
-        "/p:AppxBundlePlatforms=x64",
+        "/p:AppxBundlePlatforms=$Architecture",
         # Не публиковать ARM/x86 framework dependency branches.
         "/p:AppxExcludeArmFrameworkSdkPackagesFromLayout=true",
         "/p:AppxExcludeX86FrameworkSdkPackagesFromLayout=true",
@@ -409,6 +413,9 @@ function Build-Package {
         # identity XP960, даже если MSBuild завершился без собственной ошибки.
         if ([string]$manifest.Package.Identity.Name -ne $ExpectedIdentity) {
             throw "$Name identity mismatch: $($manifest.Package.Identity.Name)."
+        }
+        if ([string]$manifest.Package.Identity.ProcessorArchitecture -ne $target) {
+            throw "$Name MSIX does not target $Architecture."
         }
         if ([string]$manifest.Package.Identity.Version -ne $Version) {
             throw "$Name version mismatch: $($manifest.Package.Identity.Version)."
@@ -498,12 +505,12 @@ function Get-ArtifactRelativePath {
     return $fullPath.Substring($root.Length)
 }
 
-# Возвращает catalog entries x64 framework dependencies одного MSIX.
+# Возвращает catalog entries целевых framework dependencies одного MSIX.
 function Get-PackageDependencies {
     # UWP framework dependencies MSBuild кладёт рядом с конкретным MSIX в
-    # Dependencies\x64. Manager installer должен знать их точные файлы и хеши.
+    # Dependencies\<architecture>. Manager installer должен знать их точные файлы и хеши.
     param([Parameter(Mandatory = $true)][System.IO.FileInfo]$Package)
-    $dependencyRoot = Join-Path $Package.Directory.FullName "Dependencies\x64"
+    $dependencyRoot = Join-Path $Package.Directory.FullName "Dependencies\$target"
     # Пустой список корректен, если все необходимые framework packages уже
     # включены иначе или конкретная роль не породила dependencies.
     if (-not (Test-Path -LiteralPath $dependencyRoot)) {
@@ -553,7 +560,7 @@ if ($SigningPreflightOnly) {
 if (-not $SkipPythonRuntimeBuild) {
     # Полная сборка создаёт свежий Cython .pyd и PyInstaller one-folder runtime.
     # Это выполняется один раз: model packages не содержат и не дублируют runtime.
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $runtimeBuild
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $runtimeBuild -Architecture $Architecture
     if ($LASTEXITCODE -ne 0) { throw "Python runtime build failed with exit code $LASTEXITCODE." }
 } elseif (-not (Test-Path -LiteralPath (Join-Path $scriptRoot "runtime\dist\pyToneRIP.Runtime\pyToneRIP.Runtime.exe"))) {
     # Skip разрешён только при наличии уже проверяемого executable. Иначе пакет
