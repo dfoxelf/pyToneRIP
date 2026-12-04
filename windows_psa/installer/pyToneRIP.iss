@@ -17,6 +17,17 @@
   #error InstallerWizardSmallImage must be supplied by Build-InnoSetup.ps1
 #endif
 
+#ifndef PackageArchitecture
+  #error PackageArchitecture must be supplied by Build-InnoSetup.ps1
+#endif
+#if PackageArchitecture == "arm64"
+  #define InstallArchitecture "arm64"
+#elif PackageArchitecture == "x64"
+  #define InstallArchitecture "x64os"
+#else
+  #error Unsupported MSIX architecture
+#endif
+
 [Setup]
 AppId={{C6BD7D38-8D0C-4E7E-8DB2-AF66D4356387}
 AppName=pyToneRIP Setup
@@ -30,8 +41,8 @@ DefaultGroupName=pyToneRIP
 DisableProgramGroupPage=no
 AllowNoIcons=yes
 PrivilegesRequired=lowest
-ArchitecturesAllowed=x64os
-ArchitecturesInstallIn64BitMode=x64os
+ArchitecturesAllowed={#InstallArchitecture}
+ArchitecturesInstallIn64BitMode={#InstallArchitecture}
 MinVersion=10.0.26100
 WizardStyle=modern
 DisableWelcomePage=no
@@ -40,7 +51,7 @@ WizardSmallImageFile={#InstallerWizardSmallImage}
 WizardImageStretch=yes
 Compression=lzma2
 SolidCompression=yes
-OutputBaseFilename=pyToneRIP-Setup-{#PackageVersion}-Beta
+OutputBaseFilename=pyToneRIP-Setup-{#PackageVersion}-{#PackageArchitecture}-Beta-uwp-psa
 SetupIconFile={#InstallerIcon}
 LicenseFile={#InstallerLicense}
 UninstallDisplayName=pyToneRIP Setup

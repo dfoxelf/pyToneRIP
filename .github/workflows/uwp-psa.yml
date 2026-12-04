@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: MSIX (${{ matrix.architecture }})
+    name: Inno Setup (${{ matrix.architecture }})
     runs-on: windows-2022
     strategy:
       fail-fast: false
@@ -18,7 +18,7 @@ jobs:
         architecture: [x64, ARM64]
     steps:
       - uses: actions/checkout@v6
-      - name: Build and verify MSIX
+      - name: Build and verify MSIX and Inno Setup
         shell: powershell
         env:
           PSA_ARCHITECTURE: ${{ matrix.architecture }}
@@ -30,13 +30,15 @@ jobs:
           $output = Join-Path $env:RUNNER_TEMP 'uwp-psa-output'
           $signing = Join-Path $env:RUNNER_TEMP 'uwp-psa-test-signing'
           & .\windows_psa\Build-ModelPackageSet.ps1 -Version $version -Architecture $env:PSA_ARCHITECTURE -OutputRoot $output -SigningRoot $signing
-          $package = @(Get-ChildItem -LiteralPath $output -Recurse -File -Filter '*.msix')
-          if ($package.Count -ne 1) { throw 'Expected one verified Manager MSIX.' }
-          $hash = (Get-FileHash -LiteralPath $package[0].FullName -Algorithm SHA256).Hash
-          "$hash  $($package[0].Name)" | Set-Content -LiteralPath ($package[0].FullName + '.sha256') -Encoding Ascii
-          "PSA_ARTIFACT=pyToneRIP-UWP-PSA-$version-$env:PSA_ARCHITECTURE" >> $env:GITHUB_ENV
+          $installers = Join-Path $env:RUNNER_TEMP 'uwp-psa-installers'
+          & .\windows_psa\Build-InnoSetup.ps1 -Version $version -Architecture $env:PSA_ARCHITECTURE -ModuleSetRoot $output -OutputDirectory $installers
+          $setup = @(Get-ChildItem -LiteralPath $installers -File -Filter '*.exe')
+          if ($setup.Count -ne 1) { throw 'Expected one Inno Setup executable.' }
+          $hash = (Get-FileHash -LiteralPath $setup[0].FullName -Algorithm SHA256).Hash
+          "$hash  $($setup[0].Name)" | Set-Content -LiteralPath ($setup[0].FullName + '.sha256') -Encoding Ascii
+          "PSA_ARTIFACT=pyToneRIP-UWP-PSA-Setup-$version-$env:PSA_ARCHITECTURE" >> $env:GITHUB_ENV
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PSA_ARTIFACT }}
-          path: ${{ runner.temp }}/uwp-psa-output
+          path: ${{ runner.temp }}/uwp-psa-installers
           if-no-files-found: error

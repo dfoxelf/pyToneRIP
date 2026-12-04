@@ -118,7 +118,7 @@ try {
         $arguments=@('-NoProfile','-ExecutionPolicy','Bypass','-File','.\windows_psa\Build-ModelPackageSet.ps1','-Version',$Version);if($SigningRoot) {$arguments+=@('-SigningRoot',$SigningRoot)}
         Run-Logged 'powershell.exe' $arguments (Join-Path $reports ($stamp+'-module-build.log'))
         Run-Logged 'powershell.exe' @('-NoProfile','-ExecutionPolicy','Bypass','-File','.\windows_psa\Build-InnoSetup.ps1','-Version',$Version) (Join-Path $reports ($stamp+'-installer-build.log'))
-        $asset=Join-Path $destination "windows_psa\artifacts\pyToneRIP-Setup-$Version-Beta.exe";if(-not (Test-Path -LiteralPath $asset -PathType Leaf) -or (Get-Item -LiteralPath $asset).Length -eq 0) {throw 'Installer missing or empty after build.'}
+        $asset=Join-Path $destination "windows_psa\artifacts\pyToneRIP-Setup-$Version-x64-Beta-uwp-psa.exe";if(-not (Test-Path -LiteralPath $asset -PathType Leaf) -or (Get-Item -LiteralPath $asset).Length -eq 0) {throw 'Installer missing or empty after build.'}
         $report.build_verified=$true;$report.status='build_verified_release_pending';$report.version=$Version;$report.asset=@{path=$asset;size=(Get-Item -LiteralPath $asset).Length;sha256=(Digest $asset)}
     }
     Save-Report;Write-Host "$($report.status): $($approved.Count) approved files; report: $reportPath"

@@ -69,7 +69,7 @@ Both scripts read `windows_psa/Version.props`, initially `2.0.0.0`. An explicit
 needs a new four-part version. The package factory builds the C# libraries and
 asset compiler, generates model assets, builds and signs the Manager MSIX, and
 audits its contents. Inno Setup accepts only the matching verified package set.
-It writes `windows_psa/artifacts/pyToneRIP-Setup-<version>-Beta.exe`.
+It writes `windows_psa/artifacts/pyToneRIP-Setup-<version>-<arch>-Beta-uwp-psa.exe`.
 
 Existing complete artifact directories are protected against overwrite.
 `-Resume` continues an incomplete package build; it does not overwrite a
@@ -83,14 +83,14 @@ together. To reuse an existing identity outside the checkout, pass
 
 ### GitHub Actions
 
-The UWP PSA workflow cross-builds independent x64 and ARM64 Release MSIX
-package sets on Windows with the Visual Studio UWP tools. The local factory
-defaults to x64. To cross-build locally, pass -Architecture ARM64 to the
-package factory. The optional Inno bootstrapper is for the default x64 set.
+The UWP PSA workflow builds independent x64 and ARM64 MSIX packages with the
+Visual Studio UWP tools. Inno Setup wraps each package, dependencies and the
+public test certificate in an EXE. Download the EXE for your Windows
+architecture from Releases. Its MSIX uses a CI-generated test certificate.
+The Inno bootstrap executable has no public Authenticode signature.
 
-CI uploads test-signed package sets as workflow artifacts. The CI test
-certificate is generated on each runner. Only its public certificate is
-distributed with the package set.
+The local scripts default to x64. Pass -Architecture ARM64 to both
+Build-ModelPackageSet.ps1 and Build-InnoSetup.ps1 to prepare an ARM64 installer.
 
 Both architectures use the same MSIX version in each Actions run. Its first
 three components come from Version.props and its fourth is the workflow run

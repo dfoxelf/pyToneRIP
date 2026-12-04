@@ -58,7 +58,7 @@
   </Resources>
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="pyToneRIP.App" uap10:SupportsMultipleInstances="true">
-      <uap:VisualElements DisplayName="pyToneRIP" Description="ms-resource:AppDescription" BackgroundColor="#F3F5F8" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <uap:VisualElements DisplayName="pyToneRIP uwp-psa" Description="ms-resource:AppDescription" BackgroundColor="#F3F5F8" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
         <printsupport:Extension Category="windows.printSupportExtension" EntryPoint="pyToneRIP.Tasks.PrintSupportExtensionBackgroundTask" />
         <printsupport:Extension Category="windows.printSupportSettingsUI" EntryPoint="pyToneRIP.App" />
