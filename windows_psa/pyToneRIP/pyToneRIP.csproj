@@ -219,25 +219,31 @@
       <PackagingOutputs Include="@(_TechnicalPackagePayload)" />
     </ItemGroup>
   </Target>
-  <!-- QueueHelper is a desktop executable built by the project reference.
-       Include it in the final payload after the UWP resource and layout steps. -->
-  <Target Name="IncludeQueueHelperInPackage"
+  <!-- ARM64 UWP uses .NET Native. The separate desktop host still loads the
+       managed DLLs, so package their original builds after UWP compilation. -->
+  <Target Name="IncludeDesktopRuntimeInPackage"
           BeforeTargets="_GenerateAppxPackageFile"
           Condition="'$(AppxPackage)' == 'true'">
     <Error Condition="!Exists('$(OutDir)pyToneRIP.QueueHelper.exe')"
            Text="QueueHelper is missing from the current build output." />
     <ItemGroup>
-      <_ExistingQueueHelperPayload Include="@(AppxPackagePayload)"
-          Condition="'%(AppxPackagePayload.TargetPath)' == 'pyToneRIP.QueueHelper.exe'" />
-      <AppxPackagePayload Remove="@(_ExistingQueueHelperPayload)" />
+      <_ExistingDesktopRuntimePayload Include="@(AppxPackagePayload)"
+          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(AppxPackagePayload.TargetPath)', '^pyToneRIP\.(QueueHelper\.exe|Rip(Core|Windows)\.dll)$'))" />
+      <AppxPackagePayload Remove="@(_ExistingDesktopRuntimePayload)" />
       <AppxPackagePayload Include="$(OutDir)pyToneRIP.QueueHelper.exe">
         <TargetPath>pyToneRIP.QueueHelper.exe</TargetPath>
         <ProjectName>$(ProjectName)</ProjectName>
         <OutputGroup>ContentFilesProjectOutputGroup</OutputGroup>
         <Architecture>$(Platform)</Architecture>
       </AppxPackagePayload>
+      <AppxPackagePayload Include="$(ManagedBackendRoot)\pyToneRIP.RipCore.dll">
+        <TargetPath>pyToneRIP.RipCore.dll</TargetPath>
+      </AppxPackagePayload>
+      <AppxPackagePayload Include="$(ManagedBackendRoot)\pyToneRIP.RipWindows.dll">
+        <TargetPath>pyToneRIP.RipWindows.dll</TargetPath>
+      </AppxPackagePayload>
     </ItemGroup>
-    <Message Importance="High" Text="Including QueueHelper in $(Platform) MSIX from $(OutDir)." />
+    <Message Importance="High" Text="Including QueueHelper and its managed libraries in the $(Platform) MSIX." />
   </Target>
   <!-- The AppX ARM exclusion property covers arm only. Visual Studio can also
        discover framework packages for the other processor architecture. -->

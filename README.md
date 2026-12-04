@@ -1,7 +1,9 @@
 # pyToneRIP
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64%20%7C%20ARM64-0078D4?style=flat-square)](#requirements)
+[![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#requirements)
+[![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#requirements)
+[![UWP PSA MSIX builds](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml/badge.svg?branch=uwp-psa&event=push)](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml?query=branch%3Auwp-psa)
 [![Architecture](https://img.shields.io/badge/backend-C%23-512BD4?style=flat-square)](#architecture)
 [![Development version](https://img.shields.io/badge/development-2.0.0.0-orange?style=flat-square)](windows_psa/Version.props)
 
