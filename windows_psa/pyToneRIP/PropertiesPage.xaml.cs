@@ -1632,6 +1632,8 @@ namespace pyToneRIP
             Curve1Box.IsEnabled = true;
             Curve2Box.IsEnabled = hasCurve1;
             Curve3Box.IsEnabled = hasCurve2;
+            Curve2Field.Opacity = hasCurve1 ? 1 : 0.55;
+            Curve3Field.Opacity = hasCurve2 ? 1 : 0.55;
             BrowseCurve1.IsEnabled = true;
             BrowseCurve2.IsEnabled = hasCurve1;
             BrowseCurve3.IsEnabled = hasCurve2;

@@ -11,7 +11,7 @@ namespace pyToneRIP.RipCore
     internal sealed class EvenToneDither
     {
         private const int Spread = 32;
-        private readonly int width, canvasWidth, bitDepth, left, phaseX, firstY;
+        private readonly int width, canvasWidth, bitDepth, left;
         private readonly int stepX, stepY, aspectWeight;
         private readonly ThresholdMatrix matrix;
         private readonly DropChoice[] choices = new DropChoice[65536];
@@ -26,7 +26,7 @@ namespace pyToneRIP.RipCore
         private struct Distance { internal int Squared, Dx, Dy; }
 
         internal EvenToneDither(DropModel drops, int channels, int width, int canvasWidth, int left,
-            int phaseX, int firstY, int dpiX, int dpiY, ThresholdMatrix matrix)
+            int dpiX, int dpiY, ThresholdMatrix matrix)
         {
             if (channels <= 0 || width <= 0 || canvasWidth % 8 != 0 || left < 0 ||
                 left > canvasWidth - width || dpiX <= 0 || dpiY <= 0)
@@ -34,8 +34,6 @@ namespace pyToneRIP.RipCore
             this.width = width;
             this.canvasWidth = canvasWidth;
             this.left = left;
-            this.phaseX = phaseX;
-            this.firstY = firstY;
             this.matrix = matrix;
             bitDepth = drops.BitDepth;
 
@@ -82,7 +80,8 @@ namespace pyToneRIP.RipCore
                         if (luts[c][codes[c][x]] != 0) { blank = false; break; }
             }
 
-            int absoluteY = firstY + row++;
+            // Virage starts scanning and indexing the matrix at the image origin.
+            int imageY = row++;
             emptyRows = blank ? Math.Min(emptyRows + 1, 5) : 0;
             if (emptyRows >= 4)
             {
@@ -93,16 +92,16 @@ namespace pyToneRIP.RipCore
             }
 
             Array.Clear(residual, 0, channels);
-            int direction = (absoluteY & 1) == 1 ? 1 : -1;
+            int direction = (imageY & 1) == 1 ? 1 : -1;
             int start = direction == 1 ? 0 : width - 1;
             int end = direction == 1 ? width : -1;
-            int matrixY = matrix == null ? 0 : Mod(absoluteY, matrix.Height);
+            int matrixY = matrix == null ? 0 : imageY % matrix.Height;
             for (int x = start; x != end; x += direction)
             {
                 if ((x & 1023) == 0) cancellation.ThrowIfCancellationRequested();
                 int position = left + x, bit = 128 >> (position & 7), index = x + Spread;
                 int threshold = 32768, commonError = 0;
-                if (matrix != null) threshold += (matrix[Mod(phaseX + x, matrix.Width), matrixY] >> 4) - 2048;
+                if (matrix != null) threshold += (matrix[x % matrix.Width, matrixY] >> 4) - 2048;
 
                 for (int c = 0; c < channels; c++)
                 {
@@ -158,10 +157,5 @@ namespace pyToneRIP.RipCore
             return packed;
         }
 
-        private static int Mod(int value, int modulus)
-        {
-            int remainder = value % modulus;
-            return remainder < 0 ? remainder + modulus : remainder;
-        }
     }
 }

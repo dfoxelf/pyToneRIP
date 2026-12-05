@@ -60,7 +60,7 @@ namespace pyToneRIP.RipCore
             if (algorithm==HalftoneKind.CoupledED || algorithm==HalftoneKind.CoupledEDCM || algorithm==HalftoneKind.DotAwareED || algorithm==HalftoneKind.DotAwareQuadRangeED)
                 adaptive=new AdaptiveDither(inks,drops,gray.Width,canvasWidth,x,y,randomSeed:0x5EED1234,coupleLightInks:algorithm==HalftoneKind.CoupledED,scanYOffset:yOffset,dotAware:algorithm==HalftoneKind.DotAwareED,quadRangeAware:algorithm==HalftoneKind.DotAwareQuadRangeED);
             else if (algorithm==HalftoneKind.EvenTone || algorithm==HalftoneKind.HybridEvenTone)
-                evenTone=new EvenToneDither(drops,inks.Length,gray.Width,canvasWidth,x,x+xOffset,y+yOffset,dpiX,dpiY,
+                evenTone=new EvenToneDither(drops,inks.Length,gray.Width,canvasWidth,x,dpiX,dpiY,
                     algorithm==HalftoneKind.HybridEvenTone?matrix:null);
             else if ((algorithm==HalftoneKind.AmRosette || algorithm==HalftoneKind.HybridRosette))
             {
