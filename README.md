@@ -1,10 +1,12 @@
 # pyToneRIP
 
-[![Classic prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-beta&style=flat-square&label=classic%20prerelease)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.270-beta)
-[![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=270)](https://github.com/dfoxelf/pyToneRIP/releases)
+[![Classic prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-beta&style=flat-square&label=classic%20prerelease&v=273)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta)
+[![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=273)](https://github.com/dfoxelf/pyToneRIP/releases)
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/blob/main/LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](#install)
-[![Download Beta 1.0.0.270](https://img.shields.io/badge/Download-Beta%201.0.0.270-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe)
+[![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#install)
+[![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#install)
+[![Download x64](https://img.shields.io/badge/Download-x64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe)
+[![Download ARM64](https://img.shields.io/badge/Download-ARM64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe)
 
 Copyright © 2026 Alexander Eichhorn.
 
@@ -12,26 +14,17 @@ pyToneRIP is a monochrome Epson raster image processor for Windows 11. Print fro
 
 ## Download the beta
 
-The current beta is **1.0.0.270**. [Download the setup installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe).
+The current beta is **1.0.0.273**. Download the [x64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe) or the [ARM64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe).
 
-This is a **prerelease** for Windows 11 x64, build 26100 or later. Printer support and the available settings depend on the selected model. Start with a small test print when using a new printer, paper, curve set, or print mode.
+This is a **prerelease** for Windows 11 x64 and ARM64, build 26100 or later. Printer support and the available settings depend on the selected model. Start with a small test print when using a new printer, paper, curve set, or print mode.
 
-<details>
-<summary>Verify the installer checksum</summary>
+See the [release notes](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta) for installer sizes and SHA-256 checksums.
 
-Installer size: **69,614,050 bytes**. SHA-256:
+## What's new in beta 273
 
-```text
-cbdd3eb5e166b63212e4ca6f16c4f855c0bbadfc1ba750d3301783e3a722c4b8
-```
+- [Changes in 1.0.0.273](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta), including the ARM64 installer, EvenTone and the QUAD curve tools.
 
-```powershell
-Get-FileHash .\pyToneRIP-Setup-1.0.0.270-Beta.exe -Algorithm SHA256
-```
-
-</details>
-
-## What's new in beta 270
+## Changes introduced in beta 270
 
 ### Find and connect your Epson printer
 
@@ -92,7 +85,7 @@ Violet printing in wide-format Commercial Edition models is not implemented. Rol
 
 ## Install
 
-1. Run the [pyToneRIP 1.0.0.270 Beta installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe) on Windows 11 x64 build 26100 or later.
+1. Download the installer for your architecture above and run it on Windows 11 build 26100 or later.
 2. Approve the administrator request to trust the package certificate and install the Manager.
 3. Start pyToneRIP, add your printer, and select its paper, physical feed, size, mode and `.quad` curves.
 4. Enable Soft Proof if you want to inspect and approve jobs before transmission, then print through the Windows printer queue from your application.
@@ -102,7 +95,7 @@ The bootstrap EXE is not Authenticode signed. Windows may show a publisher or Sm
 For a package without the bootstrap installer, open PowerShell as Administrator and run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\artifacts\pyToneRIP-ModuleSet-1.0.0.270\Install-ModuleSet-Manager.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\artifacts\pyToneRIP-ModuleSet-1.0.0.273\Install-ModuleSet-Manager.ps1
 ```
 
 ## Build requirements
@@ -121,11 +114,11 @@ Run PowerShell from the repository root:
 
 ```powershell
 uv sync --locked
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-ModelPackageSet.ps1 -Version 1.0.0.270
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-InnoSetup.ps1 -Version 1.0.0.270
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-ModelPackageSet.ps1 -Version 1.0.0.273
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows_psa\Build-InnoSetup.ps1 -Version 1.0.0.273
 ```
 
-Use a new four-part version for each build. The first script compiles Cython, freezes the Python runtime, builds and signs the Manager MSIX, and checks the result. The second creates `windows_psa/artifacts/pyToneRIP-Setup-<version>-Beta.exe`.
+Use a new four-part version for each build. The first script compiles Cython, freezes the Python runtime, builds and signs the Manager MSIX, and checks the result. The second creates `windows_psa/artifacts/pyToneRIP-Setup-<version>-Beta.exe` (x64) or `pyToneRIP-Setup-<version>-arm64-Beta.exe` (ARM64). On GitHub Actions both architectures are built automatically.
 
 On first use, the package builder creates a self-signed development certificate and a random password in `windows_psa/signing-local`. This directory is ignored by Git. Keep its PFX and password together and do not commit or share them. To reuse an existing signing identity outside the checkout, pass `-SigningRoot 'C:\path\to\private-signing-dir'` to `Build-ModelPackageSet.ps1`.
 
