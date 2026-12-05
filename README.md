@@ -3,8 +3,7 @@
 [![Classic prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-beta&style=flat-square&label=classic%20prerelease&v=273)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta)
 [![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=273)](https://github.com/dfoxelf/pyToneRIP/releases)
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/blob/main/LICENSE)
-[![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#install)
-[![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#install)
+[![Windows AMD64 and ARM64](https://img.shields.io/badge/Windows-AMD64%20%7C%20ARM64-235A92)](#install)
 [![Download x64](https://img.shields.io/badge/Download-x64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe)
 [![Download ARM64](https://img.shields.io/badge/Download-ARM64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe)
 
