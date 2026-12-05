@@ -57,7 +57,7 @@ jobs:
           PACKAGE_ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $revision = 269 + [int]$env:GITHUB_RUN_NUMBER
+          $revision = 268 + [int]$env:GITHUB_RUN_NUMBER
           if ($revision -gt 65535) { throw 'MSIX version revision exceeds 65535.' }
           $version = "1.0.0.$revision"
           $architecture = $env:PACKAGE_ARCHITECTURE

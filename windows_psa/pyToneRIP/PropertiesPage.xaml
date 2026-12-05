@@ -365,9 +365,18 @@
           <StackPanel Orientation="Horizontal"><TextBlock i18n:DeferredLocalization.Key="Auto/C8D7FCDF582D" Text="Printer connection" Style="{StaticResource SectionTitleStyle}"/><TextBlock Text="*" Foreground="{StaticResource RequiredFieldBorderBrush}" FontWeight="SemiBold" Margin="4,0,0,0" VerticalAlignment="Top"/></StackPanel>
           <RadioButton i18n:DeferredLocalization.Key="Auto/9B6A601A9FC7" x:Name="NetworkRadio" Content="Network (Raw TCP)" GroupName="Connection" IsChecked="True" Checked="ConnectionChanged"/>
           <Grid x:Name="NetworkPanel" Margin="28,4,0,10">
-            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="32"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBox i18n:DeferredLocalization.Key="Auto/5C063BCAA06D" x:Name="HostBox" VerticalAlignment="Bottom" Header="Enter your printer's IPv4 address (e.g. 192.168.1.50)" PlaceholderText="___.___.___.___" MaxLength="15" BeforeTextChanging="NetworkHostBeforeTextChanging" TextChanged="NetworkHostChanged">
+            <TextBlock x:Name="NetworkHostLabel" Text="Enter your printer's IPv4 address (e.g. 192.168.1.50)"
+                       TextWrapping="Wrap" VerticalAlignment="Bottom" Margin="0,0,8,4"/>
+            <TextBlock x:Name="NetworkPortLabel" Grid.Column="1" Text="Port"
+                       VerticalAlignment="Bottom" Margin="8,0,0,4"/>
+            <TextBox x:Name="HostBox" Grid.Row="1" Height="32" MinHeight="0" MinWidth="0"
+                     AutomationProperties.LabeledBy="{Binding ElementName=NetworkHostLabel}" PlaceholderText="___.___.___.___" MaxLength="15" BeforeTextChanging="NetworkHostBeforeTextChanging" TextChanged="NetworkHostChanged">
               <TextBox.Resources>
                 <ResourceDictionary>
                   <ResourceDictionary.ThemeDictionaries>
@@ -388,12 +397,14 @@
                 </ResourceDictionary>
               </TextBox.Resources>
             </TextBox>
-            <TextBox i18n:DeferredLocalization.Key="Auto/89BFB53203CE" x:Name="PortBox" Grid.Column="1" Header="Port" Text="9100" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Bottom" Margin="8,0,0,0"/>
-            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="8" Margin="8,0,0,0">
-              <Button x:Name="TestConnectionButton" Click="TestConnection" MinWidth="82"/>
-              <Button x:Name="SearchNetworkButton" Click="SearchNetwork"/>
+            <TextBox x:Name="PortBox" Grid.Row="1" Grid.Column="1" Height="32" MinHeight="0" Width="80" MinWidth="0"
+                     AutomationProperties.LabeledBy="{Binding ElementName=NetworkPortLabel}"
+                     Text="9100" IsReadOnly="True" IsTabStop="False" HorizontalAlignment="Left" Margin="8,0,0,0"/>
+            <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="8,0,0,0">
+              <Button x:Name="TestConnectionButton" Click="TestConnection" Height="32" MinHeight="0" MinWidth="82"/>
+              <Button x:Name="SearchNetworkButton" Click="SearchNetwork" Height="32" MinHeight="0"/>
             </StackPanel>
-            <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Spacing="6">
+            <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Spacing="6">
               <TextBlock x:Name="NetworkSearchStatus" TextWrapping="Wrap" Visibility="Collapsed"/>
               <ComboBox x:Name="NetworkSearchResults" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                         Visibility="Collapsed" SelectionChanged="NetworkSearchResultChanged"/>
