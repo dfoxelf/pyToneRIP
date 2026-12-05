@@ -114,6 +114,8 @@ namespace pyToneRIP
                 }
                 TestConnectionButton.Content = LocalizationService.Get("Code.Test");
                 MainPage.ConfigureNetworkSearchButton(SearchNetworkButton);
+                NetworkHostLabel.Text = LocalizationService.Get("Auto/5C063BCAA06D/Header");
+                NetworkPortLabel.Text = LocalizationService.Get("Auto/89BFB53203CE/Header");
                 NetworkSearchResults.Header = LocalizationService.Get("Network.Device");
                 NetworkSearchResults.PlaceholderText = LocalizationService.Get("Network.Choose");
                 ToolTipService.SetToolTip(NetworkSearchResults, LocalizationService.Get("Network.DeviceHint"));
@@ -148,9 +150,6 @@ namespace pyToneRIP
                 UsbPortBox.Header = LocalizationService.Get("Usb.PhysicalQueue");
 #endif
                 RefreshUsbButton.Content = LocalizationService.Get("Usb.Refresh");
-                PortBox.Width = 80;
-                PortBox.MinWidth = 0;
-                PortBox.HorizontalAlignment = HorizontalAlignment.Left;
                 var previewPaperGroup = "PreviewPaperWhite-" + Guid.NewGuid().ToString("N");
                 PreviewObaRadio.GroupName = PreviewObaFreeRadio.GroupName = previewPaperGroup;
                 InitializeBlendControls();

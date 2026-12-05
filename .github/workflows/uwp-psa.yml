@@ -24,7 +24,7 @@ jobs:
           PSA_ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           $base = [version](& .\windows_psa\Get-BuildVersion.ps1)
-          $revision = [int]$env:GITHUB_RUN_NUMBER
+          $revision = [int]$env:GITHUB_RUN_NUMBER - 1
           $version = & .\windows_psa\Get-BuildVersion.ps1 -Version "$($base.Major).$($base.Minor).$($base.Build).$revision"
           Write-Host "Building pyToneRIP $version for $env:PSA_ARCHITECTURE"
           $output = Join-Path $env:RUNNER_TEMP 'uwp-psa-output'
