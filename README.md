@@ -1,8 +1,7 @@
 # pyToneRIP
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](LICENSE)
-[![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#requirements)
-[![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#requirements)
+[![Windows AMD64 and ARM64](https://img.shields.io/badge/Windows-AMD64%20%7C%20ARM64-235A92)](#requirements)
 [![UWP PSA MSIX builds](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml/badge.svg?branch=uwp-psa&event=push)](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml?query=branch%3Auwp-psa)
 [![UWP PSA x64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-x64-Beta-uwp-psa.exe?style=flat-square&label=x64%20downloads&displayAssetName=false&color=087F67&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
 [![UWP PSA ARM64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-arm64-Beta-uwp-psa.exe?style=flat-square&label=ARM64%20downloads&displayAssetName=false&color=087F67&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
