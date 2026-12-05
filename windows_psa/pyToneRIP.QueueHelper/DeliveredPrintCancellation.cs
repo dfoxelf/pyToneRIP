@@ -19,17 +19,23 @@ namespace pyToneRIP.QueueHelper
         internal static bool HasJob(string localState, string queue)
         {
             var job = Latest(ReadJobs(localState).Where(item => Same(item.Queue, queue)));
+            return IsCancelable(job);
+        }
+
+        private static bool IsCancelable(Job job)
+        {
             if (job == null || !IsDelivered(job) || Acknowledged(job.Folder)) return false;
             var connection = job.Config.Connection;
             return connection.Kind != "windows_queue" || UsbRawJobCleanup.HasActiveJob(
                 job.Folder, connection.PrinterQueue, null, connection.PrinterQueueDriver);
         }
 
-        internal static void CancelQueue(string localState, string queue)
+        internal static bool CancelQueue(string localState, string queue)
         {
             var job = Latest(ReadJobs(localState).Where(item => Same(item.Queue, queue)));
-            if (job == null) throw new InvalidOperationException("The printer has no delivered print job.");
+            if (!IsCancelable(job)) return false;
             Request(localState, job.Id);
+            return true;
         }
 
         internal static void Request(string localState, string id)

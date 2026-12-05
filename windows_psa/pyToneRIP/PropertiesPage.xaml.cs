@@ -13,6 +13,7 @@ using Windows.Storage.Pickers;
 using Windows.UI;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Documents;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
 using Windows.UI.Xaml.Shapes;
@@ -25,6 +26,7 @@ namespace pyToneRIP
         public string Configuration { get; set; }
         public Action<string> Applied { get; set; }
         public Action Canceled { get; set; }
+        public Action<string, FrameworkElement, Control> ShowCurvePreview { get; set; }
     }
 
     public sealed partial class PropertiesPage : Page
@@ -44,6 +46,7 @@ namespace pyToneRIP
         private TextBlock[][] blendValues;
         private bool updatingBlend;
         private bool updatingCurves;
+        private bool curvePreviewOpen;
         private bool updatingLogicalInks;
         private bool updatingPrinterOptions;
         private bool restoringInputSource;
@@ -102,6 +105,13 @@ namespace pyToneRIP
                 }
                 deferredStrings = capturedStrings;
                 App.WriteStartupStage("PropertiesPage.InitializeComponent complete");
+                foreach (var button in new[] { RemoveCurve1, RemoveCurve2, RemoveCurve3 })
+                    SetCurveButtonHint(button, "CurvePreview.Clear");
+                foreach (var button in new[] { PreviewCurve1, PreviewCurve2, PreviewCurve3 })
+                {
+                    button.Content = LocalizationService.Get("CurvePreview.Title");
+                    SetCurveButtonHint(button, "CurvePreview.Title");
+                }
                 TestConnectionButton.Content = LocalizationService.Get("Code.Test");
                 MainPage.ConfigureNetworkSearchButton(SearchNetworkButton);
                 NetworkSearchResults.Header = LocalizationService.Get("Network.Device");
@@ -1111,6 +1121,7 @@ namespace pyToneRIP
             var printer = PrinterBox?.SelectedItem as PrinterCapability;
             var media = MediaBox?.SelectedItem as CapabilityOption;
             if (printer?.Modes == null || ModeBox == null) return;
+            preferredMode = printer.ResolveModeId(preferredMode);
             if (HasMediaSpecificModes(printer))
             {
                 var preferred = printer.Modes.FirstOrDefault(mode => string.Equals(
@@ -1445,6 +1456,102 @@ namespace pyToneRIP
                 && SameOutputResolution(mode, displayedMode));
         }
 
+        private static void SetCurveButtonHint(Button button, string key)
+        {
+            var label = LocalizationService.Get(key);
+            ToolTipService.SetToolTip(button, label);
+            Windows.UI.Xaml.Automation.AutomationProperties.SetName(button, label);
+        }
+
+        private async void ShowCurvePreview(object sender, RoutedEventArgs args)
+        {
+            if (curvePreviewOpen || !(sender is Button button)) return;
+            var index = int.Parse((string)button.Tag, CultureInfo.InvariantCulture) - 1;
+            var path = CurveBoxes()[index].Text.Trim();
+            if (path.Length == 0) return;
+            curvePreviewOpen = true;
+            try
+            {
+                var file = await ExternalCurveAccessStore.OpenCurrentAsync(path);
+                var profile = RipCore.QuadProfile.Parse(await Windows.Storage.FileIO.ReadTextAsync(file));
+                var curves = profile.InkNames.Select(ink => new KeyValuePair<string, ushort[]>(ink,
+                    Enumerable.Range(0, 256).Select(code => profile.Sample(ink, code)).ToArray())).ToList();
+                if (!string.Equals(path, CurveBoxes()[index].Text.Trim(), StringComparison.Ordinal)) return;
+                var chart = CreateCurveChart(curves);
+                var title = LocalizationService.Get("CurvePreview.Title") + " · " + System.IO.Path.GetFileName(path);
+                if (jobSettings?.ShowCurvePreview != null)
+                {
+                    jobSettings.ShowCurvePreview(title, chart, button);
+                    return;
+                }
+                var dialog = new ContentDialog
+                {
+                    Title = title, Content = chart, HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                    CloseButtonText = LocalizationService.Get("Code.Close"), DefaultButton = ContentDialogButton.Close,
+                };
+                dialog.Resources["ContentDialogMaxWidth"] = 720d;
+                await dialog.ShowAsync();
+            }
+            catch (Exception error)
+            {
+                ValidationSummary.Text = LocalizationService.Format("Code.NotApplied", error.Message);
+            }
+            finally { curvePreviewOpen = false; }
+        }
+
+        private FrameworkElement CreateCurveChart(IReadOnlyList<KeyValuePair<string, ushort[]>> curves)
+        {
+            const double left = 56, top = 27, width = 488, height = 241;
+            var canvas = new Canvas { Width = 564, Height = 320 };
+            var dark = ActualTheme == ElementTheme.Dark;
+            var foreground = new SolidColorBrush(dark ? Colors.WhiteSmoke : Colors.Black);
+            var grid = new SolidColorBrush(dark ? Colors.DimGray : Colors.LightGray);
+            void AddLabel(string text, double x, double y)
+            {
+                var label = new TextBlock { Text = text, Foreground = foreground, FontSize = 13 };
+                Canvas.SetLeft(label, x); Canvas.SetTop(label, y); canvas.Children.Add(label);
+            }
+            AddLabel(LocalizationService.Get("CurvePreview.Ink"), left, 3);
+            AddLabel(LocalizationService.Get("CurvePreview.Tone"), width / 2 - 12, 294);
+            for (var tick = 0; tick <= 4; tick++)
+            {
+                var x = left + width * tick / 4;
+                var y = top + height * (4 - tick) / 4;
+                canvas.Children.Add(new Line { X1 = x, X2 = x, Y1 = top, Y2 = top + height, Stroke = grid, StrokeThickness = 1 });
+                canvas.Children.Add(new Line { X1 = left, X2 = left + width, Y1 = y, Y2 = y, Stroke = grid, StrokeThickness = 1 });
+                var label = (tick * 25).ToString(CultureInfo.CurrentCulture);
+                AddLabel(label, x - 8, top + height + 5);
+                AddLabel(label, 22, y - 8);
+            }
+            var legend = new RichTextBlock { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = false };
+            var legendItems = new Paragraph();
+            legend.Blocks.Add(legendItems);
+            foreach (var curve in curves)
+            {
+                var color = InkColor(curve.Key);
+                if (dark && color.Equals(Colors.Black)) color = Colors.WhiteSmoke;
+                var brush = new SolidColorBrush(color);
+                var line = new Polyline { Stroke = brush, StrokeThickness = 2, Points = new PointCollection() };
+                for (var index = 0; index < curve.Value.Length; index++)
+                    line.Points.Add(new Point(left + width * index / (curve.Value.Length - 1),
+                        top + height * (1.0 - curve.Value[index] / 65535.0)));
+                canvas.Children.Add(line);
+                var entry = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    Spacing = 5,
+                    Margin = new Thickness(0, 0, 12, 4),
+                };
+                entry.Children.Add(new Rectangle { Width = 15, Height = 3, Fill = brush, VerticalAlignment = VerticalAlignment.Center });
+                entry.Children.Add(new TextBlock { Text = curve.Key, VerticalAlignment = VerticalAlignment.Center });
+                legendItems.Inlines.Add(new InlineUIContainer { Child = entry });
+            }
+            var chart = new StackPanel { MaxWidth = 640, Spacing = 8 };
+            chart.Children.Add(new Viewbox { Child = canvas, Stretch = Stretch.Uniform, MaxHeight = 350 });
+            chart.Children.Add(legend);
+            return chart;
+        }
+
         private void RemoveCurve(object sender, RoutedEventArgs args)
         {
             var index = int.Parse(
@@ -1528,9 +1635,12 @@ namespace pyToneRIP
             BrowseCurve1.IsEnabled = true;
             BrowseCurve2.IsEnabled = hasCurve1;
             BrowseCurve3.IsEnabled = hasCurve2;
-            RemoveCurve1.IsEnabled = hasCurve1;
-            RemoveCurve2.IsEnabled = hasCurve2;
-            RemoveCurve3.IsEnabled = active >= 3;
+            RemoveCurve1.Visibility = hasCurve1 ? Visibility.Visible : Visibility.Collapsed;
+            RemoveCurve2.Visibility = hasCurve2 ? Visibility.Visible : Visibility.Collapsed;
+            RemoveCurve3.Visibility = active >= 3 ? Visibility.Visible : Visibility.Collapsed;
+            PreviewCurve1.IsEnabled = hasCurve1;
+            PreviewCurve2.IsEnabled = hasCurve2;
+            PreviewCurve3.IsEnabled = active >= 3;
             for (var group = 0; group < blendSliders.Length; group++)
             {
                 SetBlendGroup(

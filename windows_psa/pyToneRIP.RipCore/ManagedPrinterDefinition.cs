@@ -48,6 +48,8 @@ namespace pyToneRIP.RipCore
         public PrintablePage[] Pages {get;set;}
         public PrintFeed[] Feeds {get;set;}
         public Dictionary<string,string> MediaAliases {get;set;}=new Dictionary<string,string>(StringComparer.Ordinal);
+        public Dictionary<string,string> ModeAliases {get;set;}=new Dictionary<string,string>(StringComparer.Ordinal);
+        public string[] MaintenanceActions {get;set;}
         public MediaPagePair[] NativeMediaPageOverrides {get;set;}=new MediaPagePair[0];
         public string[] PpdMediaChoices {get;set;}=new string[0];
         public string[] PpdPageChoices {get;set;}=new string[0];
@@ -57,7 +59,18 @@ namespace pyToneRIP.RipCore
         public string DefaultMedia {get;set;}
         public string DefaultFeed {get;set;}
         public string Id=>Protocol.Id;
-        public PrintMode Mode(string id)=>Modes.FirstOrDefault(m=>m.Id==id)??throw new ArgumentException("Unknown printer mode: "+id);
+        public PrintMode Mode(string id)
+        {
+            if(id!=null && ModeAliases.TryGetValue(id,out string alias)) id=alias;
+            return Modes.FirstOrDefault(m=>m.Id==id)??throw new ArgumentException("Unknown printer mode: "+id);
+        }
+        public bool SupportsMaintenance(string action)
+        {
+            if(MaintenanceActions!=null) return MaintenanceActions.Contains(action,StringComparer.Ordinal);
+            if(!(Protocol.BackendFamily??"").StartsWith("epson_escp2_",StringComparison.Ordinal)) return false;
+            return action=="head_clean" || action=="nozzle_check" ||
+                action=="test_page" && (Protocol.Profile!=null || Protocol.BackendFamily=="epson_escp2_model96");
+        }
         public PrintMedia Medium(string id)
         {string mapped;string canonical=MediaAliases.TryGetValue(id,out mapped)?mapped:id;return Media.FirstOrDefault(m=>m.Id==canonical)??throw new ArgumentException("Unknown medium: "+id);}
         public PrintablePage Page(string id)=>Pages.FirstOrDefault(p=>p.Id==id)??throw new ArgumentException("Unknown page: "+id);
@@ -93,6 +106,9 @@ namespace pyToneRIP.RipCore
             foreach(var mode in Modes)
             {
                 if(mode.HorizontalDpi<=0 || mode.VerticalDpi<=0 || mode.PhysicalHorizontalDpi<=0 || mode.PhysicalVerticalDpi<=0 || mode.BaseResolutionDpi<=0 || mode.VerticalPasses<=0 || mode.NozzleCount<=0 || mode.NozzleSeparation<=0 || mode.DropSizes==null || mode.DropSizes.Length==0 || double.IsNaN(mode.Density) || double.IsInfinity(mode.Density) || mode.Density<=0) throw new ArgumentException("Invalid printer mode mechanics: "+mode.Id);
+                if(Protocol.Profile?.Id=="WorkForceNative" && mode.NativeRaster==null)
+                    throw new ArgumentException("WorkForce mode is missing its native raster geometry: "+mode.Id);
+                mode.NativeRaster?.Validate();
             }
             foreach(var path in PhysicalPaths) if(path.Selectors==null || path.Selectors.Length==0 || path.Selectors.Any(s=>s<0 || s>255) || path.Selectors.Distinct().Count()!=path.Selectors.Length) throw new ArgumentException("Invalid physical raster selector: "+path.Id);
             foreach(var page in Pages) if(page.WidthPoints<=0 || page.HeightPoints<=0 || page.PrintableWidthPoints<=0 || page.PrintableHeightPoints<=0) throw new ArgumentException("Invalid printable page: "+page.Id);

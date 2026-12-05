@@ -43,6 +43,23 @@
           <SolidColorBrush x:Key="PrinterInfoBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
+      <Style x:Key="CurveRowButton" TargetType="Button">
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+      </Style>
+      <Style x:Key="CurveClearButton" TargetType="Button" BasedOn="{StaticResource CurveRowButton}">
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Style>
       <Style x:Key="PrinterInfoValueStyle" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{ThemeResource PrinterInfoValueBrush}"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
@@ -175,9 +192,54 @@
             <TextBlock i18n:DeferredLocalization.Key="Auto/33D3A7B787C3" Text="Tone curves" Style="{StaticResource SectionTitleStyle}"/>
             <TextBlock i18n:DeferredLocalization.Key="Auto/E9B5B7609835" Text="Select one to three complete .quad profiles. Active weights are always balanced to exactly 100%." Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,2,0,10"/>
             <StackPanel>
-              <StackPanel Orientation="Horizontal"><TextBlock i18n:DeferredLocalization.Key="Auto/D75511D4A6C5" Text="Curve 1 path" Style="{StaticResource Label}"/><TextBlock Text="*" Foreground="{StaticResource RequiredFieldBorderBrush}" FontWeight="SemiBold" Margin="0,5,8,0" VerticalAlignment="Center"/></StackPanel><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="Curve1Box" MinWidth="0" IsReadOnly="True" IsTabStop="False" TextChanged="CurvesChanged"/><Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve1" Grid.Column="1" Content="Browse…" Tag="1" Click="BrowseCurve" Margin="8,0" VerticalAlignment="Center"/><Button i18n:DeferredLocalization.Key="Auto/15E3A2F6A311" x:Name="RemoveCurve1" Grid.Column="2" Content="Remove" Tag="1" Click="RemoveCurve" VerticalAlignment="Center" IsEnabled="False"/></Grid>
-              <TextBlock i18n:DeferredLocalization.Key="Auto/92A80A43CCD6" Text="Curve 2 path" Style="{StaticResource Label}"/><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="Curve2Box" MinWidth="0" IsReadOnly="True" IsTabStop="False" TextChanged="CurvesChanged" IsEnabled="False"/><Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve2" Grid.Column="1" Content="Browse…" Tag="2" Click="BrowseCurve" Margin="8,0" VerticalAlignment="Center" IsEnabled="False"/><Button i18n:DeferredLocalization.Key="Auto/15E3A2F6A311" x:Name="RemoveCurve2" Grid.Column="2" Content="Remove" Tag="2" Click="RemoveCurve" VerticalAlignment="Center" IsEnabled="False"/></Grid>
-              <TextBlock i18n:DeferredLocalization.Key="Auto/4440CB41728E" Text="Curve 3 path" Style="{StaticResource Label}"/><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="Curve3Box" MinWidth="0" IsReadOnly="True" IsTabStop="False" TextChanged="CurvesChanged" IsEnabled="False"/><Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve3" Grid.Column="1" Content="Browse…" Tag="3" Click="BrowseCurve" Margin="8,0" VerticalAlignment="Center" IsEnabled="False"/><Button i18n:DeferredLocalization.Key="Auto/15E3A2F6A311" x:Name="RemoveCurve3" Grid.Column="2" Content="Remove" Tag="3" Click="RemoveCurve" VerticalAlignment="Center" IsEnabled="False"/></Grid>
+              <StackPanel Orientation="Horizontal"><TextBlock i18n:DeferredLocalization.Key="Auto/D75511D4A6C5" Text="Curve 1 path" Style="{StaticResource Label}"/><TextBlock Text="*" Foreground="{StaticResource RequiredFieldBorderBrush}" FontWeight="SemiBold" Margin="0,5,8,0" VerticalAlignment="Center"/></StackPanel>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                  <TextBox x:Name="Curve1Box" Height="32" MinHeight="0" MinWidth="0" Padding="10,4,32,4" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Center" TextChanged="CurvesChanged"/>
+                  <Button x:Name="RemoveCurve1" Style="{StaticResource CurveClearButton}" Tag="1" Click="RemoveCurve" Visibility="Collapsed">
+                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="11"/>
+                  </Button>
+                </Grid>
+                <Button x:Name="PreviewCurve1" Grid.Column="1" Style="{StaticResource CurveRowButton}" Margin="6,0,0,0" Tag="1" Click="ShowCurvePreview" IsEnabled="False" Content="Show Curves"/>
+                <Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve1" Grid.Column="2" Style="{StaticResource CurveRowButton}" Content="Browse…" Tag="1" Click="BrowseCurve" Margin="6,0,0,0"/>
+              </Grid>
+              <TextBlock i18n:DeferredLocalization.Key="Auto/92A80A43CCD6" Text="Curve 2 path" Style="{StaticResource Label}"/>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                  <TextBox x:Name="Curve2Box" Height="32" MinHeight="0" MinWidth="0" Padding="10,4,32,4" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Center" TextChanged="CurvesChanged" IsEnabled="False"/>
+                  <Button x:Name="RemoveCurve2" Style="{StaticResource CurveClearButton}" Tag="2" Click="RemoveCurve" Visibility="Collapsed">
+                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="11"/>
+                  </Button>
+                </Grid>
+                <Button x:Name="PreviewCurve2" Grid.Column="1" Style="{StaticResource CurveRowButton}" Margin="6,0,0,0" Tag="2" Click="ShowCurvePreview" IsEnabled="False" Content="Show Curves"/>
+                <Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve2" Grid.Column="2" Style="{StaticResource CurveRowButton}" Content="Browse…" Tag="2" Click="BrowseCurve" Margin="6,0,0,0" IsEnabled="False"/>
+              </Grid>
+              <TextBlock i18n:DeferredLocalization.Key="Auto/4440CB41728E" Text="Curve 3 path" Style="{StaticResource Label}"/>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                  <TextBox x:Name="Curve3Box" Height="32" MinHeight="0" MinWidth="0" Padding="10,4,32,4" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Center" TextChanged="CurvesChanged" IsEnabled="False"/>
+                  <Button x:Name="RemoveCurve3" Style="{StaticResource CurveClearButton}" Tag="3" Click="RemoveCurve" Visibility="Collapsed">
+                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="11"/>
+                  </Button>
+                </Grid>
+                <Button x:Name="PreviewCurve3" Grid.Column="1" Style="{StaticResource CurveRowButton}" Margin="6,0,0,0" Tag="3" Click="ShowCurvePreview" IsEnabled="False" Content="Show Curves"/>
+                <Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve3" Grid.Column="2" Style="{StaticResource CurveRowButton}" Content="Browse…" Tag="3" Click="BrowseCurve" Margin="6,0,0,0" IsEnabled="False"/>
+              </Grid>
             </StackPanel>
             <ToggleSwitch i18n:DeferredLocalization.Key="Auto/822E7B27C33B" x:Name="SplitToneSwitch" Header="Split Tone Curve Blending" Toggled="SplitToneChanged" Margin="0,8,0,12"/>
             <StackPanel x:Name="AllTonesPanel"><TextBlock i18n:DeferredLocalization.Key="Auto/A017CBDCAD04" Text="All Tones" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,6"/>
@@ -229,8 +291,8 @@
           <RadioButton i18n:DeferredLocalization.Key="Auto/9B6A601A9FC7" x:Name="NetworkRadio" Content="Network (Raw TCP)" GroupName="Connection" IsChecked="True" Checked="ConnectionChanged"/>
           <Grid x:Name="NetworkPanel" Margin="28,4,0,10">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <TextBox i18n:DeferredLocalization.Key="Auto/5C063BCAA06D" x:Name="HostBox" Header="Enter your printer's IPv4 address (e.g. 192.168.1.50)" PlaceholderText="___.___.___.___" MaxLength="15" BeforeTextChanging="NetworkHostBeforeTextChanging" TextChanged="NetworkHostChanged">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox i18n:DeferredLocalization.Key="Auto/5C063BCAA06D" x:Name="HostBox" VerticalAlignment="Bottom" Header="Enter your printer's IPv4 address (e.g. 192.168.1.50)" PlaceholderText="___.___.___.___" MaxLength="15" BeforeTextChanging="NetworkHostBeforeTextChanging" TextChanged="NetworkHostChanged">
               <TextBox.Resources>
                 <ResourceDictionary>
                   <ResourceDictionary.ThemeDictionaries>
@@ -251,12 +313,12 @@
                 </ResourceDictionary>
               </TextBox.Resources>
             </TextBox>
-            <TextBox i18n:DeferredLocalization.Key="Auto/89BFB53203CE" x:Name="PortBox" Grid.Column="1" Header="Port" Text="9100" IsReadOnly="True" IsTabStop="False" Margin="8,0,0,0"/>
-            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="6">
-              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
-                <Button x:Name="SearchNetworkButton" Click="SearchNetwork"/>
-                <Button x:Name="TestConnectionButton" Click="TestConnection" MinWidth="82"/>
-              </StackPanel>
+            <TextBox i18n:DeferredLocalization.Key="Auto/89BFB53203CE" x:Name="PortBox" Grid.Column="1" Header="Port" Text="9100" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Bottom" Margin="8,0,0,0"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="8" Margin="8,0,0,0">
+              <Button x:Name="TestConnectionButton" Click="TestConnection" MinWidth="82"/>
+              <Button x:Name="SearchNetworkButton" Click="SearchNetwork"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Spacing="6">
               <TextBlock x:Name="NetworkSearchStatus" TextWrapping="Wrap" Visibility="Collapsed"/>
               <ComboBox x:Name="NetworkSearchResults" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                         Visibility="Collapsed" SelectionChanged="NetworkSearchResultChanged"/>

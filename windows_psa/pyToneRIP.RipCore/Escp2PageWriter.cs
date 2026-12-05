@@ -18,6 +18,8 @@ namespace pyToneRIP.RipCore
         {
             if(output==null || !output.CanWrite || model==null || mode==null || media==null || page==null || feed==null || rows==null || paths==null || paths.Length==0 || width<=0 || width%8!=0 || height<=0) throw new ArgumentException("Invalid native page pipeline.");
             var n=Escp2ModeCompiler.Compile(mode,model);bool imported=model.Profile!=null && model.BackendFamily!="epson_escp2_model96";
+            bool blackOnly=mode.NativeRaster?.IsBlackOnly(paths)==true;
+            if(blackOnly) n.NozzleCount=mode.NativeRaster.BlackOnlyNozzleCount.Value;
             bool legacy=!imported && mode.Id=="360x180sw" && media.Id=="PLAIN_NORMAL" && feed.Id=="LowerFront" && horizontalOffset==0 && verticalOffset==0;
             int first,pageHeight,left,initial=0;bool absolute=false,clip=false;NativePageGeometry geometry;NativeJobFrames frames;
             if(imported)
@@ -27,7 +29,7 @@ namespace pyToneRIP.RipCore
                 pageHeight=EpsonPagePolicy.WeavePageHeight(model,page,n,feed);left=checked(origin.Left+Floor((long)horizontalOffset*n.HorizontalUnits,mode.HorizontalDpi));
                 geometry=EpsonPagePolicy.Geometry(model,page,n,feed);absolute=EpsonPagePolicy.UsesAbsoluteEdges(model,n);clip=model.CatalogPackageId=="pf--Epson_EcoTank_ET14100" && page.Borderless;
                 if(clip) rows=ClipBleed(rows,paths,origin.Top,verticalOffset,width,n.BitDepth,cancel);
-                frames=NativeJobFrames.Create(model,mode,media,page,feed,geometry,unidirectional,label,selected,inkConfiguration);
+                frames=NativeJobFrames.Create(model,mode,media,page,feed,geometry,unidirectional,label,selected,inkConfiguration,blackOnly);
             }
             else
             {
@@ -35,17 +37,27 @@ namespace pyToneRIP.RipCore
                 geometry=NativePageGeometry.Calculate(page,new PageGeometryOptions {PageUnits=legacy?180:n.PageManagementUnits});
                 frames=NativeJobFrames.CreateModel96(model,mode,media,page,feed,geometry,legacy,unidirectional,label,selected);
             }
-            cancel.ThrowIfCancellationRequested();Escp2Commands.Write(output,frames.Prefix);
+            bool deferPageSetup=mode.NativeRaster!=null && mode.Id==WorkForceRaster.PhotoFineMode;
+            cancel.ThrowIfCancellationRequested();
+            if(!deferPageSetup) Escp2Commands.Write(output,frames.Prefix);
             int passes;
             if(legacy) passes=WriteLegacy360(output,rows,paths,width,height,cancel);
             else
             {
                 var weave=new WeaveGeometry {Width=width,Height=height,BitDepth=n.BitDepth,HorizontalPasses=n.HorizontalPasses,VerticalPasses=n.VerticalPasses,VerticalOversample=n.VerticalOversample,
                     Nozzles=n.NozzleCount,NozzlePitchRows=n.EffectiveNozzleSeparation,FirstLine=first,PageHeightRows=pageHeight,InitialFeedRows=initial,VerticalUnits=n.VerticalUnits,PrintedVerticalDpi=n.PrintedVerticalDpi,
-                    PhysicalHorizontalDpi=n.PhysicalHorizontalDpi,PrintedHorizontalDpi=n.PrintedHorizontalDpi,LeftUnits=left,AbsolutePageEdges=absolute,ClipNegativeRows=clip};
-                passes=StreamingWeave.Write(output,rows,paths,weave,cancel);
+                    PhysicalHorizontalDpi=n.PhysicalHorizontalDpi,PrintedHorizontalDpi=n.PrintedHorizontalDpi,LeftUnits=left,AbsolutePageEdges=absolute,ClipNegativeRows=clip,
+                    BeforeFirstPass=deferPageSetup?(Action)(()=>Escp2Commands.Write(output,frames.Prefix)):null};
+                passes=mode.NativeRaster==null ? StreamingWeave.Write(output,rows,paths,weave,cancel)
+                    : mode.NativeRaster.Write(output,rows,paths,weave,blackOnly,cancel);
             }
-            cancel.ThrowIfCancellationRequested();if(passes==0) output.WriteByte(10);Escp2Commands.Write(output,frames.Trailer);return passes;
+            cancel.ThrowIfCancellationRequested();
+            if(passes==0)
+            {
+                if(deferPageSetup) Escp2Commands.Write(output,frames.Prefix);
+                output.WriteByte(10);
+            }
+            Escp2Commands.Write(output,frames.Trailer);return passes;
         }
         private static IEnumerable<PhysicalRow> ClipBleed(IEnumerable<PhysicalRow> rows,PhysicalPath[] paths,int top,int offset,int width,int bits,CancellationToken cancel)
         {

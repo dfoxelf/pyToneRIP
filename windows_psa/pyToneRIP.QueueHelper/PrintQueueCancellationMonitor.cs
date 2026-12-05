@@ -140,8 +140,14 @@ namespace pyToneRIP.QueueHelper
             try
             {
                 if (!SetJobW(printer, current.Id, 0, IntPtr.Zero, JobControlDelete))
-                    throw new Win32Exception(Marshal.GetLastWin32Error(),
-                        "Windows could not cancel the current print job.");
+                {
+                    var error = Marshal.GetLastWin32Error();
+                    // The job can leave the Windows queue before reaching SetJob.
+                    // Let the caller try the delivered-job record in that case.
+                    if ((error == 2 || error == 87 || error == 259)
+                        && !ReadJobs(queueName).Exists(job => job.Id == current.Id)) return null;
+                    throw new Win32Exception(error, "Windows could not cancel the current print job.");
+                }
                 return current.Id;
             }
             finally { ClosePrinter(printer); }
@@ -159,7 +165,7 @@ namespace pyToneRIP.QueueHelper
             QueueJob current = null;
             foreach (var job in jobs)
             {
-                if ((job.Status & (JobStatusDeleting | JobStatusDeleted | JobStatusComplete)) != 0)
+                if ((job.Status & (JobStatusDeleting | JobStatusDeleted | JobStatusComplete | JobStatusPrinted)) != 0)
                     continue;
                 if (current == null ||
                     ((job.Status & JobStatusPrinting) != 0 &&

@@ -80,6 +80,8 @@ namespace pyToneRIP.RipCore
         public ManagedPrinterDefinition Printer=>printer;
         public PrintMode Mode=>mode;
         public PhysicalPath[] PhysicalPaths=>(PhysicalPath[])paths.Clone();
+        public int MaximumRasterNozzles=>mode.NativeRaster?.MaximumNozzles(mode.NozzleCount,paths)
+            ??(mode.PrinterWeaveMode.HasValue?1:mode.NozzleCount);
         public IReadOnlyList<string> LogicalInks=>Array.AsReadOnly(inks);
         public double DensityFactor {get;}
         public ManagedRipRenderer(RipJobSettings settings,ThresholdMatrixResources matrices=null)
@@ -119,7 +121,11 @@ namespace pyToneRIP.RipCore
                 var runtime=new QuadRuntime(settings.Profiles,settings.SplitTone?settings.Highlights??blend:blend,settings.SplitTone?settings.Midtones??blend:blend,settings.SplitTone?settings.Shadows??blend:blend,settings.SplitTone,settings.Gamma,settings.InkLimit,DensityFactor);
                 for(int c=0;c<inks.Length;c++) luts[c]=settings.ProcessingBits==8?runtime.Compile8(inks[c]):runtime.Compile16(inks[c]);
             }
-            drops=new DropModel(mode.DropSizes,mode.BitDepth);algorithm=RasterPipeline.ParseAlgorithm(settings.Dither);matrix=(matrices??new ThresholdMatrixResources()).Select(algorithm,mode.OrderedMatrixId);
+            drops=new DropModel(mode.DropSizes,mode.BitDepth);algorithm=RasterPipeline.ParseAlgorithm(settings.Dither);
+            var thresholdResources=matrices??new ThresholdMatrixResources();
+            matrix=algorithm==HalftoneKind.HybridEvenTone
+                ?thresholdResources.SelectHybridEvenTone(mode.HorizontalDpi,mode.VerticalDpi)
+                :thresholdResources.Select(algorithm,mode.OrderedMatrixId);
         }
         public PreparedRipPage PreparePage(IGrayRows gray,IRgbRows rgb,double? dpiX,double? dpiY,CancellationToken cancel)
         {

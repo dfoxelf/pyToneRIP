@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Nem található kompatibilis Epson nyomtatási sor a Windowsban.</value></data>
   <data name="Queue.SearchFailed"><value>A Windows nyomtatási sorai nem találhatók.</value></data>
   <data name="Queue.Assigned"><value>A(z) {0} Windows nyomtatási sor már hozzá van rendelve egy pyToneRIP nyomtatóhoz.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>A kiválasztott nyomtatón nincs aktív nyomtatási feladat.</value></data>
+  <data name="CurvePreview.Clear"><value>Görbe törlése</value></data>
+  <data name="CurvePreview.Title"><value>Görbék megtekintése</value></data>
+  <data name="CurvePreview.Tone"><value>Bemeneti tónus, %</value></data>
+  <data name="CurvePreview.Ink"><value>Tintafedettség, %</value></data>
 </root>

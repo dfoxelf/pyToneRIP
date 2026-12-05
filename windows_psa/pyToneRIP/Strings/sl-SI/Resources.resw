@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>V sistemu Windows ni bilo najdenih združljivih čakalnih vrst Epson.</value></data>
   <data name="Queue.SearchFailed"><value>Tiskalniških čakalnih vrst Windows ni bilo mogoče najti.</value></data>
   <data name="Queue.Assigned"><value>Čakalna vrsta Windows {0} je že dodeljena tiskalniku pyToneRIP.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>Izbrani tiskalnik nima dejavnega tiskalnega opravila.</value></data>
+  <data name="CurvePreview.Clear"><value>Počisti krivuljo</value></data>
+  <data name="CurvePreview.Title"><value>Prikaži krivulje</value></data>
+  <data name="CurvePreview.Tone"><value>Vhodni ton, %</value></data>
+  <data name="CurvePreview.Ink"><value>Pokritost s črnilom, %</value></data>
 </root>

@@ -12,16 +12,16 @@ namespace pyToneRIP.AssetCompiler
         public CapabilityExporter(PrintSchemaData data) {this.data=data??throw new ArgumentNullException(nameof(data));}
         public Dictionary<string,object> Export(IReadOnlyList<ManagedPrinterDefinition> models)
         {
-            string[] algorithms={"Ordered","Adaptive Hybrid","Fast","Very Fast","AM Rosette","Hybrid AM/FM","AM Rosette / CV&C (2020)","Uniform Rosette","Lattice-Based Screen Set","Lattice-Based Screen Set / 2016","Rational Supercell AM","Precision Rosette AM","Adaptive Precision AM","Balanced Rosette AM","Blue Noise (FM)","Ostromoukhov (2001)","Zhou-Fang (2003)","Entropy-Constrained Zhou-Fang","X2Y1","Coupled ED","Coupled ED (C/M)","Dot-aware ED","Dot-aware ED (QUAD range)"};
+            string[] algorithms={"Hybrid EvenTone","Ordered","Adaptive Hybrid","Fast","Very Fast","AM Rosette","Hybrid AM/FM","AM Rosette / CV&C (2020)","Uniform Rosette","Lattice-Based Screen Set","Lattice-Based Screen Set / 2016","Rational Supercell AM","Precision Rosette AM","Adaptive Precision AM","Balanced Rosette AM","Blue Noise (FM)","Ostromoukhov (2001)","Zhou-Fang (2003)","Entropy-Constrained Zhou-Fang","X2Y1","Coupled ED","Coupled ED (C/M)","Dot-aware ED","Dot-aware ED (QUAD range)","EvenTone"};
             return D("schema","pytone-rip.capabilities","version",1,"printers",models.Select(Model).ToArray(),
                 "adjustments",D("gamma",D("minimum",-15,"maximum",15),"ink_limit",D("minimum",-50,"maximum",50)),
-                "dither",algorithms.Select(name=>Status(D("id",name,"display_name",name=="Coupled ED"?"Coupled ED (C/M + LC/LM)":name=="AM Rosette"?"Raster rosette":name=="Hybrid AM/FM"?"Hybrid screen (AM/FM)":name),true,null)).ToArray(),
+                "dither",algorithms.Select(name=>Status(D("id",name,"display_name",name=="Hybrid EvenTone"?"EvenTone Hybrid":name=="Coupled ED"?"Coupled ED (C/M + LC/LM)":name=="AM Rosette"?"Raster rosette":name=="Hybrid AM/FM"?"Hybrid screen (AM/FM)":name),true,null)).ToArray(),
                 "layout",D("orientations",new[] {"portrait","landscape","auto"},"resampling",new[] {"nearest","bilinear","bicubic","lanczos","mitchell"},"sizing_modes",new[] {"fit","native","scale","dimensions"},"placement_modes",new[] {"center","offset"},"directions",new[] {"bidirectional","unidirectional"}),
                 "configuration",D("schema","pytone-rip.configuration","version",1));
         }
         public Dictionary<string,object> Model(ManagedPrinterDefinition model)
         {
-            return D("id",model.Id,"display_name",model.DisplayName,"backend_family",model.Protocol.BackendFamily,
+            var result=D("id",model.Id,"display_name",model.DisplayName,"backend_family",model.Protocol.BackendFamily,
                 "media_specific_modes",model.Modes.Any(mode=>(mode.MediaClass??"").StartsWith("pf:",StringComparison.Ordinal)),
                 "physical_paths",model.PhysicalPaths.Select(path=>D("id",path.Id,"factory_role",path.FactoryRole,"short_name",path.ShortName,"display_name",path.DisplayName,"default_logical_ink",path.DefaultLogicalInk,"configuration_roles",path.ConfigurationRoles.Select(role=>D("configuration",role.Key,"role",role.Value)).ToArray())).ToArray(),
                 "ink_configurations",model.Protocol.InkConfigurations.Select(ink=>D("id",ink.Id,"display_name",ink.DisplayName,"active_logical_ink",ink.ActiveLogicalInk)).ToArray(),
@@ -32,6 +32,9 @@ namespace pyToneRIP.AssetCompiler
                 "input_sources",model.Feeds.Select(feed=>Status(D("id",feed.Id,"display_name",feed.DisplayName),feed.Implemented,feed.BlockedReason)).ToArray(),
                 "device_settings",model.Protocol.DeviceSettings.Select(setting=>D("id",setting.Id,"display_name",setting.DisplayName,"default_choice",setting.DefaultChoice,"choices",setting.Choices.Select(choice=>D("id",choice.Id,"display_name",choice.DisplayName)).ToArray())).ToArray(),
                 "maintenance_actions",Maintenance(model));
+            if(model.ModeAliases.Count>0)
+                result.Add("mode_aliases",model.ModeAliases.Select(alias=>D("id",alias.Key,"mode",alias.Value)).ToArray());
+            return result;
         }
         private Dictionary<string,object> Page(ManagedPrinterDefinition model,PrintablePage page)
         {
@@ -67,11 +70,10 @@ namespace pyToneRIP.AssetCompiler
         }
         private static object[] Maintenance(ManagedPrinterDefinition model)
         {
-            if(!(model.Protocol.BackendFamily??"").StartsWith("epson_escp2_",StringComparison.Ordinal)) return new object[0];
-            var actions=new List<object> {
-                D("id","head_clean","display_name","Clean print head","description","Run one standard print-head cleaning cycle.","requires_paper",false,"consumes_ink",true),
-                D("id","nozzle_check","display_name","Print nozzle check","description","Ask the printer firmware to print its native nozzle pattern.","requires_paper",true,"consumes_ink",false)};
-            if(model.Protocol.Profile!=null || model.Protocol.BackendFamily=="epson_escp2_model96") actions.Add(D("id","test_page","display_name","Print pyToneRIP test page","description","Print an A4 tonal test with gradients, circles and gray steps using the selected curves and print settings. Load a blank A4 sheet.","requires_paper",true,"consumes_ink",false));
+            var actions=new List<object>();
+            if(model.SupportsMaintenance("head_clean")) actions.Add(D("id","head_clean","display_name","Clean print head","description","Run one standard print-head cleaning cycle.","requires_paper",false,"consumes_ink",true));
+            if(model.SupportsMaintenance("nozzle_check")) actions.Add(D("id","nozzle_check","display_name","Print nozzle check","description","Ask the printer firmware to print its native nozzle pattern.","requires_paper",true,"consumes_ink",false));
+            if(model.SupportsMaintenance("test_page")) actions.Add(D("id","test_page","display_name","Print pyToneRIP test page","description","Print an A4 tonal test with gradients, circles and gray steps using the selected curves and print settings. Load a blank A4 sheet.","requires_paper",true,"consumes_ink",false));
             return actions.ToArray();
         }
         private static double[] Area(PrintablePage page)=>new[] {page.ImageableLeft,page.ImageableBottom,page.ImageableRight,page.ImageableTop};

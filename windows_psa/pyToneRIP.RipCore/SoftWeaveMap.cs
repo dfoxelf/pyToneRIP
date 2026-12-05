@@ -60,9 +60,12 @@ namespace pyToneRIP.RipCore
             firstNormal=normal;firstPostmapped=postmapped;
         }
 
-        public WeaveAssignment GetRow(int row,int subpass)
+        public WeaveAssignment GetRow(int row,int subpass) => GetRow(row,subpass,false);
+
+        internal WeaveAssignment GetRow(int row,int subpass,bool allowLeadingHeadOffset)
         {
-            if (subpass<0 || subpass>=oversampling || row<firstRow || row>lastRow) throw new ArgumentOutOfRangeException();
+            if (subpass<0 || subpass>=oversampling || !allowLeadingHeadOffset && row<firstRow || row>lastRow)
+                throw new ArgumentOutOfRangeException();
             int adjusted=checked(row+separation*jets);
             int subblockOffset=Mod(adjusted,subblocks);
             int subpassBlock=(subblockOffset&1)==0 ? subblockOffset/2 : subblocks-(subblockOffset+1)/2;

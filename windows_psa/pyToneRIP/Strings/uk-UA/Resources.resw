@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Сумісних черг Epson у Windows не знайдено.</value></data>
   <data name="Queue.SearchFailed"><value>Не вдалося отримати список черг друку Windows.</value></data>
   <data name="Queue.Assigned"><value>Чергу Windows {0} вже призначено принтеру pyToneRIP.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>На вибраному принтері немає активного завдання друку.</value></data>
+  <data name="CurvePreview.Clear"><value>Очистити поле кривої</value></data>
+  <data name="CurvePreview.Title"><value>Переглянути криві</value></data>
+  <data name="CurvePreview.Tone"><value>Вхідний тон, %</value></data>
+  <data name="CurvePreview.Ink"><value>Подача чорнила, %</value></data>
 </root>

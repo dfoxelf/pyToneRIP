@@ -721,6 +721,222 @@
     {
       "Id": "EcoTank_ET8550",
       "Resource": "model.EcoTank_ET8550.json"
+    },
+    {
+      "Id": "WorkForcePro_WF4720",
+      "Resource": "model.WorkForcePro_WF4720.json"
+    },
+    {
+      "Id": "WorkForcePro_WF4730",
+      "Resource": "model.WorkForcePro_WF4730.json"
+    },
+    {
+      "Id": "WorkForcePro_WF4740",
+      "Resource": "model.WorkForcePro_WF4740.json"
+    },
+    {
+      "Id": "WorkForcePro_WF4820",
+      "Resource": "model.WorkForcePro_WF4820.json"
+    },
+    {
+      "Id": "WorkForcePro_WF5110",
+      "Resource": "model.WorkForcePro_WF5110.json"
+    },
+    {
+      "Id": "WorkForcePro_WF5190",
+      "Resource": "model.WorkForcePro_WF5190.json"
+    },
+    {
+      "Id": "WorkForcePro_WF5620",
+      "Resource": "model.WorkForcePro_WF5620.json"
+    },
+    {
+      "Id": "WorkForcePro_WF5690",
+      "Resource": "model.WorkForcePro_WF5690.json"
+    },
+    {
+      "Id": "WorkForcePro_WF8010",
+      "Resource": "model.WorkForcePro_WF8010.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC4310",
+      "Resource": "model.WorkForcePro_WFC4310.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC4810",
+      "Resource": "model.WorkForcePro_WFC4810.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC5210",
+      "Resource": "model.WorkForcePro_WFC5210.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC5290",
+      "Resource": "model.WorkForcePro_WFC5290.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC5390",
+      "Resource": "model.WorkForcePro_WFC5390.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC5710",
+      "Resource": "model.WorkForcePro_WFC5710.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC5790",
+      "Resource": "model.WorkForcePro_WFC5790.json"
+    },
+    {
+      "Id": "WorkForcePro_WFC5890",
+      "Resource": "model.WorkForcePro_WFC5890.json"
+    },
+    {
+      "Id": "WorkForceWF2010W",
+      "Resource": "model.WorkForceWF2010W.json"
+    },
+    {
+      "Id": "WorkForceWF2110W",
+      "Resource": "model.WorkForceWF2110W.json"
+    },
+    {
+      "Id": "WorkForceWF2510WF",
+      "Resource": "model.WorkForceWF2510WF.json"
+    },
+    {
+      "Id": "WorkForceWF2520NF",
+      "Resource": "model.WorkForceWF2520NF.json"
+    },
+    {
+      "Id": "WorkForceWF2530WF",
+      "Resource": "model.WorkForceWF2530WF.json"
+    },
+    {
+      "Id": "WorkForceWF2540WF",
+      "Resource": "model.WorkForceWF2540WF.json"
+    },
+    {
+      "Id": "WorkForceWF2630WF",
+      "Resource": "model.WorkForceWF2630WF.json"
+    },
+    {
+      "Id": "WorkForceWF2810DWF",
+      "Resource": "model.WorkForceWF2810DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2820DWF",
+      "Resource": "model.WorkForceWF2820DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2830DWF",
+      "Resource": "model.WorkForceWF2830DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2840DWF",
+      "Resource": "model.WorkForceWF2840DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2850DWF",
+      "Resource": "model.WorkForceWF2850DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2860DWF",
+      "Resource": "model.WorkForceWF2860DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2870DWF",
+      "Resource": "model.WorkForceWF2870DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2880DWF",
+      "Resource": "model.WorkForceWF2880DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2910DWF",
+      "Resource": "model.WorkForceWF2910DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2930DWF",
+      "Resource": "model.WorkForceWF2930DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2950DWF",
+      "Resource": "model.WorkForceWF2950DWF.json"
+    },
+    {
+      "Id": "WorkForceWF2960DWF",
+      "Resource": "model.WorkForceWF2960DWF.json"
+    },
+    {
+      "Id": "WorkForceWF3010DW",
+      "Resource": "model.WorkForceWF3010DW.json"
+    },
+    {
+      "Id": "WorkForceWF3520DWF",
+      "Resource": "model.WorkForceWF3520DWF.json"
+    },
+    {
+      "Id": "WorkForceWF3530DTWF",
+      "Resource": "model.WorkForceWF3530DTWF.json"
+    },
+    {
+      "Id": "WorkForceWF3540DTWF",
+      "Resource": "model.WorkForceWF3540DTWF.json"
+    },
+    {
+      "Id": "WorkForceWF3620",
+      "Resource": "model.WorkForceWF3620.json"
+    },
+    {
+      "Id": "WorkForceWF3640",
+      "Resource": "model.WorkForceWF3640.json"
+    },
+    {
+      "Id": "WorkForceWF7015",
+      "Resource": "model.WorkForceWF7015.json"
+    },
+    {
+      "Id": "WorkForceWF7110",
+      "Resource": "model.WorkForceWF7110.json"
+    },
+    {
+      "Id": "WorkForceWF7210_HQ",
+      "Resource": "model.WorkForceWF7210_HQ.json"
+    },
+    {
+      "Id": "WorkForceWF7310_HQ",
+      "Resource": "model.WorkForceWF7310_HQ.json"
+    },
+    {
+      "Id": "WorkForceWF7515",
+      "Resource": "model.WorkForceWF7515.json"
+    },
+    {
+      "Id": "WorkForceWF7525",
+      "Resource": "model.WorkForceWF7525.json"
+    },
+    {
+      "Id": "WorkForceWF7610",
+      "Resource": "model.WorkForceWF7610.json"
+    },
+    {
+      "Id": "WorkForceWF7620",
+      "Resource": "model.WorkForceWF7620.json"
+    },
+    {
+      "Id": "WorkForceWF7710_HQ",
+      "Resource": "model.WorkForceWF7710_HQ.json"
+    },
+    {
+      "Id": "WorkForceWF7820_HQ",
+      "Resource": "model.WorkForceWF7820_HQ.json"
+    },
+    {
+      "Id": "WorkForceWF7830_HQ",
+      "Resource": "model.WorkForceWF7830_HQ.json"
+    },
+    {
+      "Id": "WorkForceWF7840_HQ",
+      "Resource": "model.WorkForceWF7840_HQ.json"
     }
   ],
   "Aliases": {

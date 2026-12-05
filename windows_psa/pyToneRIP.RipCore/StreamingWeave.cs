@@ -14,6 +14,7 @@ namespace pyToneRIP.RipCore
         public int[] Selectors {get;set;}
         public int HeadOffsetRows {get;set;}
         public int AllocationIndex {get;set;}
+        internal int? NozzleCount {get;set;}
     }
 
     public sealed class WeaveGeometry
@@ -36,6 +37,8 @@ namespace pyToneRIP.RipCore
         public int LeftUnits {get;set;}
         public bool AbsolutePageEdges {get;set;}
         public bool ClipNegativeRows {get;set;}
+        internal bool WorkForceGeometry {get;set;}
+        internal Action BeforeFirstPass {get;set;}
     }
 
     /// <summary>A single packed physical row, [path][bit plane][byte].</summary>
@@ -143,8 +146,11 @@ namespace pyToneRIP.RipCore
             int first=g.FirstLine,pageHeight=g.PageHeightRows,initial=g.InitialFeedRows;
             if (g.AbsolutePageEdges) {first+=initial;pageHeight+=initial+g.Nozzles*g.NozzlePitchRows;initial=0;}
             int last=checked(first+g.Height-1+paths.Max(p=>p.HeadOffsetRows));
-            var map=new SoftWeaveMap(g.NozzlePitchRows,g.Nozzles,g.HorizontalPasses*g.VerticalPasses*g.VerticalOversample,
-                                    g.ClipNegativeRows ? Math.Max(0,first) : first,last,pageHeight,cancellation);
+            int[] jets=paths.Select(path=>path.NozzleCount??g.Nozzles).ToArray();
+            bool mergeByPosition=jets.Any(count=>count!=g.Nozzles);
+            var maps=jets.Distinct().ToDictionary(count=>count,count=>new SoftWeaveMap(
+                g.NozzlePitchRows,count,g.HorizontalPasses*g.VerticalPasses*g.VerticalOversample,
+                g.ClipNegativeRows ? Math.Max(0,first) : first,last,pageHeight,cancellation));
             int subpasses=g.HorizontalPasses*g.VerticalPasses;
             const int bandRows=256;
             int bands=(g.Height+bandRows-1)/bandRows;
@@ -155,11 +161,15 @@ namespace pyToneRIP.RipCore
                 cancellation.ThrowIfCancellationRequested();
                 int minimum=int.MaxValue;
                 for (int y=band*bandRows;y<Math.Min(g.Height,(band+1)*bandRows);y++)
-                    foreach (var path in paths)
+                    for(int path=0;path<paths.Length;path++)
                     {
-                        int source=first+y+path.HeadOffsetRows;
+                        int source=first+y+paths[path].HeadOffsetRows;
                         if (g.ClipNegativeRows && source<0) {minimum=-1;continue;}
-                        for (int s=0;s<subpasses;s++) minimum=Math.Min(minimum,map.GetRow(source,s).Pass);
+                        for (int s=0;s<subpasses;s++)
+                        {
+                            var assignment=maps[jets[path]].GetRow(source,s,g.WorkForceGeometry);
+                            minimum=Math.Min(minimum,mergeByPosition?assignment.LogicalStart:assignment.Pass);
+                        }
                     }
                 suffix[band]=minimum;
             }
@@ -182,6 +192,7 @@ namespace pyToneRIP.RipCore
                     long advance=(long)(origin.Assignment.LogicalStart-lastPass)*g.VerticalUnits/g.PrintedVerticalDpi;
                     if (advance<0 || advance>uint.MaxValue) throw new InvalidDataException("Non-monotonic weave feed.");
                     cancellation.ThrowIfCancellationRequested();
+                    if(emitted==0) g.BeforeFirstPass?.Invoke();
                     Escp2Commands.Write(output,Escp2Commands.RelativeVertical((uint)advance));
                     foreach (int path in ordered)
                     {
@@ -190,8 +201,9 @@ namespace pyToneRIP.RipCore
                         foreach (int selector in paths[path].Selectors)
                         {
                             if (block.Horizontal!=0) Escp2Commands.Write(output,Escp2Commands.AbsoluteHorizontal(checked((uint)block.Horizontal)));
-                            Escp2Commands.Write(output,Escp2Commands.RasterHeader(selector,1,g.BitDepth,packedWidth,block.MaxNozzle+1));
-                            for (int nozzle=0;nozzle<=block.MaxNozzle;nozzle++)
+                            int rowCount=Math.Max(block.MaxNozzle+1,paths[path].NozzleCount??0);
+                            Escp2Commands.Write(output,Escp2Commands.RasterHeader(selector,1,g.BitDepth,packedWidth,rowCount));
+                            for (int nozzle=0;nozzle<rowCount;nozzle++)
                             {
                                 byte[] encoded;
                                 Escp2Commands.Write(output,block.Encoded.TryGetValue(nozzle,out encoded) ? encoded : blankEncoded);
@@ -214,17 +226,17 @@ namespace pyToneRIP.RipCore
                     byte[][] split=SplitRow(row.Planes[path],g.Width,g.BitDepth,g.HorizontalPasses,g.VerticalPasses);
                     for (int s=0;s<subpasses;s++)
                     {
-                        WeaveAssignment assignment=map.GetRow(source,s);
-                        var key=new PassKey {Pass=assignment.Pass,Subpass=s};
+                        WeaveAssignment assignment=maps[jets[path]].GetRow(source,s,g.WorkForceGeometry);
+                        var key=new PassKey {Pass=mergeByPosition?assignment.LogicalStart:assignment.Pass,Subpass=s};
                         Dictionary<int,Buffer> pass;
                         if (!pending.TryGetValue(key,out pass)) pending.Add(key,pass=new Dictionary<int,Buffer>());
                         Buffer buffer;
                         if (!pass.TryGetValue(path,out buffer))
                         {
-                            buffer=new Buffer {Assignment=assignment,Horizontal=g.LeftUnits+(s&(g.HorizontalPasses-1))*(g.PhysicalHorizontalDpi/g.PrintedHorizontalDpi)};
+                            buffer=new Buffer {Assignment=assignment,Horizontal=g.LeftUnits+(s%g.HorizontalPasses)*(g.PhysicalHorizontalDpi/g.PrintedHorizontalDpi)};
                             pass.Add(path,buffer);
                         }
-                        if (assignment.Nozzle<0 || assignment.Nozzle>=g.Nozzles || buffer.Encoded.ContainsKey(assignment.Nozzle)) throw new InvalidDataException("Invalid or duplicate nozzle assignment.");
+                        if (assignment.Nozzle<0 || assignment.Nozzle>=jets[path] || buffer.Encoded.ContainsKey(assignment.Nozzle)) throw new InvalidDataException("Invalid or duplicate nozzle assignment.");
                         bool active=false;foreach (byte value in split[s]) if (value!=0) {active=true;break;}
                         buffer.Encoded.Add(assignment.Nozzle,active ? PackBits.Encode(split[s]) : blankEncoded);
                         buffer.HasInk|=active;buffer.MaxNozzle=Math.Max(buffer.MaxNozzle,assignment.Nozzle);
@@ -266,7 +278,7 @@ namespace pyToneRIP.RipCore
         {
             if (output==null || !output.CanWrite || rows==null || paths==null || paths.Length==0 || g==null) throw new ArgumentException("Invalid weave pipeline.");
             if (g.Width<=0 || g.Height<=0 || (g.BitDepth!=1 && g.BitDepth!=2) || g.HorizontalPasses<=0 || g.VerticalPasses<=0 || g.VerticalOversample<=0 || g.Nozzles<(firmware ? 1 : 2) || g.NozzlePitchRows<=0 || g.VerticalUnits<=0 || g.PrintedVerticalDpi<=0 || g.PhysicalHorizontalDpi<=0 || g.PrintedHorizontalDpi<=0 || g.InitialFeedRows<0 || g.LeftUnits<0) throw new ArgumentException("Invalid host-weave geometry.");
-            if ((g.HorizontalPasses&(g.HorizontalPasses-1))!=0) throw new ArgumentException("Horizontal pass count must be a power of two.");
+            if (!g.WorkForceGeometry && (g.HorizontalPasses&(g.HorizontalPasses-1))!=0) throw new ArgumentException("Horizontal pass count must be a power of two.");
             if (paths.Any(p=>p==null || p.Selectors==null || p.Selectors.Length==0 || p.Selectors.Any(s=>s<0 || s>255))) throw new ArgumentException("Invalid physical selectors.");
         }
     }

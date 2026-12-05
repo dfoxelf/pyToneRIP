@@ -335,11 +335,12 @@ namespace pyToneRIP.QueueHelper
                 }
                 else if (string.Equals(request.Operation, "cancel-current-job", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (PrinterApi.HasCurrentJob(request.CurrentName))
-                        PrinterApi.CancelCurrentJob(request.CurrentName);
-                    else
-                        DeliveredPrintCancellation.CancelQueue(localState, request.CurrentName);
-                    response = QueueHelperResponse.Pass(new List<QueueDescriptor>());
+                    var canceled = PrinterApi.CancelCurrentJob(request.CurrentName)
+                        || DeliveredPrintCancellation.CancelQueue(localState, request.CurrentName);
+                    response = QueueHelperResponse.Pass(new List<QueueDescriptor>
+                    {
+                        new QueueDescriptor { Name = request.CurrentName, Jobs = canceled ? 1u : 0u },
+                    });
                 }
                 else if (string.Equals(request.Operation, "cancel-delivered-job", StringComparison.OrdinalIgnoreCase))
                 {
@@ -695,14 +696,13 @@ namespace pyToneRIP.QueueHelper
                 throw new InvalidOperationException("Windows could not open the print jobs window.");
         }
 
-        internal static void CancelCurrentJob(string queueName)
+        internal static bool CancelCurrentJob(string queueName)
         {
             if (string.IsNullOrWhiteSpace(queueName) || !ListPrinters().Any(queue =>
                 string.Equals(queue.Name, queueName, StringComparison.OrdinalIgnoreCase)
                 && !queue.IsPendingDeletion))
                 throw new InvalidOperationException("The selected Windows printer queue no longer exists.");
-            if (!PrintQueueCancellationMonitor.CancelCurrentJob(queueName).HasValue)
-                throw new InvalidOperationException("The selected printer has no active print job.");
+            return PrintQueueCancellationMonitor.CancelCurrentJob(queueName).HasValue;
         }
 
         internal static bool HasCurrentJob(string queueName)

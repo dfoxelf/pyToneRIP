@@ -38,8 +38,6 @@ namespace pyToneRIP.Services
         {
             if (model == null) return false;
             return UsbPrinterModelMatcher.MatchesReportedModel(model.Id, model.DisplayName, reportedName)
-                || (model.DisplayName ?? "").Split('/').Skip(1).Any(alias =>
-                    UsbPrinterModelMatcher.MatchesReportedModel(null, alias, reportedName))
                 || (allowHqFallback && model.Id?.EndsWith("_HQ", StringComparison.Ordinal) == true
                     && UsbPrinterModelMatcher.MatchesReportedModel(
                         model.Id.Substring(0, model.Id.Length - 3), null, reportedName));

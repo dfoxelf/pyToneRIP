@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Nebyly nalezeny žádné kompatibilní fronty Epson ve Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Fronty tisku ve Windows se nepodařilo najít.</value></data>
   <data name="Queue.Assigned"><value>Fronta Windows {0} je již přiřazena tiskárně pyToneRIP.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>Vybraná tiskárna nemá žádnou aktivní úlohu.</value></data>
+  <data name="CurvePreview.Clear"><value>Vymazat křivku</value></data>
+  <data name="CurvePreview.Title"><value>Zobrazit křivky</value></data>
+  <data name="CurvePreview.Tone"><value>Vstupní tón, %</value></data>
+  <data name="CurvePreview.Ink"><value>Pokrytí inkoustem, %</value></data>
 </root>

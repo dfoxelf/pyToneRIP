@@ -89,6 +89,8 @@ namespace pyToneRIP.RipCore
         }
         public static ImageableOrigin Origin(EpsonProtocolModel model,PrintablePage page,Escp2ModeParameters mode,PrintFeed feed)
         {
+            if(mode.WorkForce!=null)
+                return new ImageableOrigin(Floor((long)mode.WorkForce.PageOrigin(page)*mode.PrintedVerticalDpi,mode.VerticalUnits),0);
             string id=model.CatalogPackageId;
             if((id=="gp--escp2-r200" || id=="gp--escp2-r300" || id=="gp--escp2-r800" || id=="gp--escp2-r2400") && !page.Borderless && !page.SpecialMediaSelector.HasValue && feed!=null && !Roll(feed)) return new ImageableOrigin(Round((page.HeightPoints-page.ImageableTop)*mode.PrintedVerticalDpi/72),0);
             int units=mode.VerticalUnits,origin;
@@ -190,6 +192,14 @@ namespace pyToneRIP.RipCore
         public static int WeavePageHeight(EpsonProtocolModel model,PrintablePage page,Escp2ModeParameters mode,PrintFeed feed)
         {
             int height=Round((page.HeightPoints+10)*mode.PrintedVerticalDpi/72);
+            if(mode.WorkForce!=null)
+            {
+                var native=mode.WorkForce;
+                int last=Origin(model,page,mode,feed).Top+Round(page.PrintableHeightPoints*mode.PrintedVerticalDpi/72)
+                    +native.ChannelOffsets.Values.Max(mode.EffectiveHeadOffset);
+                int jets=native.ChannelNozzleCounts.Values.DefaultIfEmpty(mode.NozzleCount).Max();
+                return Math.Max(height,checked(last+Math.Max(jets,mode.NozzleCount)*mode.EffectiveNozzleSeparation+1));
+            }
             if(Escp2ModeCompiler.NativeEdgePackages.Contains(model.CatalogPackageId??""))
             {
                 int top=Origin(model,page,mode,feed).Top,initial=InitialFeedRows(model,mode,page,feed);

@@ -13,6 +13,8 @@ namespace pyToneRIP.RipCore
         public bool ModeDerivedUnits {get;set;}
         public int? DefaultPrintMethod {get;set;}
         public RemoteCommand[] RemoteExtras {get;set;}=new RemoteCommand[0];
+        public bool EmitPaperPath {get;set;}=true;
+        public RemoteCommand[] RemoteAfterPaperPath {get;set;}=new RemoteCommand[0];
     }
     public sealed class EpsonProtocolModel
     {
@@ -66,6 +68,7 @@ namespace pyToneRIP.RipCore
         public bool EmitLegacySMode2 {get;set;}
         public int PrintMethodPayloadLength {get;set;}=1;
         public int? PrinterWeaveVariant {get;set;}
+        public WorkForceRaster NativeRaster {get;set;}
     }
     public sealed class Escp2ModeParameters
     {
@@ -91,6 +94,7 @@ namespace pyToneRIP.RipCore
         public int? CommandVerticalUnits {get;set;}
         public int? CommandHorizontalUnits {get;set;}
         public int? WeaveVerticalDpi {get;set;}
+        internal WorkForceRaster WorkForce {get;set;}
         public int PhysicalXDpi=>Math.Min(BaseResolutionDpi,PhysicalHorizontalDpi);
         public int HorizontalPasses=>PrintedHorizontalDpi/PhysicalXDpi;
         public int EffectiveNozzleSeparation=>Math.Max(1,checked(RawNozzleSeparation*(WeaveVerticalDpi??PhysicalVerticalDpi))/BaseSeparationDpi);
@@ -117,6 +121,7 @@ namespace pyToneRIP.RipCore
         public static Escp2ModeSetup Setup(PrintMode mode,EpsonProtocolModel model)
         {
             if(mode==null || model?.Profile==null) throw new ArgumentException("A printer mode and profile are required.");
+            if(mode.NativeRaster!=null) return new Escp2ModeSetup(mode.NativeRaster.Units,mode.NativeRaster.Resolution);
             string profile=model.Profile.Id;int horizontal,vertical,scale;
             if(T3100(model.CatalogPackageId))
             {
@@ -145,6 +150,7 @@ namespace pyToneRIP.RipCore
         public static Escp2ModeParameters Compile(PrintMode mode,EpsonProtocolModel model)
         {
             if(mode==null || model==null) throw new ArgumentNullException(nameof(mode));
+            if(mode.NativeRaster!=null) return mode.NativeRaster.Compile(mode);
             string profile=model.Profile?.Id;int? cv=null,ch=null;
             bool derived=T3100(model.CatalogPackageId) || profile=="B1100" || profile=="ET14100" || T7200(model.CatalogPackageId) || profile=="P700RIP" || profile=="ET8550" || profile=="L8050Photo";
             if(derived)
@@ -170,6 +176,7 @@ namespace pyToneRIP.RipCore
         public static int PageUnits(EpsonProtocolModel model,Escp2ModeParameters mode)
         {
             var profile=model.Profile??throw new ArgumentException("A family profile is required.");
+            if(mode.WorkForce!=null) return mode.WorkForce.PageUnits;
             if(T3100(model.CatalogPackageId) || T7200(model.CatalogPackageId) || profile.Id=="P700RIP" || profile.Id=="B1100" || profile.Id=="ET14100" || profile.Id=="ET8550" || profile.Id=="L8050Photo" || profile.ModeDerivedUnits) return mode.PageManagementUnits;
             int divisor=profile.UnitsPayload[0],scale=profile.UnitsPayload[3]|profile.UnitsPayload[4]<<8;
             if(divisor==0 || scale==0) throw new ArgumentException("Invalid ESC (U page unit.");

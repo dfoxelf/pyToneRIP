@@ -2120,8 +2120,7 @@ namespace pyToneRIP
                 var running = activities.Where(activity => activity.State != "Queued").ToList();
                 var current = activities.Count == 1 ? activities[0]
                     : running.Count == 1 ? running[0] : null;
-                var hasWindowsJob = await QueueHelperClient.HasCurrentJobAsync(
-                    selected.QueueName);
+
 
                 if (current != null)
                 {
@@ -2132,11 +2131,15 @@ namespace pyToneRIP
                     await FileIO.WriteTextAsync(marker,
                         DateTimeOffset.UtcNow.ToString("O") + Environment.NewLine
                         + "Cancelled from pyToneRIP Manager." + Environment.NewLine);
+                    // The workflow owns the active job. A queue-level lookup could select its successor.
+                    if (await folder.TryGetItemAsync("transport-result.json") is StorageFile)
+                        await QueueHelperClient.RequestPhysicalCancellationAsync(current.JobFolderName);
                 }
-                if (current != null)
-                    await QueueHelperClient.RequestPhysicalCancellationAsync(current.JobFolderName);
-                if (hasWindowsJob || current == null)
-                    await QueueHelperClient.CancelCurrentJobAsync(selected.QueueName);
+                else if (!await QueueHelperClient.CancelCurrentJobAsync(selected.QueueName))
+                {
+                    StatusText.Text = LocalizationService.Get("MainPage.NoActiveJob");
+                    return;
+                }
                 StatusText.Text = LocalizationService.Get("MainPage.Context.CancelJob.Text")
                     + ": " + selected.QueueName;
                 ManagerLogger.Write("Current print job cancellation requested for "

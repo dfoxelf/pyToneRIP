@@ -19,7 +19,7 @@ namespace pyToneRIP.QueueHelper
         {
             var request=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(json);
             string action=ManagedJobRunner.Text(request,"action");var model=new ManagedPrinterCatalog().Get(ManagedJobRunner.Text(request,"model"));
-            ManagedJobRunner.Require((model.Protocol.BackendFamily??"").StartsWith("epson_escp2_",StringComparison.Ordinal),"This model has no implemented maintenance commands.");
+            ManagedJobRunner.Require(model.SupportsMaintenance(action),"This printer does not support the requested maintenance command.");
             byte[] data;
             if(action=="test_page") data=TestPage(request,model);
             else data=NativeJobFrames.Maintenance(action);
@@ -69,7 +69,7 @@ namespace pyToneRIP.QueueHelper
             {
                 page.WriteTo(output,CancellationToken.None,"PYTONERIP-TONAL-TEST");
                 output.Position=0;
-                NativeStreamValidator.Validate(output,renderer.Mode.BitDepth,renderer.Mode.PrinterWeaveMode.HasValue?1:renderer.Mode.NozzleCount,renderer.PhysicalPaths.SelectMany(p=>p.Selectors),CancellationToken.None);
+                NativeStreamValidator.Validate(output,renderer.Mode.BitDepth,renderer.MaximumRasterNozzles,renderer.PhysicalPaths.SelectMany(p=>p.Selectors),CancellationToken.None);
                 return output.ToArray();
             }
         }

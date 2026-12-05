@@ -670,10 +670,12 @@ namespace pyToneRIP
                 dialog.Resources["ContentDialogCommandSpaceMargin"] = new Thickness(0);
                 dialog.Resources["ContentDialogTitleMargin"] = new Thickness(0);
                 dialog.Resources["ContentDialogPadding"] = new Thickness(24,18,24,18);
+                Action<string, FrameworkElement, Control> showCurvePreview = null;
                 var editor = new PropertiesPage(new PreviewJobSettings
                 {
                     Printer = instance, Configuration = configuration,
                     Applied = value => selected = value, Canceled = () => dialog.Hide(),
+                    ShowCurvePreview = (title, chart, button) => showCurvePreview(title, chart, button),
                 }) { MaxWidth = 1080, HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
                 var apply = new Button { Content = LocalizationService.Get("Auto.AF70020B40EA.Content") };
                 var dismiss = new Button { Content = Text("Cancel") };
@@ -685,6 +687,39 @@ namespace pyToneRIP
                 dialogContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 Grid.SetRow(actions, 1); dialogContent.Children.Add(editor); dialogContent.Children.Add(actions);
                 dialog.Content = dialogContent;
+                FrameworkElement curvePreview = null;
+                Control curvePreviewOpener = null;
+                void CloseCurvePreview()
+                {
+                    if (curvePreview == null) return;
+                    dialogContent.Children.Remove(curvePreview);
+                    curvePreview = null;
+                    editor.Visibility = actions.Visibility = Visibility.Visible;
+                    curvePreviewOpener?.Focus(FocusState.Programmatic);
+                    curvePreviewOpener = null;
+                }
+                showCurvePreview = (title, chart, button) =>
+                {
+                    if (curvePreview != null) return;
+                    curvePreviewOpener = button;
+                    editor.Visibility = actions.Visibility = Visibility.Collapsed;
+                    var panel = new StackPanel { Spacing = 12, HorizontalAlignment = HorizontalAlignment.Center };
+                    panel.Children.Add(new TextBlock { Text = title, FontSize = 22, TextWrapping = TextWrapping.Wrap, MaxWidth = 640 });
+                    panel.Children.Add(chart);
+                    var close = new Button { Content = LocalizationService.Get("Code.Close"), HorizontalAlignment = HorizontalAlignment.Right };
+                    close.Click += (_, __) => CloseCurvePreview();
+                    panel.Children.Add(close);
+                    curvePreview = new ScrollViewer { Content = panel };
+                    Grid.SetRowSpan(curvePreview, 2);
+                    dialogContent.Children.Add(curvePreview);
+                    close.Focus(FocusState.Programmatic);
+                };
+                dialog.Closing += (_, args) =>
+                {
+                    if (curvePreview == null) return;
+                    args.Cancel = true;
+                    CloseCurvePreview();
+                };
                 apply.SetBinding(Button.IsEnabledProperty, new Binding
                 {
                     Source = editor.ApplyActionButton, Path = new PropertyPath("IsEnabled"), Mode = BindingMode.OneWay,

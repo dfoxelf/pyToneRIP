@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Inga kompatibla Epson-köer hittades i Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Det gick inte att hitta Windows skrivarköer.</value></data>
   <data name="Queue.Assigned"><value>Windows-kön {0} har redan tilldelats en pyToneRIP-skrivare.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>Den valda skrivaren har inget aktivt utskriftsjobb.</value></data>
+  <data name="CurvePreview.Clear"><value>Rensa kurva</value></data>
+  <data name="CurvePreview.Title"><value>Visa kurvor</value></data>
+  <data name="CurvePreview.Tone"><value>Ingångston, %</value></data>
+  <data name="CurvePreview.Ink"><value>Bläcktäckning, %</value></data>
 </root>

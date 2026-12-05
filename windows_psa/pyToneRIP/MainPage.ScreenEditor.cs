@@ -28,10 +28,11 @@ namespace pyToneRIP
             {
                 var config=ConfigurationCodec.Deserialize(await ConfigurationCodec.ReadStoredAsync(selected.PrinterUri,selected.QueueName));
                 if(config?.Printer==null||config.Adjustments==null||config.Channels?.LogicalInks==null)throw new ScreenEditorUiException(LocalizationService.Get("ScreenEditor.SaveFirst"));
+                var capability=(await CapabilityCatalog.LoadForModelAsync(config.Printer.Model)).Printers.First(p=>p.Id==config.Printer.Model);
+                config.Printer.Mode=capability.ResolveModeId(config.Printer.Mode);
                 var session=Guid.NewGuid().ToString("N");
                 var managerLanguages=Windows.ApplicationModel.Resources.Core.ResourceContext.GetForCurrentView().Languages.ToArray();
                 var context=new ScreenEditorContext {Session=session,PrinterUri=selected.PrinterUri,QueueName=selected.QueueName,Language=managerLanguages.FirstOrDefault()??"en-US",Configuration=ScreenJson.Read<PyToneRipConfiguration>(ScreenJson.Write(config))};
-                var capability=(await CapabilityCatalog.LoadForModelAsync(config.Printer.Model)).Printers.First(p=>p.Id==config.Printer.Model);
                 var view=CoreApplication.CreateNewView();
                 ScreenEditorPage page=null;int viewId=0;
                 await view.Dispatcher.RunAsync(CoreDispatcherPriority.Normal,()=>
@@ -52,6 +53,7 @@ namespace pyToneRIP
                     var preset=await ScreenPresetStore.ReadAsync(selected.PrinterUri,selected.QueueName,appliedPreset);
                     var current=ConfigurationCodec.Deserialize(await ConfigurationCodec.ReadStoredAsync(selected.PrinterUri,selected.QueueName));
                     var model=(await CapabilityCatalog.LoadForModelAsync(current.Printer.Model)).Printers.First(p=>p.Id==current.Printer.Model);
+                    current.Printer.Mode=model.ResolveModeId(current.Printer.Mode);
                     var mode=model.Modes.First(m=>m.Id==current.Printer.Mode);var dpi=mode.RasterResolutionDpi??mode.ResolutionDpi;
                     if(dpi==null||dpi.Count<2||!ScreenPresetStore.Compatible(preset,model,mode,current.Channels.LogicalInks)||!current.Channels.LogicalInks.SequenceEqual(config.Channels.LogicalInks))throw new ScreenEditorUiException(LocalizationService.Get("ScreenEditor.PrinterChanged"));
                     current.Adjustments.Dither=preset.Algorithm;current.Adjustments.RosetteLpi=preset.Lpi;current.Adjustments.RosetteAngle=preset.Angle;current.Adjustments.RosetteDesign=preset.Design;current.Adjustments.ScreenPresetId=preset.Id;

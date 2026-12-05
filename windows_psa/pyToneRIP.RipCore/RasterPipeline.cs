@@ -7,7 +7,7 @@ using System.Threading;
 
 namespace pyToneRIP.RipCore
 {
-    public enum HalftoneKind { Ordered, AdaptiveHybrid, Fast, VeryFast, BlueNoise, Ostromoukhov, ZhouFang, EntropyZhouFang, X2Y1, CoupledED, CoupledEDCM, AmRosette=13, HybridRosette=14, UniformRosette=15, LatticeScreenSet=16, AmClusteredVac=17, RationalSupercell=18, PrecisionRosette=19, AdaptivePrecision=20, BalancedRosette=21, Lattice2016=22, DotAwareED=23, DotAwareQuadRangeED=24 }
+    public enum HalftoneKind { Ordered, AdaptiveHybrid, Fast, VeryFast, BlueNoise, Ostromoukhov, ZhouFang, EntropyZhouFang, X2Y1, CoupledED, CoupledEDCM, AmRosette=13, HybridRosette=14, UniformRosette=15, LatticeScreenSet=16, AmClusteredVac=17, RationalSupercell=18, PrecisionRosette=19, AdaptivePrecision=20, BalancedRosette=21, Lattice2016=22, DotAwareED=23, DotAwareQuadRangeED=24, EvenTone=25, HybridEvenTone=26 }
 
     /// <summary>Gray rows -> QTR polarity/LUT -> dither -> explicit physical routing. Restartable and bounded by row width.</summary>
     public sealed class RasterPipeline
@@ -36,7 +36,7 @@ namespace pyToneRIP.RipCore
             if (logicalToPhysical==null || logicalToPhysical.Length!=inks.Length || physicalPathCount<=0 || logicalToPhysical.Any(p=>p<0 || p>=physicalPathCount) || logicalToPhysical.Distinct().Count()!=logicalToPhysical.Length) throw new ArgumentException("Logical channels must route to distinct available physical paths.");
             if (canvasWidth<=0 || canvasWidth%8!=0 || x<0 || y<0 || x>canvasWidth-grayscale.Width) throw new ArgumentException("Invalid raster placement.");
             foreach (ushort[] lut in luts) if (lut==null || lut.Length!=(1<<grayscale.BitsPerSample)) throw new ArgumentException("LUT precision differs from source precision.");
-            if (IsScreen(algorithm) && matrix==null) throw new ArgumentException("Screen matrix is required.");
+            if ((IsScreen(algorithm) || algorithm==HalftoneKind.HybridEvenTone) && matrix==null) throw new ArgumentException("Screen matrix is required.");
             dpiX=rasterDpiX;dpiY=rasterDpiY;this.rosetteLpi=rosetteLpi;this.rosetteAngle=rosetteAngle;
             if (!Enum.IsDefined(typeof(HalftoneKind),algorithm)) throw new ArgumentException("Unknown halftone algorithm.");
             gray=grayscale;this.inks=(string[])inks.Clone();this.luts=luts.Select(lut=>(ushort[])lut.Clone()).ToArray();
@@ -51,6 +51,7 @@ namespace pyToneRIP.RipCore
             bool shared=channelSources.All(source=>ReferenceEquals(source,channelSources[0]));
             var codes=channelSources.Select(source=>(IGrayRows)new InvertedGrayRows(source)).ToArray();
             AdaptiveDither adaptive=null;
+            EvenToneDither evenTone=null;
             var screens=new ScreenDither[inks.Length];
             var rosettes=new AmRosetteDither[inks.Length];
             var variable=new VariableDither[inks.Length];
@@ -58,6 +59,9 @@ namespace pyToneRIP.RipCore
             if(ScreenDesign!=null && (algorithm==HalftoneKind.AmRosette || algorithm==HalftoneKind.HybridRosette))ScreenDesign.Validate();
             if (algorithm==HalftoneKind.CoupledED || algorithm==HalftoneKind.CoupledEDCM || algorithm==HalftoneKind.DotAwareED || algorithm==HalftoneKind.DotAwareQuadRangeED)
                 adaptive=new AdaptiveDither(inks,drops,gray.Width,canvasWidth,x,y,randomSeed:0x5EED1234,coupleLightInks:algorithm==HalftoneKind.CoupledED,scanYOffset:yOffset,dotAware:algorithm==HalftoneKind.DotAwareED,quadRangeAware:algorithm==HalftoneKind.DotAwareQuadRangeED);
+            else if (algorithm==HalftoneKind.EvenTone || algorithm==HalftoneKind.HybridEvenTone)
+                evenTone=new EvenToneDither(drops,inks.Length,gray.Width,canvasWidth,x,x+xOffset,y+yOffset,dpiX,dpiY,
+                    algorithm==HalftoneKind.HybridEvenTone?matrix:null);
             else if ((algorithm==HalftoneKind.AmRosette || algorithm==HalftoneKind.HybridRosette))
             {
                 var targets=ScreenDesign!=null && ScreenDesign.HasLegacyOverrides?ScreenDesign.Resolve(inks,rosetteLpi,rosetteAngle,dpiX,dpiY,true):null;
@@ -113,6 +117,7 @@ namespace pyToneRIP.RipCore
                 if (row+1<gray.Height) for(int c=0;c<inks.Length;c++) if(!shared || c==0) codes[c].ReadRow(row+1,next[c],cancellation);
                 var logical=new byte[inks.Length][][];
                 if (adaptive!=null) logical=adaptive.ProcessRow(current,luts,cancellation);
+                else if (evenTone!=null) logical=evenTone.ProcessRow(current,luts,cancellation);
                 else
                     for (int c=0;c<inks.Length;c++)
                         logical[c]=rosettes[c]!=null ? rosettes[c].ProcessRow(current[c],luts[c],canvasWidth,x,y+row,cancellation) : screens[c]!=null ? screens[c].ProcessRow(current[c],luts[c],canvasWidth,x,y+row,cancellation)
@@ -160,6 +165,8 @@ namespace pyToneRIP.RipCore
                 case "Coupled ED (C/M)":return HalftoneKind.CoupledEDCM;
                 case "Dot-aware ED":return HalftoneKind.DotAwareED;
                 case "Dot-aware ED (QUAD range)":return HalftoneKind.DotAwareQuadRangeED;
+                case "EvenTone":return HalftoneKind.EvenTone;
+                case "Hybrid EvenTone":return HalftoneKind.HybridEvenTone;
                 default:throw new ArgumentException("Unknown halftone algorithm: "+name);
             }
         }

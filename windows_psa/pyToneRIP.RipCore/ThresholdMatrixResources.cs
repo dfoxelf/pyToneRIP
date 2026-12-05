@@ -23,6 +23,14 @@ namespace pyToneRIP.RipCore
             if(algorithm>=HalftoneKind.Ostromoukhov) return null;
             return Load((algorithm==HalftoneKind.BlueNoise?"blue:":"ordered:")+modeMatrix);
         }
+        internal ThresholdMatrix SelectHybridEvenTone(int dpiX,int dpiY)
+        {
+            if(dpiX<=0 || dpiY<=0) throw new ArgumentOutOfRangeException(nameof(dpiX));
+            int aspect=Math.Max(dpiX,dpiY)/Math.Min(dpiX,dpiY);
+            aspect=aspect>=3?4:aspect;
+            var threshold=Load("ordered:matrix-"+aspect+"x1");
+            return dpiY/dpiX>1 ? threshold.Transpose() : threshold;
+        }
         public ThresholdMatrix Load(string id)
         {
             lock(cache)

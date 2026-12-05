@@ -50,6 +50,8 @@ namespace pyToneRIP.Services
         private static readonly Dictionary<string, int> HistoryLineCounts =
             new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
+        private static readonly string[] HistorySeparator = { " | " };
+
         private static async Task<T> ReadJsonAsync<T>(StorageFile file)
         {
             // The JSON reader uses small synchronous reads. Running those on
@@ -249,14 +251,16 @@ namespace pyToneRIP.Services
                 var folder = await jobs.GetFolderAsync(jobId);
                 var history = await folder.GetFileAsync("progress-history.log");
                 var lines = await FileIO.ReadLinesAsync(history);
-                int consumed;
-                if (!HistoryLineCounts.TryGetValue(jobId, out consumed)
-                    || consumed > lines.Count)
+                if (!HistoryLineCounts.TryGetValue(jobId, out var consumed) || consumed > lines.Count)
                     consumed = 0;
                 for (var index = consumed; index < lines.Count; index++)
                 {
-                    if (!string.IsNullOrWhiteSpace(lines[index]))
-                        result.Add("PRINT | Job " + jobId + " | " + lines[index]);
+                    var line = lines[index];
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    var fields = line.Split(HistorySeparator, 4, StringSplitOptions.None);
+                    if (fields.Length == 4 && (fields[2] == "RIP_STREAMING" || fields[2] == "TRANSPORT_SEND"))
+                        continue;
+                    result.Add("PRINT | Job " + jobId + " | " + line);
                 }
                 HistoryLineCounts[jobId] = lines.Count;
             }

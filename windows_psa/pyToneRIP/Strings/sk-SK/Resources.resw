@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>V systéme Windows sa nenašli kompatibilné fronty Epson.</value></data>
   <data name="Queue.SearchFailed"><value>Nepodarilo sa nájsť tlačové fronty systému Windows.</value></data>
   <data name="Queue.Assigned"><value>Front systému Windows {0} je už priradený tlačiarni pyToneRIP.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>Vybraná tlačiareň nemá žiadnu aktívnu tlačovú úlohu.</value></data>
+  <data name="CurvePreview.Clear"><value>Vymazať krivku</value></data>
+  <data name="CurvePreview.Title"><value>Zobraziť krivky</value></data>
+  <data name="CurvePreview.Tone"><value>Vstupný tón, %</value></data>
+  <data name="CurvePreview.Ink"><value>Pokrytie atramentom, %</value></data>
 </root>

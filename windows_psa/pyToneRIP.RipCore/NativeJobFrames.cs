@@ -104,7 +104,8 @@ namespace pyToneRIP.RipCore
             }
         }
         public static NativeJobFrames Create(EpsonProtocolModel model,PrintMode mode,PrintMedia media,PrintablePage page,PrintFeed feed,NativePageGeometry geometry,
-            bool unidirectional=false,string label="EPSONRIP",IDictionary<string,string> selected=null,string inkConfiguration=null)
+            bool unidirectional=false,string label="EPSONRIP",IDictionary<string,string> selected=null,string inkConfiguration=null,
+            bool blackOnly=false)
         {
             if(model?.Profile==null || mode==null || media==null || page==null || feed==null) throw new ArgumentException("Complete native job parameters are required.");
             ValidateSettings(model,selected);
@@ -125,7 +126,9 @@ namespace pyToneRIP.RipCore
                     foreach(var command in model.Profile.RemoteExtras) w.Command(command);
                     if(id=="gp--escp2-artisan1430" && feed.MediumKind=="roll") {w.Remote("US",0,0,1);w.Remote("FP",0,page.Borderless?0xb0:0,page.Borderless?0xff:0);}
                     else if(page.Borderless && (id=="gp--escp2-p50" || id=="gp--escp2-t50" || id=="gp--escp2-t60" || id=="gp--escp2-artisan1430")) {w.Remote("FP",0,0xb0,0xff);w.Remote("US",0,0,2);}
-                    Settings(w,model,selected,"Save_Paper_Roll_Paper");Feed(w,feed);
+                    Settings(w,model,selected,"Save_Paper_Roll_Paper");
+                    if(feed.InitializationCommands.Length>0 || model.Profile.EmitPaperPath) Feed(w,feed);
+                    foreach(var command in model.Profile.RemoteAfterPaperPath) w.Command(command);
                     var save=model.DeviceSettings.FirstOrDefault(s=>s.Id=="Save_Paper_Roll_Paper");
                     if(save!=null) w.Choice(save.Select(selected));
                 }
@@ -144,7 +147,7 @@ namespace pyToneRIP.RipCore
                 Escp2ModeSetup setup=default(Escp2ModeSetup);
                 if(model.Profile.ModeDerivedUnits) w.Bytes(Escp2Commands.Units(n.PageManagementUnits,n.VerticalUnits,n.HorizontalUnits,n.UnitScale));
                 else {setup=Escp2ModeCompiler.Setup(mode,model);w.Bytes(Escp2Commands.Extended("U",setup.Units));}
-                w.Bytes(Escp2Commands.Extended("K",new byte[] {0,2}));w.Bytes(Escp2Commands.Microweave(mode.PrinterWeaveMode??0,mode.PrinterWeaveVariant));w.Bytes(Escp2Commands.Direction(unidirectional));
+                w.Bytes(Escp2Commands.Extended("K",new byte[] {0,(byte)(blackOnly?1:2)}));w.Bytes(Escp2Commands.Microweave(mode.PrinterWeaveMode??0,mode.PrinterWeaveVariant));w.Bytes(Escp2Commands.Direction(unidirectional || mode.Id==WorkForceRaster.PhotoFineMode));
                 if(mode.EmitLegacySMode2) w.Bytes(Escp2Commands.Extended("s",new byte[] {2}));
                 w.Bytes(Escp2Commands.DotSize(mode.DotSizeOverride??mode.DotSize));
                 if(model.Profile.ModeDerivedUnits) w.Bytes(Escp2Commands.Resolution(n.ResolutionScale,n.HeadVerticalUnit,n.HeadHorizontalUnit));
@@ -152,6 +155,13 @@ namespace pyToneRIP.RipCore
                 w.Bytes(Escp2Commands.PageLength(checked((uint)geometry.Height)));w.Bytes(Escp2Commands.PageFormat(geometry.Top,geometry.Bottom));w.Bytes(Escp2Commands.Dimensions(checked((uint)geometry.Width),checked((uint)geometry.Height)));
                 if(profile=="ET8550" || profile=="L8050Photo") w.Bytes(Escp2Commands.Extended("D",setup.Head));
                 int? method=PrintMethod(model,mode,media,selected);if(method.HasValue) w.Bytes(Escp2Commands.PrintMethod(method.Value,mode.PrintMethodPayloadLength));
+                if(mode.NativeRaster!=null)
+                {
+                    int rowUnits=n.VerticalUnits/mode.VerticalDpi;
+                    int remainder=mode.NativeRaster.PageOrigin(page)%rowUnits;
+                    if(remainder<0) remainder+=rowUnits;
+                    if(remainder!=0) w.Bytes(Escp2Commands.RelativeVertical((uint)remainder));
+                }
                 prefix=stream.ToArray();
             }
             using(var stream=new MemoryStream())

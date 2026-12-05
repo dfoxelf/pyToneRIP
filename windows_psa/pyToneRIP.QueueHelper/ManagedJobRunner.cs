@@ -50,7 +50,8 @@ namespace pyToneRIP.QueueHelper
             string offline=Path.Combine(folder,"output.prn"),cache=Path.Combine(folder,"managed-copy-cache");
             var captured=new List<string>();var pageSizes=new List<long>();long generated=0;
             var clock=Stopwatch.StartNew();var progressClock=Stopwatch.StartNew();
-            WriteProgress(folder,expectedJobId,40,"RIP_PREPARE","Preparing managed page processing",false);
+            var ditherName = settings.Dither == "Hybrid EvenTone" ? "EvenTone Hybrid" : settings.Dither;
+            WriteProgress(folder, expectedJobId, 40, "RIP_PREPARE", "Preparing managed page processing; Dither: " + ditherName, false);
             try
             {
                 using(var document=new JobDocument(adapter??pdl,ticketBytes,settings.ProcessingBits,adapter!=null,cancel))
@@ -91,7 +92,7 @@ namespace pyToneRIP.QueueHelper
                         var space=new ReplaySpaceBudget(offline);
                         using(var file=new FileStream(offline+".partial",FileMode.CreateNew,FileAccess.Write,FileShare.None))
                         using(var sink=new PrnSinkStream((buffer,offset,count)=> {space.Reserve(count);file.Write(buffer,offset,count);})) produce(sink);
-                        using(var file=File.OpenRead(offline+".partial")) NativeStreamValidator.Validate(file,renderer.Mode.BitDepth,renderer.Mode.PrinterWeaveMode.HasValue?1:renderer.Mode.NozzleCount,renderer.PhysicalPaths.SelectMany(p=>p.Selectors),cancel);
+                        using(var file=File.OpenRead(offline+".partial")) NativeStreamValidator.Validate(file,renderer.Mode.BitDepth,renderer.MaximumRasterNozzles,renderer.PhysicalPaths.SelectMany(p=>p.Selectors),cancel);
                         File.Move(offline+".partial",offline);
                         receipt=transport.Send(output=>Replay(offline,output,false,cancel,generated),cancel,progress);
                     }

@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Nessuna coda Epson compatibile trovata in Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Impossibile trovare le code di stampa di Windows.</value></data>
   <data name="Queue.Assigned"><value>La coda di Windows {0} è già assegnata a una stampante pyToneRIP.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>La stampante selezionata non ha lavori di stampa attivi.</value></data>
+  <data name="CurvePreview.Clear"><value>Cancella curva</value></data>
+  <data name="CurvePreview.Title"><value>Visualizza curve</value></data>
+  <data name="CurvePreview.Tone"><value>Tono in ingresso, %</value></data>
+  <data name="CurvePreview.Ink"><value>Copertura inchiostro, %</value></data>
 </root>

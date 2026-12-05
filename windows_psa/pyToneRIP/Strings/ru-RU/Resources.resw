@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Совместимые очереди Epson в Windows не найдены.</value></data>
   <data name="Queue.SearchFailed"><value>Не удалось получить список очередей Windows.</value></data>
   <data name="Queue.Assigned"><value>Очередь Windows {0} уже назначена принтеру pyToneRIP.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>У выбранного принтера нет активного задания.</value></data>
+  <data name="CurvePreview.Clear"><value>Очистить поле кривой</value></data>
+  <data name="CurvePreview.Title"><value>Просмотреть кривые</value></data>
+  <data name="CurvePreview.Tone"><value>Входной тон, %</value></data>
+  <data name="CurvePreview.Ink"><value>Подача чернил, %</value></data>
 </root>

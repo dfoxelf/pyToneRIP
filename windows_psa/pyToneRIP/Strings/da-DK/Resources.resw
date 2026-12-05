@@ -636,4 +636,9 @@
   <data name="Queue.None"><value>Der blev ikke fundet kompatible Epson-køer i Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Windows-printerkøerne kunne ikke findes.</value></data>
   <data name="Queue.Assigned"><value>Windows-køen {0} er allerede tildelt en pyToneRIP-printer.</value></data>
+  <data name="MainPage.NoActiveJob" xml:space="preserve"><value>Den valgte printer har intet aktivt udskriftsjob.</value></data>
+  <data name="CurvePreview.Clear"><value>Ryd kurve</value></data>
+  <data name="CurvePreview.Title"><value>Vis kurver</value></data>
+  <data name="CurvePreview.Tone"><value>Indgangstone, %</value></data>
+  <data name="CurvePreview.Ink"><value>Blækdækning, %</value></data>
 </root>

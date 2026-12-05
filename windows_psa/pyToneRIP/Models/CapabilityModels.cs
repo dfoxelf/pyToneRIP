@@ -16,6 +16,13 @@ namespace pyToneRIP.Models
     }
 
     [DataContract]
+    public sealed class PrinterModeAlias
+    {
+        [DataMember(Name = "id")] public string Id { get; set; }
+        [DataMember(Name = "mode")] public string Mode { get; set; }
+    }
+
+    [DataContract]
     public sealed class PrinterCapability
     {
         [DataMember(Name = "id")] public string Id { get; set; }
@@ -26,12 +33,15 @@ namespace pyToneRIP.Models
         [DataMember(Name = "ink_configurations")] public List<InkConfigurationCapability> InkConfigurations { get; set; }
         [DataMember(Name = "default_ink_configuration")] public string DefaultInkConfiguration { get; set; }
         [DataMember(Name = "modes")] public List<CapabilityOption> Modes { get; set; }
+        [DataMember(Name = "mode_aliases")] public List<PrinterModeAlias> ModeAliases { get; set; }
         [DataMember(Name = "media")] public List<CapabilityOption> Media { get; set; }
         [DataMember(Name = "media_aliases")] public Dictionary<string, string> MediaAliases { get; set; }
         [DataMember(Name = "pages")] public List<CapabilityOption> Pages { get; set; }
         [DataMember(Name = "input_sources")] public List<CapabilityOption> InputSources { get; set; }
         [DataMember(Name = "device_settings")] public List<DeviceSettingCapability> DeviceSettings { get; set; }
         [DataMember(Name = "maintenance_actions")] public List<MaintenanceActionCapability> MaintenanceActions { get; set; }
+
+        public string ResolveModeId(string id) => ModeAliases?.FirstOrDefault(alias => alias.Id == id)?.Mode ?? id;
 
         public List<CapabilityOption> CompatibleDithers(IEnumerable<CapabilityOption> algorithms)
         {
