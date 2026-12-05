@@ -1,11 +1,11 @@
 # pyToneRIP
 
-[![Classic prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-beta&style=flat-square&label=classic%20prerelease&v=273)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta)
-[![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=273)](https://github.com/dfoxelf/pyToneRIP/releases)
+[![Classic prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-beta&style=flat-square&label=classic%20prerelease&v=273r2)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-r2-beta)
+[![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=273r2)](https://github.com/dfoxelf/pyToneRIP/releases)
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/blob/main/LICENSE)
 [![Windows AMD64 and ARM64](https://img.shields.io/badge/Windows-AMD64%20%7C%20ARM64-235A92)](#install)
-[![Download x64](https://img.shields.io/badge/Download-x64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe)
-[![Download ARM64](https://img.shields.io/badge/Download-ARM64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe)
+[![Download x64](https://img.shields.io/badge/Download-x64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-r2-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe)
+[![Download ARM64](https://img.shields.io/badge/Download-ARM64-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-r2-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe)
 
 Copyright © 2026 Alexander Eichhorn.
 
@@ -13,15 +13,15 @@ pyToneRIP is a monochrome Epson raster image processor for Windows 11. Print fro
 
 ## Download the beta
 
-The current beta is **1.0.0.273**. Download the [x64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe) or the [ARM64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe).
+The current beta is **1.0.0.273**. Download the [x64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-r2-beta/pyToneRIP-Setup-1.0.0.273-Beta.exe) or the [ARM64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.273-r2-beta/pyToneRIP-Setup-1.0.0.273-arm64-Beta.exe).
 
 This is a **prerelease** for Windows 11 x64 and ARM64, build 26100 or later. Printer support and the available settings depend on the selected model. Start with a small test print when using a new printer, paper, curve set, or print mode.
 
-See the [release notes](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta) for installer sizes and SHA-256 checksums.
+See the [release notes](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-r2-beta) for installer sizes and SHA-256 checksums.
 
 ## What's new in beta 273
 
-- [Changes in 1.0.0.273](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-beta), including the ARM64 installer, EvenTone and the QUAD curve tools.
+- [Changes in 1.0.0.273](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.273-r2-beta), including the ARM64 installer, EvenTone and the QUAD curve tools.
 
 ## Changes introduced in beta 270
 
