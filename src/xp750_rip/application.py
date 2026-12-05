@@ -458,7 +458,6 @@ class MonoRipService:
             dither = EvenToneDither(
                 drops=drops, dpi_x=mode.horizontal_dpi, dpi_y=mode.vertical_dpi,
                 hybrid=halftone_algorithm is HalftoneAlgorithm.HYBRID_EVENTONE,
-                x_offset=x_offset, y_offset=y_offset,
             )
             matrix_id = dither.matrix_id
             matrix = dither.matrix
@@ -926,10 +925,12 @@ class MonoRipService:
                 "matrix_dimensions": (
                     [matrix.width, matrix.height] if matrix is not None else None
                 ),
-                "matrix_offset": [
-                    configuration.halftone.x_offset,
-                    configuration.halftone.y_offset,
-                ],
+                "matrix_offset": (
+                    [0, 0] if halftone_algorithm in eventone_algorithms else [
+                        configuration.halftone.x_offset,
+                        configuration.halftone.y_offset,
+                    ]
+                ),
                 "serpentine": (
                     True if halftone_algorithm in error_diffusion_algorithms else None
                 ),

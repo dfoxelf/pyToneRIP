@@ -48,17 +48,66 @@
         <Setter Property="MinHeight" Value="0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
       </Style>
-      <Style x:Key="CurveClearButton" TargetType="Button" BasedOn="{StaticResource CurveRowButton}">
-        <Setter Property="Height" Value="24"/>
-        <Setter Property="Width" Value="24"/>
+      <Style x:Key="CurvePathField" TargetType="Grid">
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Background" Value="{ThemeResource TextControlBackground}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource TextControlBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+      </Style>
+      <Style x:Key="CurvePathBox" TargetType="TextBox">
+        <Setter Property="MinHeight" Value="0"/>
         <Setter Property="MinWidth" Value="0"/>
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="Margin" Value="0,0,4,0"/>
-        <Setter Property="HorizontalAlignment" Value="Right"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="9,0,4,0"/>
+        <Setter Property="Foreground" Value="{ThemeResource TextControlForeground}"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+              <ScrollViewer x:Name="ContentElement" VerticalAlignment="Center"
+                            Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                            HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                            IsTabStop="False" AutomationProperties.AccessibilityView="Raw" ZoomMode="Disabled"/>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="CurveClearButton" TargetType="Button">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="Margin" Value="0,3,3,3"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="Foreground" Value="{ThemeResource TextControlForeground}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Grid x:Name="ClearHitArea" Background="Transparent" CornerRadius="3">
+                <VisualStateManager.VisualStateGroups>
+                  <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal"/>
+                    <VisualState x:Name="PointerOver">
+                      <VisualState.Setters>
+                        <Setter Target="ClearHitArea.Background" Value="{ThemeResource SystemControlHighlightListLowBrush}"/>
+                      </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                      <VisualState.Setters>
+                        <Setter Target="ClearHitArea.Background" Value="{ThemeResource SystemControlHighlightListMediumBrush}"/>
+                      </VisualState.Setters>
+                    </VisualState>
+                  </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <Path Width="10" Height="10" Data="M 1,1 L 9,9 M 9,1 L 1,9"
+                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.25"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              </Grid>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
       </Style>
       <Style x:Key="PrinterInfoValueStyle" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{ThemeResource PrinterInfoValueBrush}"/>
@@ -234,11 +283,13 @@
                   <ColumnDefinition Width="Auto"/>
                   <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Grid>
-                  <TextBox x:Name="Curve1Box" Height="32" MinHeight="0" MinWidth="0" Padding="10,4,32,4" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Center" TextChanged="CurvesChanged"/>
-                  <Button x:Name="RemoveCurve1" Style="{StaticResource CurveClearButton}" Tag="1" Click="RemoveCurve" Visibility="Collapsed">
-                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="11"/>
-                  </Button>
+                <Grid x:Name="Curve1Field" Style="{StaticResource CurvePathField}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox x:Name="Curve1Box" Style="{StaticResource CurvePathBox}" TextChanged="CurvesChanged"/>
+                  <Button x:Name="RemoveCurve1" Grid.Column="1" Style="{StaticResource CurveClearButton}" Tag="1" Click="RemoveCurve" Visibility="Collapsed"/>
                 </Grid>
                 <Button x:Name="PreviewCurve1" Grid.Column="1" Style="{StaticResource CurveRowButton}" Margin="6,0,0,0" Tag="1" Click="ShowCurvePreview" IsEnabled="False" Content="Show Curves"/>
                 <Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve1" Grid.Column="2" Style="{StaticResource CurveRowButton}" Content="Browse…" Tag="1" Click="BrowseCurve" Margin="6,0,0,0"/>
@@ -250,11 +301,13 @@
                   <ColumnDefinition Width="Auto"/>
                   <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Grid>
-                  <TextBox x:Name="Curve2Box" Height="32" MinHeight="0" MinWidth="0" Padding="10,4,32,4" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Center" TextChanged="CurvesChanged" IsEnabled="False"/>
-                  <Button x:Name="RemoveCurve2" Style="{StaticResource CurveClearButton}" Tag="2" Click="RemoveCurve" Visibility="Collapsed">
-                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="11"/>
-                  </Button>
+                <Grid x:Name="Curve2Field" Style="{StaticResource CurvePathField}" Opacity="0.55">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox x:Name="Curve2Box" Style="{StaticResource CurvePathBox}" TextChanged="CurvesChanged" IsEnabled="False"/>
+                  <Button x:Name="RemoveCurve2" Grid.Column="1" Style="{StaticResource CurveClearButton}" Tag="2" Click="RemoveCurve" Visibility="Collapsed"/>
                 </Grid>
                 <Button x:Name="PreviewCurve2" Grid.Column="1" Style="{StaticResource CurveRowButton}" Margin="6,0,0,0" Tag="2" Click="ShowCurvePreview" IsEnabled="False" Content="Show Curves"/>
                 <Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve2" Grid.Column="2" Style="{StaticResource CurveRowButton}" Content="Browse…" Tag="2" Click="BrowseCurve" Margin="6,0,0,0" IsEnabled="False"/>
@@ -266,11 +319,13 @@
                   <ColumnDefinition Width="Auto"/>
                   <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Grid>
-                  <TextBox x:Name="Curve3Box" Height="32" MinHeight="0" MinWidth="0" Padding="10,4,32,4" IsReadOnly="True" IsTabStop="False" VerticalAlignment="Center" TextChanged="CurvesChanged" IsEnabled="False"/>
-                  <Button x:Name="RemoveCurve3" Style="{StaticResource CurveClearButton}" Tag="3" Click="RemoveCurve" Visibility="Collapsed">
-                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="11"/>
-                  </Button>
+                <Grid x:Name="Curve3Field" Style="{StaticResource CurvePathField}" Opacity="0.55">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox x:Name="Curve3Box" Style="{StaticResource CurvePathBox}" TextChanged="CurvesChanged" IsEnabled="False"/>
+                  <Button x:Name="RemoveCurve3" Grid.Column="1" Style="{StaticResource CurveClearButton}" Tag="3" Click="RemoveCurve" Visibility="Collapsed"/>
                 </Grid>
                 <Button x:Name="PreviewCurve3" Grid.Column="1" Style="{StaticResource CurveRowButton}" Margin="6,0,0,0" Tag="3" Click="ShowCurvePreview" IsEnabled="False" Content="Show Curves"/>
                 <Button i18n:DeferredLocalization.Key="Auto/6C608FB407A2" x:Name="BrowseCurve3" Grid.Column="2" Style="{StaticResource CurveRowButton}" Content="Browse…" Tag="3" Click="BrowseCurve" Margin="6,0,0,0" IsEnabled="False"/>

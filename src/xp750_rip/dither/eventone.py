@@ -46,8 +46,6 @@ class EvenToneDither:
     dpi_x: int
     dpi_y: int
     hybrid: bool = False
-    x_offset: int = 0
-    y_offset: int = 0
 
     def __post_init__(self) -> None:
         if self.dpi_x <= 0 or self.dpi_y <= 0:
@@ -59,14 +57,14 @@ class EvenToneDither:
             return None
         aspect = max(self.dpi_x, self.dpi_y) // min(self.dpi_x, self.dpi_y)
         aspect = 4 if aspect >= 3 else aspect
-        return f"matrix-1x{aspect}" if self.dpi_y > self.dpi_x else f"matrix-{aspect}x1"
+        return f"matrix-1x{aspect}" if self.dpi_y // self.dpi_x > 1 else f"matrix-{aspect}x1"
 
     @property
     def matrix(self) -> OrderedDitherMatrix | None:
         if not self.hybrid:
             return None
         aspect = max(self.dpi_x, self.dpi_y) // min(self.dpi_x, self.dpi_y)
-        return _matrix(4 if aspect >= 3 else aspect, self.dpi_y > self.dpi_x)
+        return _matrix(4 if aspect >= 3 else aspect, self.dpi_y // self.dpi_x > 1)
 
     def iter_bands(
         self,
@@ -145,7 +143,8 @@ class EvenToneDither:
                 codes = np.stack([read_codes(sources[ink], start, end) for ink in inks])
             packed, empty_rows = eventone_band_kernel(
                 codes, curves, drops, matrix, errors, distances, canvas_width,
-                self.drops.bit_depth, x, y + self.y_offset + start, x + self.x_offset,
+                # Virage starts scanning and indexing the matrix at the image origin.
+                self.drops.bit_depth, x, start, 0,
                 step_x, step_y, distance_weight, empty_rows,
             )
             yield start, dict(zip(inks, packed, strict=True))
