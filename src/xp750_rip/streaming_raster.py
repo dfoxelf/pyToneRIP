@@ -31,6 +31,7 @@ from xp750_rip.dither.error_diffusion import (
     x2y1_noise_sequence,
 )
 from xp750_rip.dither.fast import GutenprintVeryFastDither
+from xp750_rip.dither.eventone import EvenToneDither
 from xp750_rip.dither.ordered import GutenprintOrderedDither, _drop_lookup
 from xp750_rip.dither.strategy import HalftoneAlgorithm
 from xp750_rip.raster import (
@@ -91,6 +92,7 @@ def streaming_qtr_rasters(
         | BlueNoiseFMDither
         | VariableCoefficientErrorDiffusion
         | CoupledErrorDiffusion
+        | EvenToneDither
     ),
     canvas_width: int,
     available_paths: tuple[PhysicalPathId, ...] | None = None,
@@ -153,8 +155,8 @@ def streaming_qtr_rasters(
     height = len(codes)
     width = codes.width
 
-    if isinstance(dither, CoupledErrorDiffusion):
-        def produce_coupled():
+    if isinstance(dither, (CoupledErrorDiffusion, EvenToneDither)):
+        def produce_joint():
             if on_dither_start is not None:
                 on_dither_start()
             sources = {ink: code_sources[ink.value] if code_sources is not None else codes for ink in logical_inks}
@@ -168,7 +170,7 @@ def streaming_qtr_rasters(
                 ))
         return StreamingPhysicalRasterSet(
             width_pixels=canvas_width, height_rows=height, bit_depth=bit_depth,
-            identities=paths, band_factory=produce_coupled,
+            identities=paths, band_factory=produce_joint,
         )
 
     def produce():

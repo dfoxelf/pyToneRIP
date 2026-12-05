@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Nema kompatibilnih Epson redova čekanja u sustavu Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Nije moguće pronaći redove čekanja pisača u sustavu Windows.</value></data>
   <data name="Queue.Assigned"><value>Red čekanja sustava Windows {0} već je dodijeljen pisaču pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Očisti krivulju</value></data>
+  <data name="CurvePreview.Title"><value>Prikaži krivulje</value></data>
+  <data name="CurvePreview.Tone"><value>Ulazni ton, %</value></data>
+  <data name="CurvePreview.Ink"><value>Pokrivenost tintom, %</value></data>
 </root>

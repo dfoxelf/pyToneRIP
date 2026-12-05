@@ -74,7 +74,7 @@ namespace pyToneRIP.Shared
                         ? value.Split(',').Select(item => item.Trim()).ToList()
                         : value.Select(item => item.ToString()).ToList();
                 }
-                var marker = Regex.Match(line, @"^#\s*([^#\s]+)\s+curve\s*$", RegexOptions.IgnoreCase);
+                var marker = CurveMarker.Match(line);
                 if (marker.Success) markers.Add(marker.Groups[1].Value);
             }
             var inks = declared ?? markers;
@@ -85,35 +85,53 @@ namespace pyToneRIP.Shared
                 throw new InvalidDataException("QUAD header ink order does not match curve markers.");
             if (!excludeZeroCurves) return inks;
 
+            var active = ParseCurveSamples(text, inks, markers.Count != 0)
+                .Where(curve => curve.Value.Any(sample => sample != 0))
+                .Select(curve => curve.Key).ToList();
+            if (active.Count == 0)
+                throw new InvalidDataException("QUAD contains only zero curves.");
+            return active;
+        }
+
+        private static readonly Regex CurveMarker = new Regex(@"^#\s*([^#\s]+)\s+curve\s*$", RegexOptions.IgnoreCase);
+
+        public static async Task<IReadOnlyList<KeyValuePair<string, ushort[]>>> ReadCurvesAsync(string path)
+        {
+            var file = await OpenCurrentAsync(path);
+            var text = await FileIO.ReadTextAsync(file);
+            var inks = ParseLogicalInks(text);
+            var marked = text.Split('\n').Any(line => CurveMarker.IsMatch(line.Trim().TrimStart('\uFEFF')));
+            return ParseCurveSamples(text, inks.ToList(), marked);
+        }
+
+        private static IReadOnlyList<KeyValuePair<string, ushort[]>> ParseCurveSamples(string text, List<string> inks, bool marked)
+        {
             // Declarations also contain unused ink tables. Inspect every sample,
             // since a useful curve can return to zero at either endpoint.
             var counts = new int[inks.Count];
-            var nonzero = new bool[inks.Count];
+            var samples = inks.Select(_ => new ushort[256]).ToArray();
             int index = -1;
             foreach (var raw in (text ?? "").Split('\n'))
             {
                 var line = raw.Trim().TrimStart('\uFEFF');
-                var marker = Regex.Match(line, @"^#\s*([^#\s]+)\s+curve\s*$", RegexOptions.IgnoreCase);
+                var marker = CurveMarker.Match(line);
                 if (marker.Success)
                 {
                     index = inks.IndexOf(marker.Groups[1].Value);
                     continue;
                 }
                 if (line.Length == 0 || line.StartsWith("#") || line.StartsWith("\"#")) continue;
-                if (markers.Count == 0 && (index < 0 || counts[index] == 256)) index++;
+                if (!marked && (index < 0 || (index < inks.Count && counts[index] == 256))) index++;
                 if (index < 0 || index >= inks.Count || counts[index] >= 256
                     || !Regex.IsMatch(line, @"^[0-9]+$")
-                    || !ushort.TryParse(line, out ushort sample))
+                    || !ushort.TryParse(line, System.Globalization.NumberStyles.None,
+                        System.Globalization.CultureInfo.InvariantCulture, out ushort sample))
                     throw new InvalidDataException("QUAD has an invalid curve sample.");
-                counts[index]++;
-                nonzero[index] |= sample != 0;
+                samples[index][counts[index]++] = sample;
             }
             if (counts.Any(count => count != 256))
                 throw new InvalidDataException("Each QUAD curve must contain exactly 256 samples.");
-            var active = inks.Where((ink, position) => nonzero[position]).ToList();
-            if (active.Count == 0)
-                throw new InvalidDataException("QUAD contains only zero curves.");
-            return active;
+            return inks.Select((ink, position) => new KeyValuePair<string, ushort[]>(ink, samples[position])).ToList();
         }
 
         private static void Validate(StorageFile file)

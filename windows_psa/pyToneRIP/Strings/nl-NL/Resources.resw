@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Geen compatibele Epson-wachtrijen gevonden in Windows.</value></data>
   <data name="Queue.SearchFailed"><value>De Windows-printerwachtrijen konden niet worden gevonden.</value></data>
   <data name="Queue.Assigned"><value>De Windows-wachtrij {0} is al toegewezen aan een pyToneRIP-printer.</value></data>
+  <data name="CurvePreview.Clear"><value>Curve wissen</value></data>
+  <data name="CurvePreview.Title"><value>Curven bekijken</value></data>
+  <data name="CurvePreview.Tone"><value>Invoertoon, %</value></data>
+  <data name="CurvePreview.Ink"><value>Inktdekking, %</value></data>
 </root>

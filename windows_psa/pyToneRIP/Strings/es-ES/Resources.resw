@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>No se encontraron colas Epson compatibles en Windows.</value></data>
   <data name="Queue.SearchFailed"><value>No se pudieron obtener las colas de impresión de Windows.</value></data>
   <data name="Queue.Assigned"><value>La cola de Windows {0} ya está asignada a una impresora pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Borrar la curva</value></data>
+  <data name="CurvePreview.Title"><value>Ver curvas</value></data>
+  <data name="CurvePreview.Tone"><value>Tono de entrada, %</value></data>
+  <data name="CurvePreview.Ink"><value>Cobertura de tinta, %</value></data>
 </root>

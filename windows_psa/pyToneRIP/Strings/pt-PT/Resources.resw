@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Não foram encontradas filas Epson compatíveis no Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Não foi possível encontrar as filas de impressão do Windows.</value></data>
   <data name="Queue.Assigned"><value>A fila do Windows {0} já está atribuída a uma impressora pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Limpar curva</value></data>
+  <data name="CurvePreview.Title"><value>Ver curvas</value></data>
+  <data name="CurvePreview.Tone"><value>Tom de entrada, %</value></data>
+  <data name="CurvePreview.Ink"><value>Cobertura de tinta, %</value></data>
 </root>

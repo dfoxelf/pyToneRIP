@@ -143,7 +143,7 @@ namespace pyToneRIP.QueueHelper
                 {
                     var error = Marshal.GetLastWin32Error();
                     if ((error == 2 || error == 87 || error == 259)
-                        && !ReadJobs(queueName).Exists(job => job.Id == current.Id)) return current.Id;
+                        && !ReadJobs(queueName).Exists(job => job.Id == current.Id)) return null;
                     throw new Win32Exception(error, "Windows could not cancel the current print job.");
                 }
                 return current.Id;

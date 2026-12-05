@@ -263,6 +263,18 @@ def load_xp760_model(ppd_path: Path = XP760_ESCPR_PPD) -> PrinterModel:
     """Use the XP-750 model96 channel path with XP-760's own PPD choices."""
 
     xp760 = load_xp750_model(ppd_path)
+    # The XP-760 driver assigns PP 01 to the upper cassette and PP 02 to the lower cassette.
+    cassette_paths = {"LowerFront": 2, "UpperFront": 1}
+    input_sources = tuple(
+        replace(
+            source,
+            path_number=cassette_paths[source.identity],
+            source="Epson XP-760 driver paper-source table",
+        )
+        if source.identity in cassette_paths
+        else source
+        for source in xp760.input_sources
+    )
     # XP-750 and XP-760 are the same direct-channel platform.  Their Epson
     # RGB-driver PPDs expose different marketing subsets, but the native RIP
     # must not advertise different mechanics for the same printer family.
@@ -271,6 +283,7 @@ def load_xp760_model(ppd_path: Path = XP760_ESCPR_PPD) -> PrinterModel:
         xp760,
         identity="XP760",
         display_name="Epson Expression Photo XP-760",
+        input_sources=input_sources,
         media=family.media,
         media_aliases=family.media_aliases,
         native_media_page_overrides=(),

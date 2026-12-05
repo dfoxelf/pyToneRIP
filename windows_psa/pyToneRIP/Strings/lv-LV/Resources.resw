@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Sistēmā Windows nav atrastas saderīgas Epson rindas.</value></data>
   <data name="Queue.SearchFailed"><value>Neizdevās atrast Windows drukas rindas.</value></data>
   <data name="Queue.Assigned"><value>Windows rinda {0} jau ir piešķirta pyToneRIP printerim.</value></data>
+  <data name="CurvePreview.Clear"><value>Notīrīt līkni</value></data>
+  <data name="CurvePreview.Title"><value>Skatīt līknes</value></data>
+  <data name="CurvePreview.Tone"><value>Ievades tonis, %</value></data>
+  <data name="CurvePreview.Ink"><value>Tintes pārklājums, %</value></data>
 </root>

@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Няма съвместими опашки на Epson в Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Опашките за печат в Windows не могат да бъдат намерени.</value></data>
   <data name="Queue.Assigned"><value>Опашката на Windows {0} вече е присвоена на принтер pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Изчистване на кривата</value></data>
+  <data name="CurvePreview.Title"><value>Преглед на кривите</value></data>
+  <data name="CurvePreview.Tone"><value>Входен тон, %</value></data>
+  <data name="CurvePreview.Ink"><value>Покритие с мастило, %</value></data>
 </root>

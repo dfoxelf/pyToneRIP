@@ -27,6 +27,7 @@ from xp750_rip.direction import PrintDirection
 from xp750_rip.dither.blue_noise import BlueNoiseFMDither, load_blue_noise_fm_matrix
 from xp750_rip.dither.coupled import CoupledErrorDiffusion, coupled_channel_groups
 from xp750_rip.dither.error_diffusion import VariableCoefficientErrorDiffusion
+from xp750_rip.dither.eventone import EvenToneDither
 from xp750_rip.dither.fast import GutenprintVeryFastDither
 from xp750_rip.dither.ordered import (
     GutenprintDropModel,
@@ -405,6 +406,7 @@ class MonoRipService:
         # Adaptive intentionally falls back to Ordered whenever more than one
         # drop size is configured (dither-ed.c); all current Epson modes are
         # variable-drop, so that source-exact behavior is retained here.
+        eventone_algorithms = (HalftoneAlgorithm.EVENTONE, HalftoneAlgorithm.HYBRID_EVENTONE)
         error_diffusion_algorithms = (
             HalftoneAlgorithm.OSTROMOUKHOV,
             HalftoneAlgorithm.ZHOU_FANG,
@@ -412,7 +414,7 @@ class MonoRipService:
             HalftoneAlgorithm.X2Y1,
             HalftoneAlgorithm.COUPLED_ED,
             HalftoneAlgorithm.COUPLED_ED_CM,
-        )
+        ) + eventone_algorithms
         if halftone_algorithm in error_diffusion_algorithms:
             matrix_id = None
             matrix = None
@@ -452,6 +454,14 @@ class MonoRipService:
                 drops=drops, x_offset=x_offset, y_offset=y_offset,
                 couple_light_inks=halftone_algorithm is HalftoneAlgorithm.COUPLED_ED,
             )
+        elif halftone_algorithm in eventone_algorithms:
+            dither = EvenToneDither(
+                drops=drops, dpi_x=mode.horizontal_dpi, dpi_y=mode.vertical_dpi,
+                hybrid=halftone_algorithm is HalftoneAlgorithm.HYBRID_EVENTONE,
+                x_offset=x_offset, y_offset=y_offset,
+            )
+            matrix_id = dither.matrix_id
+            matrix = dither.matrix
         elif halftone_algorithm in error_diffusion_algorithms:
             dither = VariableCoefficientErrorDiffusion(
                 drops=drops,
@@ -566,7 +576,7 @@ class MonoRipService:
             parallel_error_diffusion = (
                 halftone_algorithm in error_diffusion_algorithms and len(selected) > 1
             )
-            if isinstance(dither, CoupledErrorDiffusion):
+            if isinstance(dither, (CoupledErrorDiffusion, EvenToneDither)):
                 dots = dither.dither_channels_placed(
                     {ink: calibration_codes[ink.value] if calibration_codes is not None
                      else code_rows for ink in selected},
@@ -907,6 +917,8 @@ class MonoRipService:
                     if matrix is not None
                     else "coupled adaptive error diffusion; no threshold matrix"
                     if halftone_algorithm.is_coupled
+                    else "Gutenprint EvenTone; no threshold matrix"
+                    if halftone_algorithm is HalftoneAlgorithm.EVENTONE
                     else "constant-weight X2Y1 error diffusion; no threshold matrix"
                     if halftone_algorithm is HalftoneAlgorithm.X2Y1
                     else "variable-coefficient error diffusion; no threshold matrix"
@@ -924,6 +936,8 @@ class MonoRipService:
                 "blank_region_policy": (
                     "per-group zero demand; settle 3 rows, clear on fourth; keep LCG state"
                     if halftone_algorithm.is_coupled else
+                    "joint zero demand; settle 3 rows, clear on fourth; retain nearest-dot state"
+                    if halftone_algorithm in eventone_algorithms else
                     "per-ink zero demand; settle 3 rows, clear on fourth"
                     if halftone_algorithm in error_diffusion_algorithms
                     else "skip zero ink demand; preserve absolute screen coordinates"
@@ -931,6 +945,8 @@ class MonoRipService:
                 "coefficient_source": (
                     "ReferenceDriver adaptive signed four-neighbour recurrence"
                     if halftone_algorithm.is_coupled else
+                    "Gutenprint EvenTone: forward 7/16; next row centre 3/16, back 5/16 and 1/16"
+                    if halftone_algorithm in eventone_algorithms else
                     "X2Y1: ahead 11/19, next-row back 3/19, centre 4/19, ahead 1/19"
                     if halftone_algorithm is HalftoneAlgorithm.X2Y1 else
                     "Ostromoukhov SIGGRAPH 2001 Appendix I"
@@ -945,6 +961,8 @@ class MonoRipService:
                     )
                 ),
                 "threshold_modulation": (
+                    "shared ordered matrix perturbation"
+                    if halftone_algorithm is HalftoneAlgorithm.HYBRID_EVENTONE else
                     "Noise_NatInv: 65 signed int16 amplitude knots; natural-inverse interpolation; "
                     "MT19937 shuffled signed 15-bit samples; continuous per-ink cursor"
                     if halftone_algorithm is HalftoneAlgorithm.X2Y1 else
@@ -960,6 +978,8 @@ class MonoRipService:
                     )
                 ),
                 "execution": (
+                    "AOT Cython EvenTone with a shared multi-ink decision"
+                    if halftone_algorithm in eventone_algorithms else
                     "AOT Cython specialized single/pair adaptive ED"
                     if halftone_algorithm.is_coupled else
                     "Gutenprint variable-drop Adaptive fallback to Ordered"

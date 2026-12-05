@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Yhteensopivia Epson-jonoja ei löytynyt Windowsista.</value></data>
   <data name="Queue.SearchFailed"><value>Windowsin tulostusjonoja ei voitu hakea.</value></data>
   <data name="Queue.Assigned"><value>Windows-jono {0} on jo määritetty pyToneRIP-tulostimelle.</value></data>
+  <data name="CurvePreview.Clear"><value>Tyhjennä käyrä</value></data>
+  <data name="CurvePreview.Title"><value>Näytä käyrät</value></data>
+  <data name="CurvePreview.Tone"><value>Tulosävy, %</value></data>
+  <data name="CurvePreview.Ink"><value>Musteen peitto, %</value></data>
 </root>

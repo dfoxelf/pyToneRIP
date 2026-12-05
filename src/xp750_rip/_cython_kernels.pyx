@@ -25,6 +25,8 @@ ctypedef cnp.int64_t i64
 
 cnp.import_array()
 
+include "_eventone.pxi"
+
 
 def compile_mono16_luts_kernel(
     const u16[:, :, ::1] curves, const cnp.float64_t[:, ::1] weights,

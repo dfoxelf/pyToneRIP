@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Ma nstab l-ebda kju Epson kompatibbli fil-Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Ma setgħux jinstabu l-kjuwijiet tal-printers tal-Windows.</value></data>
   <data name="Queue.Assigned"><value>Il-kju tal-Windows {0} diġà huwa assenjat lil printer pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Neħħi l-kurva</value></data>
+  <data name="CurvePreview.Title"><value>Ara l-kurvi</value></data>
+  <data name="CurvePreview.Tone"><value>Ton tad-dħul, %</value></data>
+  <data name="CurvePreview.Ink"><value>Kopertura tal-linka, %</value></data>
 </root>

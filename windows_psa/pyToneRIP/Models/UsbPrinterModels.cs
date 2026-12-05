@@ -37,9 +37,14 @@ namespace pyToneRIP.Models
         {
             var detected = Normalize(reportedModel);
             if (detected.Length == 0) return false;
-            var id = Normalize(modelId);
-            var label = Normalize(displayName);
-            return id == detected || label == detected;
+            if (Normalize(modelId) == detected || Normalize(displayName) == detected) return true;
+            if (displayName == null || displayName.IndexOf('/') < 0) return false;
+
+            // The catalog can list regional names for the same printer.
+            foreach (var alias in displayName.Split('/'))
+                if (Normalize(alias) == detected) return true;
+
+            return false;
         }
 
         private static string Normalize(string value)

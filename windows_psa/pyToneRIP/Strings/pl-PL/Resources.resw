@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Nie znaleziono zgodnych kolejek Epson w systemie Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Nie udało się pobrać kolejek wydruku systemu Windows.</value></data>
   <data name="Queue.Assigned"><value>Kolejka Windows {0} jest już przypisana do drukarki pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Wyczyść krzywą</value></data>
+  <data name="CurvePreview.Title"><value>Wyświetl krzywe</value></data>
+  <data name="CurvePreview.Tone"><value>Ton wejściowy, %</value></data>
+  <data name="CurvePreview.Ink"><value>Pokrycie atramentem, %</value></data>
 </root>

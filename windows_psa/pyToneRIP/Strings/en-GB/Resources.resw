@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>No compatible Epson Windows queues found.</value></data>
   <data name="Queue.SearchFailed"><value>Could not find Windows printer queues.</value></data>
   <data name="Queue.Assigned"><value>The Windows queue {0} is already assigned to a pyToneRIP printer.</value></data>
+  <data name="CurvePreview.Clear"><value>Clear curve</value></data>
+  <data name="CurvePreview.Title"><value>Show Curves</value></data>
+  <data name="CurvePreview.Tone"><value>Input tone, %</value></data>
+  <data name="CurvePreview.Ink"><value>Ink coverage, %</value></data>
 </root>

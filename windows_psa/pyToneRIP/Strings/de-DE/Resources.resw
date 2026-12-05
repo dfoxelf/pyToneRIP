@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Keine kompatiblen Epson-Warteschlangen in Windows gefunden.</value></data>
   <data name="Queue.SearchFailed"><value>Windows-Druckerwarteschlangen konnten nicht ermittelt werden.</value></data>
   <data name="Queue.Assigned"><value>Die Windows-Warteschlange {0} ist bereits einem pyToneRIP-Drucker zugewiesen.</value></data>
+  <data name="CurvePreview.Clear"><value>Kurvenfeld leeren</value></data>
+  <data name="CurvePreview.Title"><value>Kurven anzeigen</value></data>
+  <data name="CurvePreview.Tone"><value>Eingabetonwert, %</value></data>
+  <data name="CurvePreview.Ink"><value>Tintenauftrag, %</value></data>
 </root>

@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Aucune file Epson compatible trouvée dans Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Impossible de récupérer les files d’impression Windows.</value></data>
   <data name="Queue.Assigned"><value>La file Windows {0} est déjà attribuée à une imprimante pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Effacer la courbe</value></data>
+  <data name="CurvePreview.Title"><value>Afficher les courbes</value></data>
+  <data name="CurvePreview.Tone"><value>Tonalité d’entrée, %</value></data>
+  <data name="CurvePreview.Ink"><value>Couverture d’encre, %</value></data>
 </root>

@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Nu s-au găsit cozi Epson compatibile în Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Cozile de imprimare Windows nu au putut fi găsite.</value></data>
   <data name="Queue.Assigned"><value>Coada Windows {0} este deja atribuită unei imprimante pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Șterge curba</value></data>
+  <data name="CurvePreview.Title"><value>Afișează curbele</value></data>
+  <data name="CurvePreview.Tone"><value>Ton de intrare, %</value></data>
+  <data name="CurvePreview.Ink"><value>Acoperire cu cerneală, %</value></data>
 </root>

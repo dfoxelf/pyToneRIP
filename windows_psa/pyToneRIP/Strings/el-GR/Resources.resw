@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Δεν βρέθηκαν συμβατές ουρές Epson στα Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Δεν ήταν δυνατή η εύρεση των ουρών εκτύπωσης των Windows.</value></data>
   <data name="Queue.Assigned"><value>Η ουρά Windows {0} έχει ήδη εκχωρηθεί σε εκτυπωτή pyToneRIP.</value></data>
+  <data name="CurvePreview.Clear"><value>Εκκαθάριση καμπύλης</value></data>
+  <data name="CurvePreview.Title"><value>Προβολή καμπυλών</value></data>
+  <data name="CurvePreview.Tone"><value>Τόνος εισόδου, %</value></data>
+  <data name="CurvePreview.Ink"><value>Κάλυψη μελανιού, %</value></data>
 </root>

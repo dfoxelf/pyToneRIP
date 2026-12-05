@@ -13,6 +13,7 @@ from xp750_rip.halftone import LogicalDotPlane
 
 
 class HalftoneAlgorithm(StrEnum):
+    HYBRID_EVENTONE = "Hybrid EvenTone"
     ORDERED = "Ordered"
     ADAPTIVE_HYBRID = "Adaptive Hybrid"
     FAST = "Fast"
@@ -24,6 +25,7 @@ class HalftoneAlgorithm(StrEnum):
     X2Y1 = "X2Y1"
     COUPLED_ED = "Coupled ED"
     COUPLED_ED_CM = "Coupled ED (C/M)"
+    EVENTONE = "EvenTone"
 
     @property
     def is_coupled(self) -> bool:
@@ -31,8 +33,10 @@ class HalftoneAlgorithm(StrEnum):
 
     @property
     def display_name(self) -> str:
-        # Keep the existing full-pair ID readable by saved configurations.
-        return "Coupled ED (C/M + LC/LM)" if self is HalftoneAlgorithm.COUPLED_ED else self.value
+        return {
+            HalftoneAlgorithm.HYBRID_EVENTONE: "EvenTone Hybrid",
+            HalftoneAlgorithm.COUPLED_ED: "Coupled ED (C/M + LC/LM)",
+        }.get(self, self.value)
 
     @property
     def gutenprint_identifier(self) -> str:
@@ -41,6 +45,8 @@ class HalftoneAlgorithm(StrEnum):
             HalftoneAlgorithm.ADAPTIVE_HYBRID: "Adaptive",
             HalftoneAlgorithm.FAST: "Fast",
             HalftoneAlgorithm.VERY_FAST: "VeryFast",
+            HalftoneAlgorithm.EVENTONE: "EvenTone",
+            HalftoneAlgorithm.HYBRID_EVENTONE: "HybridEvenTone",
             # This identifier deliberately records pyToneRIP provenance in
             # manifests; it is not part of Gutenprint's string-list API.
             HalftoneAlgorithm.BLUE_NOISE_FM: "pyToneRIP.BlueNoiseFM",

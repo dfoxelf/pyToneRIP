@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Windowsis ei leitud ühilduvaid Epsoni järjekordi.</value></data>
   <data name="Queue.SearchFailed"><value>Windowsi printerijärjekordi ei leitud.</value></data>
   <data name="Queue.Assigned"><value>Windowsi järjekord {0} on juba määratud pyToneRIP-printerile.</value></data>
+  <data name="CurvePreview.Clear"><value>Tühjenda kõver</value></data>
+  <data name="CurvePreview.Title"><value>Kuva kõverad</value></data>
+  <data name="CurvePreview.Tone"><value>Sisendtoon, %</value></data>
+  <data name="CurvePreview.Ink"><value>Tindikate, %</value></data>
 </root>

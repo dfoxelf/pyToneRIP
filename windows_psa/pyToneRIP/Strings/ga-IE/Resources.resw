@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Níor aimsíodh aon scuaine Epson chomhoiriúnach in Windows.</value></data>
   <data name="Queue.SearchFailed"><value>Níorbh fhéidir scuainí printéara Windows a fháil.</value></data>
   <data name="Queue.Assigned"><value>Tá scuaine Windows {0} sannta do phrintéir pyToneRIP cheana.</value></data>
+  <data name="CurvePreview.Clear"><value>Glan an cuar</value></data>
+  <data name="CurvePreview.Title"><value>Féach ar na cuair</value></data>
+  <data name="CurvePreview.Tone"><value>Ton ionchuir, %</value></data>
+  <data name="CurvePreview.Ink"><value>Cumhdach dúigh, %</value></data>
 </root>

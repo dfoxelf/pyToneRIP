@@ -428,4 +428,8 @@
   <data name="Queue.None"><value>Sistemoje „Windows“ nerasta suderinamų „Epson“ eilių.</value></data>
   <data name="Queue.SearchFailed"><value>Nepavyko rasti „Windows“ spausdinimo eilių.</value></data>
   <data name="Queue.Assigned"><value>„Windows“ eilė {0} jau priskirta „pyToneRIP“ spausdintuvui.</value></data>
+  <data name="CurvePreview.Clear"><value>Išvalyti kreivę</value></data>
+  <data name="CurvePreview.Title"><value>Rodyti kreives</value></data>
+  <data name="CurvePreview.Tone"><value>Įvesties tonas, %</value></data>
+  <data name="CurvePreview.Ink"><value>Rašalo padengimas, %</value></data>
 </root>
