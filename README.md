@@ -4,8 +4,8 @@
 [![Windows 11 x64](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=flat-square)](#requirements)
 [![Windows 11 ARM64](https://img.shields.io/badge/Windows%2011-ARM64-0078D4?style=flat-square)](#requirements)
 [![UWP PSA MSIX builds](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml/badge.svg?branch=uwp-psa&event=push)](https://github.com/dfoxelf/pyToneRIP/actions/workflows/uwp-psa.yml?query=branch%3Auwp-psa)
-[![UWP PSA x64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.7-uwp_psa/pyToneRIP-Setup-2.0.0.7-x64-Beta-uwp-psa.exe?style=flat-square&label=x64%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.7-uwp_psa)
-[![UWP PSA ARM64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.7-uwp_psa/pyToneRIP-Setup-2.0.0.7-arm64-Beta-uwp-psa.exe?style=flat-square&label=ARM64%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.7-uwp_psa)
+[![UWP PSA x64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-x64-Beta-uwp-psa.exe?style=flat-square&label=x64%20downloads&displayAssetName=false&color=087F67&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
+[![UWP PSA ARM64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-arm64-Beta-uwp-psa.exe?style=flat-square&label=ARM64%20downloads&displayAssetName=false&color=087F67&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
 [![Architecture](https://img.shields.io/badge/backend-C%23-512BD4?style=flat-square)](#architecture)
 [![Development version](https://img.shields.io/badge/development-2.0.0.0-orange?style=flat-square)](windows_psa/Version.props)
 
@@ -16,6 +16,12 @@ preview and placement, QUAD curves, configurable physical ink routing, and
 streamed native printer output. This `uwp-psa` branch moves the backend and its
 build tools to C#. The new architecture starts at **2.0.0.0**. A development
 version number does not mean an installer has been built or a release published.
+
+## Download the preview
+
+Version **2.0.0.8**, for Windows 11. Download the [x64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-x64-Beta-uwp-psa.exe) or the [ARM64 installer](https://github.com/dfoxelf/pyToneRIP/releases/download/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-arm64-Beta-uwp-psa.exe).
+
+See the [release notes](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa) for what's new, installer sizes and SHA-256 checksums.
 
 ## Architecture
 
