@@ -7,7 +7,7 @@
 [![UWP PSA x64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-x64-Beta-uwp-psa.exe?style=flat-square&label=x64%20downloads&displayAssetName=false&color=087F67&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
 [![UWP PSA ARM64 installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v2.0.0.8-uwp_psa/pyToneRIP-Setup-2.0.0.8-arm64-Beta-uwp-psa.exe?style=flat-square&label=ARM64%20downloads&displayAssetName=false&color=087F67&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
 [![Architecture](https://img.shields.io/badge/backend-C%23-512BD4?style=flat-square)](#architecture)
-[![Development version](https://img.shields.io/badge/development-2.0.0.0-orange?style=flat-square)](windows_psa/Version.props)
+[![UWP PSA prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-uwp_psa&style=flat-square&label=uwp-psa%20prerelease&v=8)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v2.0.0.8-uwp_psa)
 
 Copyright © 2026 Alexander Eichhorn.
 
