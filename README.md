@@ -1,7 +1,7 @@
 # pyToneRIP
 
-[![Prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&style=flat-square&label=prerelease&v=270)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.270-beta)
-[![Release downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/total?style=flat-square&label=release%20downloads&v=270)](https://github.com/dfoxelf/pyToneRIP/releases)
+[![Classic prerelease](https://img.shields.io/github/v/release/dfoxelf/pyToneRIP?include_prereleases&filter=%2A-beta&style=flat-square&label=classic%20prerelease)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.270-beta)
+[![Classic installer downloads](https://img.shields.io/github/downloads/dfoxelf/pyToneRIP/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe?style=flat-square&label=classic%20downloads&displayAssetName=false&color=087F67)](https://github.com/dfoxelf/pyToneRIP/releases/tag/v1.0.0.270-beta)
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4?style=flat-square)](#install)
 [![Download Beta 1.0.0.270](https://img.shields.io/badge/Download-Beta%201.0.0.270-2ea44f?style=flat-square)](https://github.com/dfoxelf/pyToneRIP/releases/download/v1.0.0.270-beta/pyToneRIP-Setup-1.0.0.270-Beta.exe)
