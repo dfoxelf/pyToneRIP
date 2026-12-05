@@ -196,8 +196,25 @@
       <PackagingOutputs Include="@(_TechnicalPackagePayload)" />
     </ItemGroup>
   </Target>
-  <!-- The AppX ARM exclusion property covers arm only. Visual Studio can also
-       discover ARM64 framework packages and copy them into an x64 test layout. -->
+  <!-- The ARM64 UWP native compiler drops the separately launched desktop helper.
+       Restore its original build in the final package payload. -->
+  <Target Name="IncludeArm64QueueHelperInPackage" BeforeTargets="_GenerateAppxPackageFile"
+          Condition="'$(AppxPackage)' == 'true' And '$(Platform)' == 'ARM64'">
+    <Error Condition="!Exists('$(OutDir)pyToneRIP.QueueHelper.exe')"
+           Text="QueueHelper is missing from the current ARM64 build output." />
+    <ItemGroup>
+      <_ExistingQueueHelperPayload Include="@(AppxPackagePayload)"
+          Condition="'%(AppxPackagePayload.TargetPath)' == 'pyToneRIP.QueueHelper.exe'" />
+      <AppxPackagePayload Remove="@(_ExistingQueueHelperPayload)" />
+      <AppxPackagePayload Include="$(OutDir)pyToneRIP.QueueHelper.exe">
+        <TargetPath>pyToneRIP.QueueHelper.exe</TargetPath>
+        <ProjectName>$(ProjectName)</ProjectName>
+        <OutputGroup>ContentFilesProjectOutputGroup</OutputGroup>
+        <Architecture>$(Platform)</Architecture>
+      </AppxPackagePayload>
+    </ItemGroup>
+  </Target>
+  <!-- Exclude framework packages for other architectures from the test layout. -->
   <Target Name="RestrictTestLayoutFrameworkPackagesToTarget"
           BeforeTargets="_CreateTestLayout"
           Condition="'$(Platform)' == 'x64' Or '$(Platform)' == 'ARM64'">
